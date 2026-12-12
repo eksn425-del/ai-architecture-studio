@@ -15,10 +15,11 @@ import re
 import uuid
 from pathlib import Path
 
-from .agent_tools import AgentToolContext, canonical_camera_from_bounds_mm
+from .agent_tools import AgentToolContext
 from .level_joint import SPEC as LEVEL_JOINT_SPEC, TOOL as LEVEL_JOINT_TOOL
 from .project_ruby import ProjectRubyExecutor
-from .window_edit import check_resize, plan_resize
+from .window_edit import check_resize, plan_resize, measure_bay
+from .architecture_review import check_frame, fit_camera
 
 NAMES = frozenset({"sketchup_model_state", "sketchup_apply_parts", "sketchup_inspect_part", "sketchup_view", "sketchup_save_plan", LEVEL_JOINT_TOOL})
 SCRIPT_ID = "harness_building"
@@ -183,6 +184,7 @@ def profile_vertices(piece):
 
 
 PIECE_FIELDS = {
+    "panel_run": {"origin", "size", "axis", "count", "gap_mm"},
     "box": {"origin", "size"}, "polygon": {"vertices", "extrude"},
     "cylinder": {"origin", "radius", "height"}, "profile": {"segments", "extrude"},
     "window_bay": {"origin", "size", "opening", "frame_width_mm", "frame_depth_mm", "recess_mm"},
@@ -200,6 +202,8 @@ def piece_schema():
               "maxItems": 5}
     fields = {key: {"type": "number"} for key in sorted(set.union(*PIECE_FIELDS.values()))}
     fields.update(kind={"type": "string", "enum": list(PIECE_FIELDS)}, origin=point, size=point, step=point,
+                  axis={"type":"string", "enum":["x","y","z"]},
+                  count={"type":"integer", "minimum":2, "maximum":100},
                   opening={**point, "minItems": 4, "maxItems": 4},
                   mullions=ratios, transoms=ratios,
                   vertices={"type": "array", "items": point, "minItems": 3, "maxItems": 48},
@@ -213,6 +217,46 @@ def piece_schema():
                   smooth={"type": "boolean"}, target={"type": "string"},
                   anchor={"type": "string", "enum": ["left", "center", "right"]})
     return {"type": "object", "properties": fields, "required": ["kind"], "additionalProperties": False}
+
+
+def _panels(piece):
+    """Compile an exact finish envelope into repeated, editable native boards."""
+    size = vector(piece["size"], "panel envelope")
+    count, axis = piece["count"], piece["axis"]
+    gap = number(piece["gap_mm"], "clear joint", 100)
+    if (axis not in ("x","y","z") or type(count) is not int or not 2 <= count <= 100
+            or min(size) < 2 or gap < 1):
+        raise ValueError("Use 2..100 panels, a local axis, thickness >=2 and a 1..100 mm joint.")
+    k = "xyz".index(axis)
+    width = (size[k] - (count - 1) * gap) / count
+    if width < 10 or gap >= width:
+        raise ValueError("Panel strip too narrow for these gaps. Preserve the full envelope.")
+    size[k] = width
+    step = [0, 0, 0]
+    step[k] = width + gap
+    return {"kind":"box", "origin":piece["origin"], "size":size, "repeat":count,
+            "step":step, "color":piece.get("color", [190,180,160]), "board_definition":True}
+
+
+def _check_buried_boxes(name, pieces):
+    # Exact containment for same-axis boxes only. Other collisions need native evidence.
+    boxes = []
+    for i, p in enumerate(pieces):
+        if p["kind"] != "box" or p.get("rotation_deg", 0):
+            continue
+        for j in range(p.get("repeat", 1)):
+            lo = [a + j*b for a,b in zip(p["origin"], p.get("step",[0,0,0]))]
+            hi = [a+b for a,b in zip(lo,p["size"])]
+            boxes.append((lo, hi, p.get("alpha",1), (i,j)))
+    active = []
+    for a,b,opacity,idx in sorted(boxes):
+        active = [row for row in active if row[1][0] > a[0]]
+        for x,y,alpha,other in active:
+            if ((alpha == 1 and all(x[k]<=a[k] and b[k]<=y[k] for k in range(3)))
+                    or (opacity == 1 and all(a[k]<=x[k] and y[k]<=b[k] for k in range(3)))):
+                raise ValueError(f"{name}: box {idx} and {other} have complete solid containment. "
+                                 "Keep exposed trim outside the core with a shared face, no buried duplicate.")
+        active.append((a,b,opacity,idx))
 
 
 def validate_parts(arguments):
@@ -247,6 +291,8 @@ def validate_parts(arguments):
                 check_resize(piece)
                 continue
             optional={"kind", "color", "alpha", "repeat", "step", "rotation_deg", "smooth"}
+            if kind == "panel_run":
+                optional = {"kind", "color"}
             if kind=='profile':optional.add('samples')
             if kind == "window_bay":
                 optional = (optional - {"alpha", "smooth"}) | {
@@ -257,6 +303,9 @@ def validate_parts(arguments):
             if missing or extra:
                 raise ValueError(f"{name}.pieces[{index}] ({kind}): missing {sorted(missing)}, unsupported {sorted(extra)}.")
             if type(piece.get('smooth',False)) is not bool:raise ValueError('smooth must be boolean.')
+            if kind == "panel_run":
+                piece = pieces[index] = _panels(piece)
+                kind = "box"
             if kind=='profile':
                 piece['vertices']=profile_vertices(piece)
                 piece.pop('segments');piece.pop('samples',None);piece['kind']='polygon'
@@ -297,6 +346,8 @@ def validate_parts(arguments):
         raise ValueError("At most 3000 pieces per operation.")
     if bay_count > 128:
         raise ValueError("At most 128 window bay definitions fit the native method ledger per operation.")
+    for part in parts:
+        _check_buried_boxes(part["name"], part["pieces"])
     return parts
 
 
@@ -345,7 +396,7 @@ parts.each do |part|
     material_groups = [child]
     case piece['kind']
     when 'box'
-      x,y,z = origin.map { |n| n.mm }
+      x,y,z = (piece['board_definition'] ? [0,0,0] : origin).map { |n| n.mm }
       w,d,h = piece['size'].map { |n| n.mm }
       low = [[x,y,z], [x+w,y,z], [x+w,y+d,z], [x,y+d,z]]
       high = low.map { |px,py,pz| [px,py,pz+h] }
@@ -403,7 +454,12 @@ parts.each do |part|
       end
     end
     rotation = Geom::Transformation.rotation(origin.map { |n| n.mm }, [0,0,1], piece.fetch('rotation_deg',0).degrees)
-    if window_bay
+    if piece['board_definition']
+      child = child.to_component
+      child.name = name
+      child.definition.name = "Panel_#{part['name']}_#{index}"
+    end
+    if window_bay || piece['board_definition']
       rotation *= Geom::Transformation.translation(origin.map { |n| n.mm })
     end
     child.transform!(rotation)
@@ -415,6 +471,9 @@ parts.each do |part|
         raise 'Repeated window bay did not retain its original component definition'
       end
     end
+    if piece['board_definition'] && child.definition.instances.length != piece['repeat']
+      raise 'Expected one shared definition per panel run'
+    end
   end
 end
 '''
@@ -424,14 +483,17 @@ def tool_specs(writing=True, planning=False):
     specs = [
         {"name":"sketchup_save_plan","description":"Save the plain-language modeling plan in this project's fixed plan card, for the user's visible approval. Describe observations, estimates, coordinates, semantic parts and KEEP constraints. Does not approve or build anything. No filename or code accepted.","inputSchema":{"type":"object","properties":{"text":{"type":"string","minLength":40,"maxLength":16000}},"required":["text"],"additionalProperties":False}},
         {"name":"sketchup_model_state","description":"Read actual bound SU document identity and current owned root/revision. Always inspect before construction.","inputSchema":{"type":"object","properties":{},"additionalProperties":False}},
-        {"name":"sketchup_inspect_part","description":"Read actual named owned part dimensions and hierarchy. Empty path reads the whole owned root. For a window bay, use its exact nested path (for example ['FrontEast','piece_0']) and window_bay:true to read native hole loops, frame/glass depth planes and definition instance count.","inputSchema":{"type":"object","properties":{"path":{"type":"array","items":{"type":"string"},"maxItems":8},"window_bay":{"type":"boolean"}},"required":["path"],"additionalProperties":False}},
-        {"name":"sketchup_view","description":"Capture a real native viewport and return its image pixels for visual review; preserves display style. Views front/oblique/roof.","inputSchema":{"type":"object","properties":{"view":{"type":"string","enum":["front","oblique","roof"]}},"required":["view"],"additionalProperties":False}},
+        {"name":"sketchup_inspect_part","description":"Read actual dimensions and hierarchy. Empty path reads the owned root. For long assemblies pass next_offset as offset on the same path and revision until null. For one window use its exact nested path (e.g. ['FrontEast','piece_0']) and window_bay:true without offset for native hole loops, depth, measured grid centers and instance count.","inputSchema":{"type":"object","properties":{"path":{"type":"array","items":{"type":"string"},"maxItems":8},"window_bay":{"type":"boolean"},"offset":{"type":"integer","minimum":0,"maximum":1000000}},"required":["path"],"additionalProperties":False}},
+        {"name":"sketchup_view","description":"Capture real native view pixels. Omit focus_path for whole-building review. Optional exact owned focus_path frames one actual assembly, without hiding neighbors. A detail never counts as a whole view.","inputSchema":{"type":"object","properties":{"view":{"type":"string","enum":["front","oblique","roof"]},"focus_path":{"type":"array","items":{"type":"string"},"minItems":1,"maxItems":8}},"required":["view"],"additionalProperties":False}},
     ]
     if writing:
         specs.append(LEVEL_JOINT_SPEC)
         specs.append({"name": "sketchup_apply_parts", "description": (
             "Create/update only named direct architectural parts, retaining all others. Units are mm in the part's local axes. "
             "Each part has name (stable ASCII ID) and pieces. Piece kinds: box(origin[3],size[3]>0); "
+            "panel_run(origin[3],size[3] full envelope,axis x/y/z,count 2..100,gap_mm 1..100,optional color only) "
+            "divides that span exactly into equal shared boards, no end gaps, no rotation or repeat. "
+            "Set the backing behind the finish. No box fully buried inside an opaque box of this part. "
             "polygon(vertices[3..48][3],extrude signed along normal); cylinder(origin[3],radius,height); "
             "profile(segments: 2..32 closed coplanar cubic Bezier segments of four XYZ points, extrude, samples default 8, max 256 sampled vertices). "
             "window_bay (SketchUp 2022+ API): origin at the outer lower left, size[width,thickness,height] along +X,+Y,+Z, "
@@ -445,7 +507,7 @@ def tool_specs(writing=True, planning=False):
             "flight_thickness_mm, landing_depth_mm and landing_thickness_mm (at least rise + 1 mm for vertical bearing contact). "
             "Makes editable Flight and UpperLanding closed solids. The landing's front forms the last riser at (risers-1)*going_mm from origin. "
             "Does not cut a slab opening, build rails, or certify headroom. Use one piece per approved straight flight. "
-            "All pieces optionally color[RGB] and rotation_deg about origin Z. Other kinds allow repeat[1..100] and step[3] along part axes. "
+            "Use color[RGB] and (except panel_run) rotation_deg about origin Z. Ordinary pieces allow repeat[1..100] and step[3] along part axes. "
             "alpha and smooth apply to box, polygon, cylinder and profile; stair_flight supports alpha only. "
             "Check one bay before repeating. Window bay repeats share native component definitions and must not overlap. "
             "Normal pieces replace a whole part. For just one existing window width, NEVER replace its part. "
@@ -504,8 +566,11 @@ class SUHarnessTools:
                 if arguments: raise ValueError("No arguments accepted.")
                 return {"success":True, "identity":identity, "script_id":SCRIPT_ID, "revision":state.get("revision",0), "root_pid":state.get("root_pid")}
             if name == "sketchup_inspect_part":
-                if "path" not in arguments or set(arguments) - {"path", "window_bay"}:
-                    raise ValueError("Provide path and optional window_bay.")
+                if "path" not in arguments or set(arguments) - {"path", "window_bay", "offset"}:
+                    raise ValueError("Provide path and optional window_bay or offset.")
+                if "offset" in arguments and (type(arguments["offset"]) is not int
+                        or not 0 <= arguments["offset"] <= 1000000 or arguments.get("window_bay")):
+                    raise ValueError("Use an integer page offset only for ordinary part inspection.")
                 if arguments.get("window_bay"):
                     # Never reuse an earlier measurement after a failed refresh.
                     if isinstance(arguments["path"], list) and all(isinstance(k, str) for k in arguments["path"]):
@@ -517,6 +582,11 @@ class SUHarnessTools:
                     snapshot = json.loads(result["contentItems"][0]["text"])
                     if snapshot.get("window_bay") and snapshot.get("path") == arguments["path"]:
                         measured_bays[tuple(arguments["path"])] = (state.get("root_pid"), snapshot)
+                        check = {**measure_bay(snapshot), "path":snapshot["path"],
+                                 "root_pid":state.get("root_pid"), "revision":snapshot.get("revision")}
+                        quality.setdefault("window_checks", []).append(check)
+                        result["contentItems"][0]["text"] = json.dumps(
+                            {**snapshot, "native_quality":check}, ensure_ascii=False)
                 return result
             if name == "sketchup_apply_parts":
                 stage = arguments.get('construction_stage')
@@ -562,16 +632,32 @@ class SUHarnessTools:
                 except OSError:
                     result = {**result, "parts_record": "unavailable_after_dispatch_do_not_replay"}
                 return result
-            if set(arguments) != {"view"} or arguments["view"] not in {"front","oblique","roof"}:
+            if set(arguments) - {"view","focus_path"} or arguments.get("view") not in {"front","oblique","roof"}:
                 raise ValueError("Unknown view.")
-            view_key=(state.get('revision',0),arguments['view'])
-            if view_key in views:return views[view_key]
+            focus = arguments.get("focus_path", [])
+            if "focus_path" in arguments and (not isinstance(focus, list) or not 1 <= len(focus) <= 8
+                    or any(not isinstance(n, str) or not 1 <= len(n) <= 200 for n in focus)):
+                raise ValueError("Use the exact named owned path for a detail.")
+            if not state.get("root_pid") or not state.get("revision") or state.get("write_in_flight") or state.get("durability_status") == "unconfirmed":
+                raise ValueError("Confirm the owned model revision before review.")
+            view_key=(state.get('root_pid'),state.get('revision',0),arguments['view'],tuple(focus))
+            if view_key in views:
+                prior_pixels = check_frame(project_dir, views[view_key], state, arguments['view'])[0]
+                if prior_pixels and not any(other != arguments['view'] and
+                        check_frame(project_dir, record, state, other)[0] == prior_pixels
+                        for other, record in quality["views"].items()):
+                    return views[view_key]
+                del views[view_key]
+            if not focus:
+                quality['views'].pop(arguments['view'], None)
             if state.get("root_pid"):
-                observed = executor.inspect_owned({"script_id":SCRIPT_ID,"path":[],"limit":1})
+                observed = executor.inspect_owned({"script_id":SCRIPT_ID,"path":focus,"limit":1,"_camera_bounds":bool(focus)})
                 observed = json.loads(observed["contentItems"][0]["text"])
-                bounds = observed.get("bounds_mm") or observed.get("snapshot",{}).get("bounds_mm")
+                if observed.get("revision") != state["revision"] or observed.get("path") != focus:
+                    raise ValueError("Current native camera target is unverified.")
+                bounds = observed.get("model_bounds_mm" if focus else "bounds_mm")
                 if not bounds: raise ValueError("Actual owned bounds unavailable.")
-                camera = canonical_camera_from_bounds_mm(bounds, arguments["view"])
+                camera = fit_camera(bounds, arguments["view"])
                 executor.adapter.set_camera(camera["eye_m"],camera["target_m"],camera["up_m"])
                 executor.refresh_active_model_snapshot()
             dest = project_dir / "outputs" / "renders" / f"harness-{arguments['view']}-{uuid.uuid4().hex}.png"
@@ -579,8 +665,15 @@ class SUHarnessTools:
             executor.adapter.capture_view(dest,width=1200,height=1000,zoom_extents=False)
             executor.refresh_active_model_snapshot()
             pixels = dest.read_bytes()
-            info = {"success":True,"revision":state.get("revision",0),"view":arguments["view"],"path":str(dest),"sha256":hashlib.sha256(pixels).hexdigest()}
-            quality['views'][arguments['view']]=info
+            info = {"success":True,"root_pid":state.get("root_pid"),"revision":state.get("revision",0),"view":arguments["view"],"path":str(dest),"sha256":hashlib.sha256(pixels).hexdigest()}
+            _, error = check_frame(project_dir, info, state, arguments['view'])
+            if error:
+                raise ValueError(f"Native view unavailable ({error}). Check the current model and camera. No geometry retry.")
+            info.update(camera=camera, bounds_mm=bounds, focus_path=focus)
+            if focus:
+                quality.setdefault("detail_views", []).append(info)
+            else:
+                quality['views'][arguments['view']]=info
             result={**info,"contentItems":[{"type":"inputText","text":json.dumps(info)}, {"type":"inputImage","imageUrl":"data:image/png;base64,"+base64.b64encode(pixels).decode()}]}
             views[view_key]=result
             return result

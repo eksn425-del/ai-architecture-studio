@@ -31,6 +31,17 @@ def request(piece=PIECE):
     return {"parts": [{"name": PATH[0], "pieces": [piece]}]}
 
 
+def test_readback_measures_caps_not_just_bounding_dimensions():
+    scan = measured()
+    assert su.measure_bay(scan)['status'] == 'UNMEASURED'
+    caps = [[y,460,3240,210,3240] for y in (161,169)]
+    scan['window_bay']['parts']['Glass']['pane_caps'] = caps
+    result = su.measure_bay(scan)
+    assert result['status'] == 'ALIGNED' and result['panes'] == 1 and result['glass_in_frame_mm'] == 41
+    caps[1][3] += 1
+    assert su.measure_bay(scan)['status'] == 'MISALIGNED'
+
+
 @pytest.mark.parametrize("fixed,moves", [("left", [0, 300]), ("center", [-150, 150]), ("right", [-300, 0])])
 def test_scope_projects_along_bay_x_and_never_clears_part(fixed, moves):
     prior = measured()

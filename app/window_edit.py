@@ -78,6 +78,35 @@ def _pane_columns(rows, frame, glass):
     return xs
 
 
+def measure_bay(snapshot):
+    """Report actual pane layout and depth offsets in the definition's own coordinates."""
+    try:
+        bay = snapshot["window_bay"]
+        if (bay.get("status") != "MEASURED" or bay.get("units") != "mm"
+                or bay.get("reference_frame") != "bay_definition_local"):
+            return {"status": "UNMEASURED"}
+        rows = bay["parts"]
+        if not rows["Glass"].get("pane_caps"):
+            return {"status": "UNMEASURED", "reason": "missing_native_glass_caps"}
+        wall, frame, glass = (_box(rows[k]) for k in ("Wall", "Frame", "Glass"))
+        _check_hole(rows["Wall"], wall, frame)
+        xs = _pane_columns(rows, frame, glass)
+        zs = sorted(set(tuple(c[3:]) for c in rows["Glass"]["pane_caps"]))
+        def centers(intervals):
+            start, end = intervals[0][0], intervals[-1][1]
+            return [round(((a[1] + b[0]) / 2 - start) / (end - start), 5)
+                    for a, b in zip(intervals, intervals[1:])]
+        return {"status": "ALIGNED", "panes": len(xs) * len(zs),
+                "mullions": centers(xs), "transoms": centers(zs),
+                "opening_width_mm": round(frame[1][0] - frame[0][0], 2),
+                "frame_in_wall_mm": round(frame[0][1] - wall[0][1], 2),
+                "glass_in_frame_mm": round(glass[0][1] - frame[0][1], 2)}
+    except ValueError as error:
+        return {"status": "MISALIGNED", "reason": str(error)}
+    except (TypeError, AttributeError, IndexError, KeyError, ArithmeticError):
+        return {"status": "UNMEASURED", "reason": "incomplete_native_readback"}
+
+
 def _pane_shifts(columns, left, change):
     lo, hi = columns[0][0], columns[-1][1]
     # Keep each mullion's width fixed and its center proportional to the clear opening.

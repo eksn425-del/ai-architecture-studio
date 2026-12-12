@@ -66,14 +66,96 @@ def test_scope_binding_survives_restart_and_rejects_changes(tmp_path,changed):
         resumed=ArchitectureContext(tmp_path,'execute',[tmp_path/'ref.png'],[],{})
     with pytest.raises(ValueError):resumed.execution_parts()
 
+def make_views(tmp_path):
+    from PIL import Image
+    import hashlib
+    folder = tmp_path/'outputs'/'renders'
+    folder.mkdir(parents=True,exist_ok=True)
+    records = {}
+    for n, v in enumerate(('front','oblique','roof')):
+        p = folder/(v+'.png')
+        pixels = Image.new('RGB',(80,80),'white')
+        pixels.paste('black',(n*10,2,n*10+25,64))
+        pixels.save(p)
+        records[v] = {'root_pid':19,'revision':4,'view':v,'path':str(p),
+                      'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
+    return records
+
+
 def test_actual_shared_revision_invalidates_stale_views(tmp_path):
     state={};c=context(tmp_path,'execute',state)
-    state['harness_building']={'revision':4}
-    q={'views':{v:{'revision':4} for v in ('front','oblique','roof')}}
+    state['harness_building']={'root_pid':19,'revision':4}
+    q={'views':make_views(tmp_path)}
     assert c.review(q)['evidence_current']
     state['harness_building']['revision']=5
     assert c.review(q)['missing_current_views']==['front','oblique','roof']
     assert c.review(q)['native_reopen']=='NOT_RUN'
+
+
+@pytest.mark.parametrize("defect", ["missing","wrong_root","corrupt","digest","blank","copy","outside","focus","pending"])
+def test_reject_untrustworthy_views(tmp_path,defect):
+    import hashlib
+    from PIL import Image
+    state={'harness_building':{'revision':4,'root_pid':19}}
+    c=context(tmp_path,'execute',state)
+    views=make_views(tmp_path)
+    rec=views['front']
+    p=Path(rec['path'])
+    if defect=='missing':
+        rec['path']=str(p.with_name("absent.png"))
+    if defect=='wrong_root':
+        rec['root_pid']=28
+    if defect=='corrupt':
+        p.write_bytes(b'not an image')
+    if defect=='blank':
+        Image.new('RGB',(200,200),'gray').save(p)
+    if defect=='copy':
+        with Image.open(views['roof']['path']) as im:
+            im.save(p,compress_level=1)
+    if defect=='outside':
+        p=tmp_path/'elsewhere.png'
+        p.write_bytes(Path(rec['path']).read_bytes())
+        rec['path']=str(p)
+    if defect=='focus':
+        rec['focus_path']=['Stair']
+    if defect=='pending':
+        state['harness_building']['durability_status']='unconfirmed'
+    rec['sha256']='a'*64 if defect=='digest' else hashlib.sha256(p.read_bytes()).hexdigest()
+    report=c.review({'views':views})
+    assert not report['evidence_current'] and 'front' in report['view_issues']
+    if defect=="copy":
+        assert report['missing_current_views']==['front','roof']
+
+
+def test_joint_requires_actual_remeasurement_on_same_paths(tmp_path):
+    state={'harness_building':{'revision':4,'root_pid':19}}
+    c=context(tmp_path,'execute',state)
+    j=dict(revision=4,root_pid=19,status='NO_SEAM',negative_path=['Slab'],positive_path=['Landing'],
+           position_mm=15,span_mm=[0,1200],axis='x',elevation_mm=3100)
+    assert c.review({'level_joints':[j]})['geometry_status']=='FAIL'
+    state['harness_building']['revision']=5
+    assert c.review({})['geometry_status']=='RECHECK'
+    fixed=dict(j,revision=5,status='FULL_WIDTH')
+    assert c.review({'level_joints':[dict(fixed,span_mm=[0,1000])]})['geometry_status']=='RECHECK'
+    assert c.review({'level_joints':[fixed]})['geometry_status']=='MEASURED_SUBSET'
+    assert c.review({})['geometry_status']=='NOT_RUN'
+
+
+def test_moved_seam_needs_both_stations_and_same_span(tmp_path):
+    state={'harness_building':{'revision':17,'root_pid':19}}
+    c=context(tmp_path,'execute',state)
+    old=dict(revision=17,root_pid=19,status='NO_SEAM',negative_path=['Slab'],positive_path=['Landing'],
+             position_mm=15860,span_mm=[350,1550],axis='x',elevation_mm=3500,
+             negative_levels_at_plane_mm=[3500],positive_levels_at_plane_mm=[3500],read_only=True)
+    assert c.review({'level_joints':[old]})['geometry_status']=='FAIL'
+    state['harness_building']['revision']=18
+    new=dict(old,revision=18,status='FULL_WIDTH',position_mm=15800,shared_intervals_mm=[[350,1550]])
+    assert c.review({'level_joints':[new]})['geometry_status']=='RECHECK'
+    gone=dict(old,revision=18,negative_levels_at_plane_mm=[7200],positive_beyond_plane_mm=[[350,1550]])
+    for _ in range(2):
+        report=c.review({'level_joints':[gone,new]})
+        assert len(report['superseded_joint_stations'])==1 and report['geometry_status']=='MEASURED_SUBSET'
+    assert c.review({'level_joints':[gone,dict(new,span_mm=[355,1550])]})['geometry_status']=='FAIL'
     with pytest.raises(ValueError):c.save_graph(graph())
 
 

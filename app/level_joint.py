@@ -106,14 +106,16 @@ def measure_joint(negative_faces, positive_faces, *, position_mm, elevation_mm, 
                 supported.append([lo, hi])
             if any(side * offset < 0 for offset in offsets):
                 crossing.append([lo, hi])
-        return _subtract(_merge(supported), _merge(crossing)), sorted(z_levels)
+        return _subtract(_merge(supported), _merge(crossing)), sorted(z_levels), _merge(crossing)
 
-    negative, negative_levels = edge(negative_faces, -1)
-    positive, positive_levels = edge(positive_faces, 1)
+    negative, negative_levels, negative_overrun = edge(negative_faces, -1)
+    positive, positive_levels, positive_overrun = edge(positive_faces, 1)
     shared = _merge([max(a, c), min(b, d)] for a, b in negative for c, d in positive)
     missing = _subtract([span_mm], shared)
     clean = lambda intervals: [[round(a, 3), round(b, 3)] for a, b in intervals]
     return {"status": "FULL_WIDTH" if not missing else "PARTIAL_WIDTH" if shared else "NO_SEAM",
+            "negative_beyond_plane_mm": clean(negative_overrun),
+            "positive_beyond_plane_mm": clean(positive_overrun),
             "negative_levels_at_plane_mm": negative_levels, "positive_levels_at_plane_mm": positive_levels,
             "shared_intervals_mm": clean(shared), "missing_intervals_mm": clean(missing),
             "covered_width_mm": round(sum(b - a for a, b in shared), 3),

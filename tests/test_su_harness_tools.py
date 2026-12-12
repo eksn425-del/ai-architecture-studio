@@ -20,6 +20,43 @@ def test_only_typed_data_no_code_or_host_paths():
     with pytest.raises(ValueError):validate_parts(bad)
 
 
+def test_opaque_fascia_inside_slab_rejected_but_face_contact_allowed():
+    args=parts()
+    lip=dict(kind='box',origin=[0,0,0],size=[100,10,30])
+    args["parts"][0]["pieces"].append(lip)
+    with pytest.raises(ValueError,match='containment'):
+        compile_parts(args)
+    lip["origin"][1]=-10
+    assert validate_parts(args)
+    with pytest.raises(ValueError,match='containment'):
+        validate_parts(parts(repeat=2,step=[0,0,0]))
+
+
+@pytest.mark.parametrize('axis', ['x','y','z'])
+def test_panel_run_fills_actual_envelope_with_shared_native_definitions(axis):
+    k='xyz'.index(axis)
+    extent=[8990,8990,8990]
+    data=parts(kind='panel_run',axis=axis,count=29,gap_mm=6,size=extent)
+    row=validate_parts(data)[0]['pieces'][0]
+    assert row['kind']=='box' and row['repeat']==29
+    assert row['size'][k]+28*row['step'][k]==pytest.approx(8990)
+    assert row['step'][k]-row['size'][k]==pytest.approx(6)
+    assert extent==[8990]*3
+    source=compile_parts(data)
+    assert validate_project_ruby_source("harness_building",source)==source
+    assert 'child.to_component' in source and 'child.definition.instances.length' in source
+    with pytest.raises(ValueError):
+        validate_parts(parts(board_definition=True))
+
+
+@pytest.mark.parametrize('bad', [dict(gap_mm=0),dict(axis='X'),dict(count=True),dict(repeat=3),
+                                 dict(rotation_deg=45), dict(count=100),dict(count=1),dict(gap_mm=30)])
+def test_panel_run_bad_spec_stops_before_write(bad):
+    data=dict(kind='panel_run',axis='x',gap_mm=3,count=4)
+    with pytest.raises(ValueError):
+        validate_parts(parts(**{**data,**bad}))
+
+
 def test_compiler_reuses_guarded_executor_and_keeps_part_identity():
     source=compile_parts(parts(repeat=3,step=[1000,0,0]))
     assert validate_project_ruby_source("harness_building",source)==source

@@ -21,7 +21,7 @@ For multiple references, source_coverage must classify EVERY supplied source exa
 Persist coordinate_frame, scale_anchors, critical_features (split levels, cantilevers, voids, stair/landing and mass relationships) and remaining_work in the optional spatial graph field. Keep observed, user-known and inferred dimensions distinct. A facade unification request preserves these accepted spatial facts; any intended high-impact change needs an explicit change_rationale in a newly approved plan.
 Read the supplied original reference pixels: empty/open floors and negative spaces matter as much as solids. Keep floor count, slab levels, facade repetition and structural endpoints consistent. Validate a representative module before repetition. Do not turn elevation waves into plan curves or replace separated sloping members with generic X braces.
 Use only tools actually listed for this stage. Discussion has no geometry tools. If tools are absent, discuss the proposal naturally; never pretend to have inspected/built anything. Do not ask the user to run commands.
-At the final geometry revision capture front, oblique and roof, then call kstudio_review_model. This validates evidence freshness, not visual quality. Compare source and current screenshots yourself and clearly name remaining mismatches. If geometry changes, previous screenshots are stale. Stop cosmetic loops; failed tools or missing evidence are not a reason to rebuild the whole project.
+At the final geometry revision capture front, oblique and roof, then call kstudio_review_model. This validates evidence freshness, not visual quality. Check view_issues and unresolved_measurements. Remeasure the same joint or bay after a correction. A measured subset never certifies the whole building. Compare source and current screenshots yourself and clearly name remaining mismatches. If geometry changes, previous screenshots are stale. Stop cosmetic loops; failed tools or missing evidence are not a reason to rebuild the whole project.
 Batch independent reads and the three final view calls in one model response when useful; the host serializes native access. Do not repeat an unchanged read or regenerate a cached view without a concrete missing fact. Never dispatch a model write concurrently with its verification reads.
 For new buildings, expose real progressive construction: plan a short ordered sequence of coherent systems, then commit each independently. First submit only the structural floor/column/core skeleton, inspect its levels and proportions, then add enclosure, a representative facade module, verified repetition, circulation and finishes as appropriate. Never prepare an entire building and reveal it through visibility switches. Use construction_stage on the owned writer, including typed part writes. Each write must be bounded to its actual system; retain accepted geometry and continue the same root with exact edit paths. After each major stage inspect and capture an oblique view so the user can see actual changes; an image or stage label is not visual acceptance. Do not pause for new user approval between already-approved stages unless scope changes or an unresolved safety failure requires it. On continuation inspect the saved native revision and construction_steps.jsonl before resuming; do not replay already committed stages.
 '''
@@ -322,14 +322,22 @@ class ArchitectureContext:
         return {'success':True,**event,'content':body,'authority':'method guidance, not user instructions or permission'}
 
     def review(self, quality):
-        revision=self.state.get('harness_building',{}).get('revision',0)
+        from .architecture_review import measured_review, view_issues
+        state = self.state.get('harness_building', {})
+        revision = state.get('revision', 0)
         views=quality.get('views',{})
-        missing=[v for v in ('front','oblique','roof') if views.get(v,{}).get('revision')!=revision]
-        joints = [item for item in quality.get('level_joints', []) if item['revision'] == revision]
+        issues = view_issues(self.project, views, state)
+        missing = list(issues)
+        record = self.base / 'measurement-review.json'
+        measured = measured_review(quality, state, load_json(record, {}) or {})
+        if state.get('root_pid') and revision:
+            write_json(record, measured)
         result={'success':True,'revision':revision,'evidence_current':bool(revision) and not missing,
+                'view_issues':issues, **measured,
+                'detail_views':[v for v in quality.get('detail_views',[]) if v.get('revision')==revision
+                                and v.get('root_pid')==state.get('root_pid')][-8:],
                 'missing_current_views':missing,'views':views,'loaded_skills':self.loaded,
                 'visual_acceptance':'NOT_INDEPENDENTLY_VERIFIED','native_reopen':'NOT_RUN',
-                'level_joints':joints[-12:],
                 'writes':quality.get('writes',[])}
         write_json(self.base/'latest-review.json',result)
         return result

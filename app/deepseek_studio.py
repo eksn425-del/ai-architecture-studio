@@ -173,6 +173,11 @@ This directory belongs to this single architectural project. Preserve the user's
                 if not review['evidence_current']:
                     # No additional inference or silent geometry retry. Candor is
                     # enforced even when the model omits its final review tool.
-                    result.reply+='\n\n验收记录：当前模型的最终视图尚不齐全（'+ '、'.join(review['missing_current_views'])+'），本轮不能标为完整验收。已完成的模型工作保留。'
+                    labels = {'front':'正面','oblique':'斜视','roof':'屋顶'}
+                    result.reply+='\n\n当前模型的最终视图尚不齐全，需重新核对' + '、'.join(labels[v] for v in review['missing_current_views']) + '。已完成的模型工作保留。'
+                if review.get('unresolved_measurements'):
+                    count = len(review['unresolved_measurements'])
+                    reason = '实测发现接边或窗洞不吻合' if review['geometry_status'] == 'FAIL' else '局部构件需要复测'
+                    result.reply += f'\n\n{reason}，仍有 {count} 处待核对。本轮未通过几何验收。'
             architecture.memory()
             return result

@@ -4,6 +4,19 @@ from scripts.audit_architecture_contacts import stair_terminals
 from app.level_joint import measure_joint
 
 
+def test_overlap_diagnosis_distinguishes_overshoot_from_a_gap():
+    def slab(a,b):
+        return [[[a,0,3500],[b,0,3500],[a,1400,3500]],[[b,0,3500],[b,1400,3500],[a,1400,3500]]]
+    def inspect(edge):
+        return measure_joint(slab(0,edge),slab(15800,17200),axis='x',position_mm=15800,
+                             elevation_mm=3500,span_mm=[100,1300])
+    overlap, gap, flush = inspect(15860), inspect(15740), inspect(15800)
+    assert overlap['status']==gap['status']=='NO_SEAM'
+    assert overlap['negative_beyond_plane_mm']==[[100,1300]]
+    assert not gap['negative_beyond_plane_mm'] and not gap['positive_beyond_plane_mm']
+    assert flush['status']=='FULL_WIDTH' and flush['covered_width_mm']==1200
+
+
 def test_interior_crossing_is_detected_even_without_shared_vertices():
     a=[[0,0,0],[10,0,0],[0,10,0]]
     b=[[2,2,-5],[2,2,5],[3,3,5]]

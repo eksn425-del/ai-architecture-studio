@@ -112,6 +112,32 @@ def test_bad_signature_future_heartbeat_and_stopped_cannot_route(paired, tmp_pat
         ci.target_for_request(paired, directory)
 
 
+def test_clock_does_not_predate_heartbeat_during_roster_scan(paired,tmp_path,monkeypatch):
+    _,_,path=project(tmp_path)
+    heartbeat(paired,1,path,last_seen=101.0)
+    now=[100.0]
+    verified=bridge.verified
+    def read_while_clock_advances(*args):
+        now[0]=102.0
+        return verified(*args)
+    monkeypatch.setattr(ci.time,'time',lambda:now[0])
+    monkeypatch.setattr(bridge,'verified',read_while_clock_advances)
+    assert ci.instances(paired)[0]['status']=='live'
+    assert ci.instances(paired,now=100.0)[0]['status']=='stale'
+
+
+def test_brief_roster_gap_never_routes_to_another_process_or_retries_writes(paired,tmp_path,monkeypatch):
+    _,directory,path=project(tmp_path)
+    one=heartbeat(paired,1,path)
+    two=heartbeat(paired,2,path)
+    ci.write_selection(paired,directory,one)
+    roster=iter([[dict(two,status='live')], [dict(two,status='live')], [dict(one,status='live')]])
+    monkeypatch.setattr(ci,'instances',lambda root: next(roster))
+    with pytest.raises(ValueError):
+        ci.target_for_request(paired,directory)
+    assert ci.target_for_request(paired,directory,wait_for_read=True)['instance_id']==one['instance_id']
+
+
 def test_recent_stale_selected_heartbeat_can_refresh_read_but_cannot_route_write(paired, tmp_path, monkeypatch):
     from app import connector_instances as service
     project = tmp_path / 'project'

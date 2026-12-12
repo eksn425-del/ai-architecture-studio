@@ -118,7 +118,6 @@ def instances(root, *, now=None):
     from .public_connector import verified
     root = Path(root)
     token = _config(root)['token']
-    now = time.time() if now is None else now
     result = []
     for path in sorted((root / 'instances').glob('*.json')):
         try:
@@ -128,7 +127,9 @@ def instances(root, *, now=None):
             iid = value.get('instance_id', '')
             if not _instance_id.fullmatch(iid) or path.stem != iid or str(value.get('pid')) != iid.split('-')[0]:
                 continue
-            age = now - float(value['last_seen'])
+            # A heartbeat may be replaced while the directory is being scanned.
+            # Sample after verifying that particular file. Reject future timestamps.
+            age = (time.time() if now is None else now) - float(value['last_seen'])
             value['status'] = ('stopped' if value.get('state') == 'stopped' else
                                'live' if 0 <= age <= HEARTBEAT_TTL else 'stale')
             result.append(value)
@@ -150,14 +151,19 @@ def target_for_request(root, project, *, identity_only=False, wait_for_read=Fals
     if selected:
         current = next((i for i in live if i['instance_id'] == selected['instance_id']), None)
         stale = next((i for i in roster if i['instance_id'] == selected['instance_id'] and i['status'] == 'stale'), None)
-        if (not current and wait_for_read and stale
-                and 0 < time.time() - float(stale['last_seen']) <= HEARTBEAT_TTL + 2):
+        missing = not any(i['instance_id'] == selected['instance_id'] for i in roster)
+        if (not current and wait_for_read and (missing or (stale
+                and 0 < time.time() - float(stale['last_seen']) <= HEARTBEAT_TTL + 2))):
             # A long SketchUp main-thread operation may delay one heartbeat.
             # Wait for the same signed process; this never retries a native request.
-            deadline = time.monotonic() + 2
+            deadline = time.monotonic() + (0.6 if missing else 2)
             while not current and time.monotonic() < deadline:
                 time.sleep(.1)
-                current = next((i for i in instances(root) if i['instance_id'] == selected['instance_id'] and i['status'] == 'live'), None)
+                observed = next((i for i in instances(root) if i['instance_id'] == selected['instance_id']), None)
+                if observed and observed['status'] == 'stopped':
+                    break
+                if observed and observed['status'] == 'live':
+                    current = observed
             if read_selection(root, project) != selected:
                 raise ValueError('读回前选择的 SketchUp 窗口已变化，请重新核对。')
         if not current:
