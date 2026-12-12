@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "test_id": "2026-12-12-workshop-quality-cycle",
+  "status": "PARTIAL",
+  "base_commit": "d474f341b685462f4dc7ec60607c776994ce7bfd",
+  "candidate_commit": "427a49438a1bba6c547d5923379582de98a0a4e6",
+  "local_snapshot": "82df08e784db5c4b263bec12486f0072f802c9ee6f8983dafd96fc2e14902359",
+  "geometry_committed": true,
+  "source_case": "Historic synthetic arts workshop SHA256 79bd4b0b79c14e76c1047ba7802b9733895f57eddf09be5fef8a1a4b1774cbc8; private local calibration reference, no new LLM",
+  "model": {
+    "actual": "NOT_RUN (tester-driven parameterized tool surface)",
+    "runtime": "SUHarnessTools / ProjectRuby / paired public connector",
+    "reasoning_effort": null
+  },
+  "environment": {
+    "sketchup": "24.0.484",
+    "os": "Windows",
+    "profile": "isolated desktop preview"
+  },
+  "qa": {
+    "native_reopen": "PASS",
+    "scope": "PASS",
+    "seam": "PASS at measured spans",
+    "visual": "PARTIAL",
+    "independent_critic": "NOT_RUN",
+    "strangers": "NOT_RUN",
+    "web_download": "NOT_RUN",
+    "release": "HOLD"
+  }
+}

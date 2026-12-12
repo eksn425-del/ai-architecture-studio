@@ -1,0 +1,820 @@
+{
+  "score_type": "developer calibration, no first-use data",
+  "results": {
+    "r15": {
+      "verdict": "FAIL",
+      "demonstrated": 47,
+      "unseen": 25,
+      "categories": {
+        "model": {
+          "earned": 32,
+          "weight": 60,
+          "unseen": 0
+        },
+        "stability": {
+          "earned": 10,
+          "weight": 20,
+          "unseen": 10
+        },
+        "delivery": {
+          "earned": 5,
+          "weight": 10,
+          "unseen": 5
+        },
+        "novice": {
+          "earned": 0,
+          "weight": 10,
+          "unseen": 10
+        }
+      },
+      "points": {
+        "massing": 6,
+        "openings": 6,
+        "entry_circulation": 4,
+        "terrace_roof": 4,
+        "material_detail": 2,
+        "opening_geometry": 5,
+        "assembly_contacts": 0,
+        "circulation_seam": 0,
+        "editable_hierarchy": 5,
+        "local_edit": 5,
+        "keep": 5,
+        "interruption_recovery": null,
+        "no_duplicate_commit": null,
+        "native_reopen": 5,
+        "actual_download": null,
+        "first_setup": null,
+        "unaided_iteration": null
+      },
+      "failed": [
+        "assembly_contacts",
+        "circulation_seam"
+      ],
+      "untested": [
+        "interruption_recovery",
+        "no_duplicate_commit",
+        "actual_download",
+        "first_setup",
+        "unaided_iteration"
+      ],
+      "blockers": [
+        "calibration_only",
+        "needs_independent_review",
+        "not_unaided",
+        "missing_blind_review",
+        "missing_client_trace",
+        "missing_provider_receipt",
+        "failed_checks",
+        "unknown_checks",
+        "below_target"
+      ],
+      "ranked_gaps": [
+        "material_detail",
+        "circulation_seam",
+        "assembly_contacts",
+        "terrace_roof",
+        "entry_circulation",
+        "openings",
+        "massing"
+      ]
+    },
+    "r16": {
+      "verdict": "FAIL",
+      "demonstrated": 51,
+      "unseen": 25,
+      "categories": {
+        "model": {
+          "earned": 36,
+          "weight": 60,
+          "unseen": 0
+        },
+        "stability": {
+          "earned": 10,
+          "weight": 20,
+          "unseen": 10
+        },
+        "delivery": {
+          "earned": 5,
+          "weight": 10,
+          "unseen": 5
+        },
+        "novice": {
+          "earned": 0,
+          "weight": 10,
+          "unseen": 10
+        }
+      },
+      "points": {
+        "massing": 6,
+        "openings": 6,
+        "entry_circulation": 4,
+        "terrace_roof": 6,
+        "material_detail": 4,
+        "opening_geometry": 5,
+        "assembly_contacts": 5,
+        "circulation_seam": 0,
+        "editable_hierarchy": 0,
+        "local_edit": 5,
+        "keep": 5,
+        "interruption_recovery": null,
+        "no_duplicate_commit": null,
+        "native_reopen": 5,
+        "actual_download": null,
+        "first_setup": null,
+        "unaided_iteration": null
+      },
+      "failed": [
+        "circulation_seam",
+        "editable_hierarchy"
+      ],
+      "untested": [
+        "interruption_recovery",
+        "no_duplicate_commit",
+        "actual_download",
+        "first_setup",
+        "unaided_iteration"
+      ],
+      "blockers": [
+        "calibration_only",
+        "needs_independent_review",
+        "not_unaided",
+        "missing_blind_review",
+        "missing_client_trace",
+        "missing_provider_receipt",
+        "failed_checks",
+        "unknown_checks",
+        "below_target"
+      ],
+      "ranked_gaps": [
+        "editable_hierarchy",
+        "circulation_seam",
+        "material_detail",
+        "entry_circulation",
+        "terrace_roof",
+        "openings",
+        "massing"
+      ]
+    },
+    "r17": {
+      "verdict": "FAIL",
+      "demonstrated": 56,
+      "unseen": 25,
+      "categories": {
+        "model": {
+          "earned": 41,
+          "weight": 60,
+          "unseen": 0
+        },
+        "stability": {
+          "earned": 10,
+          "weight": 20,
+          "unseen": 10
+        },
+        "delivery": {
+          "earned": 5,
+          "weight": 10,
+          "unseen": 5
+        },
+        "novice": {
+          "earned": 0,
+          "weight": 10,
+          "unseen": 10
+        }
+      },
+      "points": {
+        "massing": 6,
+        "openings": 6,
+        "entry_circulation": 4,
+        "terrace_roof": 6,
+        "material_detail": 4,
+        "opening_geometry": 5,
+        "assembly_contacts": 5,
+        "circulation_seam": 0,
+        "editable_hierarchy": 5,
+        "local_edit": 5,
+        "keep": 5,
+        "interruption_recovery": null,
+        "no_duplicate_commit": null,
+        "native_reopen": 5,
+        "actual_download": null,
+        "first_setup": null,
+        "unaided_iteration": null
+      },
+      "failed": [
+        "circulation_seam"
+      ],
+      "untested": [
+        "interruption_recovery",
+        "no_duplicate_commit",
+        "actual_download",
+        "first_setup",
+        "unaided_iteration"
+      ],
+      "blockers": [
+        "calibration_only",
+        "needs_independent_review",
+        "not_unaided",
+        "missing_blind_review",
+        "missing_client_trace",
+        "missing_provider_receipt",
+        "failed_checks",
+        "unknown_checks",
+        "below_target"
+      ],
+      "ranked_gaps": [
+        "circulation_seam",
+        "material_detail",
+        "entry_circulation",
+        "terrace_roof",
+        "openings",
+        "massing"
+      ]
+    },
+    "r18": {
+      "verdict": "PARTIAL",
+      "demonstrated": 61,
+      "unseen": 25,
+      "categories": {
+        "model": {
+          "earned": 46,
+          "weight": 60,
+          "unseen": 0
+        },
+        "stability": {
+          "earned": 10,
+          "weight": 20,
+          "unseen": 10
+        },
+        "delivery": {
+          "earned": 5,
+          "weight": 10,
+          "unseen": 5
+        },
+        "novice": {
+          "earned": 0,
+          "weight": 10,
+          "unseen": 10
+        }
+      },
+      "points": {
+        "massing": 6,
+        "openings": 6,
+        "entry_circulation": 4,
+        "terrace_roof": 6,
+        "material_detail": 4,
+        "opening_geometry": 5,
+        "assembly_contacts": 5,
+        "circulation_seam": 5,
+        "editable_hierarchy": 5,
+        "local_edit": 5,
+        "keep": 5,
+        "interruption_recovery": null,
+        "no_duplicate_commit": null,
+        "native_reopen": 5,
+        "actual_download": null,
+        "first_setup": null,
+        "unaided_iteration": null
+      },
+      "failed": [],
+      "untested": [
+        "interruption_recovery",
+        "no_duplicate_commit",
+        "actual_download",
+        "first_setup",
+        "unaided_iteration"
+      ],
+      "blockers": [
+        "calibration_only",
+        "needs_independent_review",
+        "not_unaided",
+        "missing_blind_review",
+        "missing_client_trace",
+        "missing_provider_receipt",
+        "unknown_checks",
+        "below_target"
+      ],
+      "ranked_gaps": [
+        "material_detail",
+        "entry_circulation",
+        "terrace_roof",
+        "openings",
+        "massing"
+      ]
+    }
+  },
+  "observations": {
+    "r15": {
+      "massing": {
+        "grade": 3,
+        "note": "两层砖体和顶层退台明确，顶层玻璃起点与侧墙宽度仍有偏差。",
+        "proof": [
+          "ref",
+          "image",
+          "views"
+        ]
+      },
+      "openings": {
+        "grade": 3,
+        "note": "中层四跨和首层三跨可辨，窗分格比例近似，横向板带偏重。",
+        "proof": [
+          "ref",
+          "image",
+          "views"
+        ]
+      },
+      "entry_circulation": {
+        "grade": 2,
+        "note": "左侧凹入口仍简化。外梯向前伸，侧门开口、平台和梯脚与原图关系仍有差距。",
+        "proof": [
+          "ref",
+          "image",
+          "views"
+        ]
+      },
+      "terrace_roof": {
+        "grade": 2,
+        "note": "檐板厚重，侧边栏杆连成黑带。",
+        "proof": [
+          "ref",
+          "image",
+          "views"
+        ]
+      },
+      "material_detail": {
+        "grade": 1,
+        "note": "顶层为整块平涂，砖墙与木墙均缺表面细节。",
+        "proof": [
+          "ref",
+          "image",
+          "views"
+        ]
+      },
+      "opening_geometry": {
+        "grade": 1,
+        "note": "7 个开间共 28 块玻璃，洞口、框与玻璃双面边界一致。r15 和 r18 分别测量，中间版本用不变指纹核对。",
+        "proof": [
+          "geometry",
+          "write"
+        ]
+      },
+      "assembly_contacts": {
+        "grade": 0,
+        "note": "薄檐完全埋入厚板。",
+        "proof": [
+          "geometry",
+          "write"
+        ]
+      },
+      "circulation_seam": {
+        "grade": 0,
+        "note": "板边越过平台起点 60 mm。r17 原生检测未通过，前两版对应构件指纹相同。",
+        "proof": [
+          "geometry",
+          "write"
+        ]
+      },
+      "editable_hierarchy": {
+        "grade": 1,
+        "note": "开间独立成组，单扇改动后保留三扇相邻窗。",
+        "proof": [
+          "geometry",
+          "write"
+        ]
+      },
+      "local_edit": {
+        "grade": 1,
+        "note": "单窗增宽至 3,200 mm。 由测试者调用受控工具。",
+        "proof": [
+          "write",
+          "geometry"
+        ]
+      },
+      "keep": {
+        "grade": 1,
+        "note": "根下其余分组的几何、材质、身份和变换经核对保持。",
+        "proof": [
+          "write"
+        ]
+      },
+      "native_reopen": {
+        "grade": 1,
+        "note": "SketchUp 2024 重开检查点，整份文档、主体、显示设置指纹一致。",
+        "proof": [
+          "save"
+        ]
+      },
+      "interruption_recovery": {
+        "grade": null,
+        "note": "本批次有截图连接中断，未进行写入中断恢复实测。",
+        "proof": []
+      },
+      "no_duplicate_commit": {
+        "grade": null,
+        "note": "本批次未模拟真实未知提交。",
+        "proof": []
+      },
+      "actual_download": {
+        "grade": null,
+        "note": "从磁盘检查点重开，尚未经过客户端实际下载。",
+        "proof": []
+      },
+      "first_setup": {
+        "grade": null,
+        "note": "本机启动自测已通过，缺少陌生人独立连接记录。",
+        "proof": []
+      },
+      "unaided_iteration": {
+        "grade": null,
+        "note": "没有陌生人完整建模、修改、保存的记录。",
+        "proof": []
+      }
+    },
+    "r16": {
+      "massing": {
+        "grade": 3,
+        "note": "两层砖体和顶层退台明确，顶层玻璃起点与侧墙宽度仍有偏差。",
+        "proof": [
+          "ref",
+          "image",
+          "views"
+        ]
+      },
+      "openings": {
+        "grade": 3,
+        "note": "中层四跨和首层三跨可辨，窗分格比例近似，横向板带偏重。",
+        "proof": [
+          "ref",
+          "image",
+          "views"
+        ]
+      },
+      "entry_circulation": {
+        "grade": 2,
+        "note": "左侧凹入口仍简化。外梯向前伸，侧门开口、平台和梯脚与原图关系仍有差距。",
+        "proof": [
+          "ref",
+          "image",
+          "views"
+        ]
+      },
+      "terrace_roof": {
+        "grade": 3,
+        "note": "薄檐和屋面收边已分层，栏杆侧视仍连成黑带。",
+        "proof": [
+          "ref",
+          "image",
+          "views"
+        ]
+      },
+      "material_detail": {
+        "grade": 2,
+        "note": "可辨木墙竖向分缝，砖墙仍为纯色，缺砖缝、木纹和窗台细部。",
+        "proof": [
+          "ref",
+          "image",
+          "views"
+        ]
+      },
+      "opening_geometry": {
+        "grade": 1,
+        "note": "7 个开间共 28 块玻璃，洞口、框与玻璃双面边界一致。r15 和 r18 分别测量，中间版本用不变指纹核对。",
+        "proof": [
+          "geometry",
+          "write"
+        ]
+      },
+      "assembly_contacts": {
+        "grade": 1,
+        "note": "屋面芯层、檐下板和金属盖板分别占据相接的高度区间。",
+        "proof": [
+          "geometry",
+          "write"
+        ]
+      },
+      "circulation_seam": {
+        "grade": 0,
+        "note": "板边越过平台起点 60 mm。r17 原生检测未通过，前两版对应构件指纹相同。",
+        "proof": [
+          "geometry",
+          "write"
+        ]
+      },
+      "editable_hierarchy": {
+        "grade": 0,
+        "note": "木板有 98 个独立定义，不能按排联动编辑。",
+        "proof": [
+          "geometry",
+          "write"
+        ]
+      },
+      "local_edit": {
+        "grade": 1,
+        "note": "替换屋檐和顶层木墙。 由测试者调用受控工具。",
+        "proof": [
+          "write",
+          "geometry"
+        ]
+      },
+      "keep": {
+        "grade": 1,
+        "note": "根下其余分组的几何、材质、身份和变换经核对保持。",
+        "proof": [
+          "write"
+        ]
+      },
+      "native_reopen": {
+        "grade": 1,
+        "note": "SketchUp 2024 重开检查点，整份文档、主体、显示设置指纹一致。",
+        "proof": [
+          "save"
+        ]
+      },
+      "interruption_recovery": {
+        "grade": null,
+        "note": "本批次有截图连接中断，未进行写入中断恢复实测。",
+        "proof": []
+      },
+      "no_duplicate_commit": {
+        "grade": null,
+        "note": "本批次未模拟真实未知提交。",
+        "proof": []
+      },
+      "actual_download": {
+        "grade": null,
+        "note": "从磁盘检查点重开，尚未经过客户端实际下载。",
+        "proof": []
+      },
+      "first_setup": {
+        "grade": null,
+        "note": "本机启动自测已通过，缺少陌生人独立连接记录。",
+        "proof": []
+      },
+      "unaided_iteration": {
+        "grade": null,
+        "note": "没有陌生人完整建模、修改、保存的记录。",
+        "proof": []
+      }
+    },
+    "r17": {
+      "massing": {
+        "grade": 3,
+        "note": "两层砖体和顶层退台明确，顶层玻璃起点与侧墙宽度仍有偏差。",
+        "proof": [
+          "ref",
+          "image",
+          "views"
+        ]
+      },
+      "openings": {
+        "grade": 3,
+        "note": "中层四跨和首层三跨可辨，窗分格比例近似，横向板带偏重。",
+        "proof": [
+          "ref",
+          "image",
+          "views"
+        ]
+      },
+      "entry_circulation": {
+        "grade": 2,
+        "note": "左侧凹入口仍简化。外梯向前伸，侧门开口、平台和梯脚与原图关系仍有差距。",
+        "proof": [
+          "ref",
+          "image",
+          "views"
+        ]
+      },
+      "terrace_roof": {
+        "grade": 3,
+        "note": "薄檐和屋面收边已分层，栏杆侧视仍连成黑带。",
+        "proof": [
+          "ref",
+          "image",
+          "views"
+        ]
+      },
+      "material_detail": {
+        "grade": 2,
+        "note": "可辨木墙竖向分缝，砖墙仍为纯色，缺砖缝、木纹和窗台细部。",
+        "proof": [
+          "ref",
+          "image",
+          "views"
+        ]
+      },
+      "opening_geometry": {
+        "grade": 1,
+        "note": "7 个开间共 28 块玻璃，洞口、框与玻璃双面边界一致。r15 和 r18 分别测量，中间版本用不变指纹核对。",
+        "proof": [
+          "geometry",
+          "write"
+        ]
+      },
+      "assembly_contacts": {
+        "grade": 1,
+        "note": "屋面芯层、檐下板和金属盖板分别占据相接的高度区间。",
+        "proof": [
+          "geometry",
+          "write"
+        ]
+      },
+      "circulation_seam": {
+        "grade": 0,
+        "note": "板边越过平台起点 60 mm。r17 原生检测未通过，前两版对应构件指纹相同。",
+        "proof": [
+          "geometry",
+          "write"
+        ]
+      },
+      "editable_hierarchy": {
+        "grade": 1,
+        "note": "98 个木板实例分属三组定义，每排分别有 29、29、40 个实例。",
+        "proof": [
+          "geometry",
+          "write"
+        ]
+      },
+      "local_edit": {
+        "grade": 1,
+        "note": "只改变顶层木墙组织方式。 由测试者调用受控工具。",
+        "proof": [
+          "write",
+          "geometry"
+        ]
+      },
+      "keep": {
+        "grade": 1,
+        "note": "根下其余分组的几何、材质、身份和变换经核对保持。",
+        "proof": [
+          "write"
+        ]
+      },
+      "native_reopen": {
+        "grade": 1,
+        "note": "SketchUp 2024 重开检查点，整份文档、主体、显示设置指纹一致。",
+        "proof": [
+          "save"
+        ]
+      },
+      "interruption_recovery": {
+        "grade": null,
+        "note": "本批次有截图连接中断，未进行写入中断恢复实测。",
+        "proof": []
+      },
+      "no_duplicate_commit": {
+        "grade": null,
+        "note": "本批次未模拟真实未知提交。",
+        "proof": []
+      },
+      "actual_download": {
+        "grade": null,
+        "note": "从磁盘检查点重开，尚未经过客户端实际下载。",
+        "proof": []
+      },
+      "first_setup": {
+        "grade": null,
+        "note": "本机启动自测已通过，缺少陌生人独立连接记录。",
+        "proof": []
+      },
+      "unaided_iteration": {
+        "grade": null,
+        "note": "没有陌生人完整建模、修改、保存的记录。",
+        "proof": []
+      }
+    },
+    "r18": {
+      "massing": {
+        "grade": 3,
+        "note": "两层砖体和顶层退台明确，顶层玻璃起点与侧墙宽度仍有偏差。",
+        "proof": [
+          "ref",
+          "image",
+          "views"
+        ]
+      },
+      "openings": {
+        "grade": 3,
+        "note": "中层四跨和首层三跨可辨，窗分格比例近似，横向板带偏重。",
+        "proof": [
+          "ref",
+          "image",
+          "views"
+        ]
+      },
+      "entry_circulation": {
+        "grade": 2,
+        "note": "左侧凹入口仍简化。外梯向前伸，侧门开口、平台和梯脚与原图关系仍有差距。",
+        "proof": [
+          "ref",
+          "image",
+          "views"
+        ]
+      },
+      "terrace_roof": {
+        "grade": 3,
+        "note": "薄檐和屋面收边已分层，栏杆侧视仍连成黑带。",
+        "proof": [
+          "ref",
+          "image",
+          "views"
+        ]
+      },
+      "material_detail": {
+        "grade": 2,
+        "note": "可辨木墙竖向分缝，砖墙仍为纯色，缺砖缝、木纹和窗台细部。",
+        "proof": [
+          "ref",
+          "image",
+          "views"
+        ]
+      },
+      "opening_geometry": {
+        "grade": 1,
+        "note": "7 个开间共 28 块玻璃，洞口、框与玻璃双面边界一致。r15 和 r18 分别测量，中间版本用不变指纹核对。",
+        "proof": [
+          "geometry",
+          "write"
+        ]
+      },
+      "assembly_contacts": {
+        "grade": 1,
+        "note": "屋面芯层、檐下板和金属盖板分别占据相接的高度区间。",
+        "proof": [
+          "geometry",
+          "write"
+        ]
+      },
+      "circulation_seam": {
+        "grade": 1,
+        "note": "门洞 1,200 mm 与平台 1,400 mm 全宽接边通过。门槛及通行待复核。",
+        "proof": [
+          "geometry",
+          "write"
+        ]
+      },
+      "editable_hierarchy": {
+        "grade": 1,
+        "note": "98 个木板实例分属三组定义，每排分别有 29、29、40 个实例。",
+        "proof": [
+          "geometry",
+          "write"
+        ]
+      },
+      "local_edit": {
+        "grade": 1,
+        "note": "只修改楼板组，修正下层板边。 由测试者调用受控工具。",
+        "proof": [
+          "write",
+          "geometry"
+        ]
+      },
+      "keep": {
+        "grade": 1,
+        "note": "根下其余分组的几何、材质、身份和变换经核对保持。",
+        "proof": [
+          "write"
+        ]
+      },
+      "native_reopen": {
+        "grade": 1,
+        "note": "SketchUp 2024 重开检查点，整份文档、主体、显示设置指纹一致。",
+        "proof": [
+          "save"
+        ]
+      },
+      "interruption_recovery": {
+        "grade": null,
+        "note": "本批次有截图连接中断，未进行写入中断恢复实测。",
+        "proof": []
+      },
+      "no_duplicate_commit": {
+        "grade": null,
+        "note": "本批次未模拟真实未知提交。",
+        "proof": []
+      },
+      "actual_download": {
+        "grade": null,
+        "note": "从磁盘检查点重开，尚未经过客户端实际下载。",
+        "proof": []
+      },
+      "first_setup": {
+        "grade": null,
+        "note": "本机启动自测已通过，缺少陌生人独立连接记录。",
+        "proof": []
+      },
+      "unaided_iteration": {
+        "grade": null,
+        "note": "没有陌生人完整建模、修改、保存的记录。",
+        "proof": []
+      }
+    }
+  },
+  "first_use": {
+    "verdict": "HOLD",
+    "trials": 0,
+    "testers": 0,
+    "sources": 0,
+    "blockers": [
+      "insufficient_first_use_coverage"
+    ]
+  }
+}

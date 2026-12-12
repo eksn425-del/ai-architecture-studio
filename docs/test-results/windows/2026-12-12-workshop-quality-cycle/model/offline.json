@@ -1,0 +1,90 @@
+{
+  "regression": {
+    "final": {
+      "passed": 389,
+      "skipped": 2,
+      "duration_seconds": 104.815,
+      "skipped_names": [
+        "test_ruby_scope_contracts_when_ruby_is_available[path_scope_guard_test.rb]",
+        "test_ruby_scope_contracts_when_ruby_is_available[absent_path_creation_test.rb]"
+      ]
+    },
+    "sdk": {
+      "passed": 8,
+      "skipped": 0,
+      "duration_seconds": 105.76,
+      "skipped_names": []
+    }
+  },
+  "webview": [
+    {
+      "hidden_test": true,
+      "webview_loaded": true,
+      "verified_resources": true,
+      "paths": {
+        "/": 200,
+        "/static/studio.js": 200,
+        "/api/status": 200,
+        "/api/projects": 200
+      },
+      "seconds": 3.34,
+      "profile_on_E": true
+    },
+    {
+      "hidden_test": true,
+      "webview_loaded": true,
+      "verified_resources": true,
+      "paths": {
+        "/": 200,
+        "/static/studio.js": 200,
+        "/api/projects": 200,
+        "/api/status": 200
+      },
+      "seconds": 2.41,
+      "profile_on_E": true
+    }
+  ],
+  "local_transport": {
+    "boot1": {
+      "app": "ready",
+      "personal_desktop": true,
+      "installed_commit": "local-82df08e784db",
+      "native_agent_available": false,
+      "credential_storage": "windows-dpapi",
+      "credential_restore_error": false,
+      "sketchup_configured": true,
+      "runtime": "local"
+    },
+    "boot2": {
+      "app": "ready",
+      "personal_desktop": true,
+      "installed_commit": "local-82df08e784db",
+      "native_agent_available": false,
+      "credential_storage": "windows-dpapi",
+      "credential_restore_error": false,
+      "sketchup_configured": true,
+      "runtime": "local"
+    },
+    "no_provider_keys": true,
+    "inference_called": false,
+    "tool_names": [
+      "sketchup_apply_parts",
+      "sketchup_inspect_part",
+      "sketchup_measure_level_joint",
+      "sketchup_model_state",
+      "sketchup_view"
+    ],
+    "prompt_features": {
+      "resize_window": true,
+      "mullions": true,
+      "stair_flight": true,
+      "窗内另有分格": true,
+      "只改一扇矩形窗": true
+    },
+    "sketchup_view.focus_path": true,
+    "sketchup_inspect_part.offset": true,
+    "schema_checked": true,
+    "panel_run": true,
+    "full_official_sdk_loopback": true
+  }
+}

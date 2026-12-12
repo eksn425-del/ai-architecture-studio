@@ -1,3 +1,7 @@
+# 2026-12-13 · 本机建模优先
+
+当前只推进建模质量、稳定性和独立初用。按[迭代与评分说明](LOCAL_QUALITY_LOOP.md)继续。最新[工坊 r15 至 r18 记录](test-results/windows/2026-12-12-workshop-quality-cycle/README.md)为受控校准。建模自评 46/60，已证实 61/100，25 分未测。尚无留出图盲测或陌生人验收，暂缓商业化。原模型、桌面安装和先前失败继续保留。
+
 # R3 云端部署接续 — 2026-11-15
 
 PR28 的云端部署候选 `37a458f` 已真实跑完隔离 Linux Compose、官网 HTTPS、PostgreSQL、旧镜像回滚和切回。公网 staging 仍需获准主机与域名。桌面 beta10 冻结在 `d097b1a`。 [部署证据](release-gates/G08/STAGING_REHEARSAL_20261115.json) · [接入](release-gates/OWNER_ACTIONS.md#先启动封闭-staging)

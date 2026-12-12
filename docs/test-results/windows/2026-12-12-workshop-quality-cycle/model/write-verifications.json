@@ -1,0 +1,351 @@
+{
+  "r15": {
+    "guard": {
+      "status": "passed",
+      "guard": "deep_exact_paths_v2",
+      "allowed_paths": [
+        [
+          "UpperWindowBay",
+          "piece_0_3"
+        ]
+      ],
+      "required_deep_keep_paths": [],
+      "allowed_top_level": [
+        "UpperWindowBay"
+      ],
+      "protected_deep_geometry_and_loose_entities": true
+    },
+    "changed": [
+      "UpperWindowBay"
+    ],
+    "protected": [
+      "BrickBody_L1",
+      "BrickBody_L2",
+      "CornerLanding",
+      "CubeGlassWall",
+      "CubeRafters",
+      "CubeWoodWall",
+      "EastDoor",
+      "EntrancePorch",
+      "GroundShopfront",
+      "Roof",
+      "Site",
+      "SlabBand",
+      "StairFlight",
+      "StairRail",
+      "TerraceRail"
+    ],
+    "source_sha256": "81f9b1cbebb8f84111333fb269684c6244c66f6b582a358c018cf60c38de54ef",
+    "protection_detail": {
+      "BrickBody_L1": "31df3bf0c154239d868f71ae1babe2cb884f38bf59465e5ec4e1cd337240b906",
+      "BrickBody_L2": "404b072681936e6bb25db1b1b82a5acd908f00f7b54077cb90be090a40bb1802",
+      "CornerLanding": "f2bb8c78f56c765c88eedb6cd335ef9cb0353478450653daaf5ba234d8f7689b",
+      "CubeGlassWall": "9921804e27dd1be76360467b911685565215dbe3609a008d09d525f47389e44f",
+      "CubeRafters": "c12a66cca3097e41b10a4dfe648076e1c17d01c29c5886c5d179deea1b913f57",
+      "CubeWoodWall": "8ec406ba9800faea56febefd69ca2dbebe1940306baef011a858c38165d52732",
+      "EastDoor": "efffdfa0fee0b9b376bcf278bb2704e0643a47a21b334f9d39232decfd84b52a",
+      "EntrancePorch": "9e162f45102691054ce58667d63bd91dc89a1f62a63d2875af59d7ba7d8a753e",
+      "GroundShopfront": "aac321ba00f7d448dfe770cebfaa80315002d7e97a10ca8425b20628afea0cf7",
+      "Roof": "f1df102dc6278cd3cdca16544f4ac3cf37e02c4ce7048582a18c902a2fa2cb23",
+      "Site": "87ddb4dbd1d2d273458ddb011d1dda1216b509f8ae1029811992415fb84eadee",
+      "SlabBand": "ceba9254b06023f911286a1bb18c5e74fa7452815dfdcc72cafe9be61ed5e6ab",
+      "StairFlight": "21fc138c4d696ac43899bc84b28a54d8f91e05d3bd2aa9fb031ad5c544b1555e",
+      "StairRail": "288f66d372dd9fabdd312cddeb9066e45a9e6e85cff7931f05bb1a46492f0c3c",
+      "TerraceRail": "402cea83cac7aaae4be1304b30d27b2b9f8ebdbc01e49b658e729b6bfa18ae2d"
+    },
+    "target_pid": 12413,
+    "other_bays_deep_equal": 3
+  },
+  "r16": {
+    "guard": {
+      "status": "passed",
+      "guard": "deep_exact_paths_v2",
+      "allowed_paths": [
+        [
+          "Roof"
+        ],
+        [
+          "CubeWoodWall"
+        ]
+      ],
+      "required_deep_keep_paths": [],
+      "allowed_top_level": [
+        "Roof",
+        "CubeWoodWall"
+      ],
+      "protected_deep_geometry_and_loose_entities": true
+    },
+    "changed": [
+      "CubeWoodWall",
+      "Roof"
+    ],
+    "protected": {
+      "BrickBody_L1": "31df3bf0c154239d868f71ae1babe2cb884f38bf59465e5ec4e1cd337240b906",
+      "BrickBody_L2": "404b072681936e6bb25db1b1b82a5acd908f00f7b54077cb90be090a40bb1802",
+      "CornerLanding": "f2bb8c78f56c765c88eedb6cd335ef9cb0353478450653daaf5ba234d8f7689b",
+      "CubeGlassWall": "9921804e27dd1be76360467b911685565215dbe3609a008d09d525f47389e44f",
+      "CubeRafters": "c12a66cca3097e41b10a4dfe648076e1c17d01c29c5886c5d179deea1b913f57",
+      "EastDoor": "efffdfa0fee0b9b376bcf278bb2704e0643a47a21b334f9d39232decfd84b52a",
+      "EntrancePorch": "9e162f45102691054ce58667d63bd91dc89a1f62a63d2875af59d7ba7d8a753e",
+      "GroundShopfront": "aac321ba00f7d448dfe770cebfaa80315002d7e97a10ca8425b20628afea0cf7",
+      "Site": "87ddb4dbd1d2d273458ddb011d1dda1216b509f8ae1029811992415fb84eadee",
+      "SlabBand": "ceba9254b06023f911286a1bb18c5e74fa7452815dfdcc72cafe9be61ed5e6ab",
+      "StairFlight": "21fc138c4d696ac43899bc84b28a54d8f91e05d3bd2aa9fb031ad5c544b1555e",
+      "StairRail": "288f66d372dd9fabdd312cddeb9066e45a9e6e85cff7931f05bb1a46492f0c3c",
+      "TerraceRail": "402cea83cac7aaae4be1304b30d27b2b9f8ebdbc01e49b658e729b6bfa18ae2d",
+      "UpperWindowBay": "8fe7f5247709ebb98053ea4a656b3f95de9e82caccef6ffcf07a190881a7b2b0"
+    },
+    "script_sha256": "ef13bb5d32ca6980ccbed5c4eee60d3858af9a4ebd07ac69bcd5c6ce08ef393d",
+    "native_checks": [
+      {
+        "check": "transaction_status",
+        "expected": "committed",
+        "actual": "committed"
+      },
+      {
+        "check": "root_persistent_id",
+        "expected": 19,
+        "actual": 19
+      },
+      {
+        "check": "revision",
+        "expected": 16,
+        "actual": 16
+      },
+      {
+        "check": "objects_total",
+        "expected": 16,
+        "actual": 16
+      },
+      {
+        "check": "bounds_mm",
+        "expected": {
+          "min": [
+            -6000.0,
+            -6000.0,
+            -150.0
+          ],
+          "max": [
+            24000.0,
+            20000.0,
+            10450.0
+          ],
+          "size": [
+            30000.0,
+            26000.0,
+            10600.0
+          ]
+        },
+        "actual": {
+          "min": [
+            -6000.0,
+            -6000.0,
+            -150.0
+          ],
+          "max": [
+            24000.0,
+            20000.0,
+            10450.0
+          ],
+          "size": [
+            30000.0,
+            26000.0,
+            10600.0
+          ]
+        }
+      }
+    ]
+  },
+  "r17": {
+    "guard": {
+      "status": "passed",
+      "guard": "deep_exact_paths_v2",
+      "allowed_paths": [
+        [
+          "CubeWoodWall"
+        ]
+      ],
+      "required_deep_keep_paths": [],
+      "allowed_top_level": [
+        "CubeWoodWall"
+      ],
+      "protected_deep_geometry_and_loose_entities": true
+    },
+    "changed": [
+      "CubeWoodWall"
+    ],
+    "protected": {
+      "BrickBody_L1": "31df3bf0c154239d868f71ae1babe2cb884f38bf59465e5ec4e1cd337240b906",
+      "BrickBody_L2": "404b072681936e6bb25db1b1b82a5acd908f00f7b54077cb90be090a40bb1802",
+      "CornerLanding": "f2bb8c78f56c765c88eedb6cd335ef9cb0353478450653daaf5ba234d8f7689b",
+      "CubeGlassWall": "9921804e27dd1be76360467b911685565215dbe3609a008d09d525f47389e44f",
+      "CubeRafters": "c12a66cca3097e41b10a4dfe648076e1c17d01c29c5886c5d179deea1b913f57",
+      "EastDoor": "efffdfa0fee0b9b376bcf278bb2704e0643a47a21b334f9d39232decfd84b52a",
+      "EntrancePorch": "9e162f45102691054ce58667d63bd91dc89a1f62a63d2875af59d7ba7d8a753e",
+      "GroundShopfront": "aac321ba00f7d448dfe770cebfaa80315002d7e97a10ca8425b20628afea0cf7",
+      "Roof": "eca723a7a0a587a87606de91ce331d911e08e7cd79da74cd93b2b3dfc457e211",
+      "Site": "87ddb4dbd1d2d273458ddb011d1dda1216b509f8ae1029811992415fb84eadee",
+      "SlabBand": "ceba9254b06023f911286a1bb18c5e74fa7452815dfdcc72cafe9be61ed5e6ab",
+      "StairFlight": "21fc138c4d696ac43899bc84b28a54d8f91e05d3bd2aa9fb031ad5c544b1555e",
+      "StairRail": "288f66d372dd9fabdd312cddeb9066e45a9e6e85cff7931f05bb1a46492f0c3c",
+      "TerraceRail": "402cea83cac7aaae4be1304b30d27b2b9f8ebdbc01e49b658e729b6bfa18ae2d",
+      "UpperWindowBay": "8fe7f5247709ebb98053ea4a656b3f95de9e82caccef6ffcf07a190881a7b2b0"
+    },
+    "script_sha256": "561eb679afa64a49f273059f23ab719f8e8f71419087aeee5b331d8e835b6372",
+    "native_checks": [
+      {
+        "check": "transaction_status",
+        "expected": "committed",
+        "actual": "committed"
+      },
+      {
+        "check": "root_persistent_id",
+        "expected": 19,
+        "actual": 19
+      },
+      {
+        "check": "revision",
+        "expected": 17,
+        "actual": 17
+      },
+      {
+        "check": "objects_total",
+        "expected": 16,
+        "actual": 16
+      },
+      {
+        "check": "bounds_mm",
+        "expected": {
+          "min": [
+            -6000.0,
+            -6000.0,
+            -150.0
+          ],
+          "max": [
+            24000.0,
+            20000.0,
+            10450.0
+          ],
+          "size": [
+            30000.0,
+            26000.0,
+            10600.0
+          ]
+        },
+        "actual": {
+          "min": [
+            -6000.0,
+            -6000.0,
+            -150.0
+          ],
+          "max": [
+            24000.0,
+            20000.0,
+            10450.0
+          ],
+          "size": [
+            30000.0,
+            26000.0,
+            10600.0
+          ]
+        }
+      }
+    ]
+  },
+  "r18": {
+    "guard": {
+      "status": "passed",
+      "guard": "deep_exact_paths_v2",
+      "allowed_paths": [
+        [
+          "SlabBand"
+        ]
+      ],
+      "required_deep_keep_paths": [],
+      "allowed_top_level": [
+        "SlabBand"
+      ],
+      "protected_deep_geometry_and_loose_entities": true
+    },
+    "changed": [
+      "SlabBand"
+    ],
+    "protected": {
+      "BrickBody_L1": "31df3bf0c154239d868f71ae1babe2cb884f38bf59465e5ec4e1cd337240b906",
+      "BrickBody_L2": "404b072681936e6bb25db1b1b82a5acd908f00f7b54077cb90be090a40bb1802",
+      "CornerLanding": "f2bb8c78f56c765c88eedb6cd335ef9cb0353478450653daaf5ba234d8f7689b",
+      "CubeGlassWall": "9921804e27dd1be76360467b911685565215dbe3609a008d09d525f47389e44f",
+      "CubeRafters": "c12a66cca3097e41b10a4dfe648076e1c17d01c29c5886c5d179deea1b913f57",
+      "CubeWoodWall": "1d8ffcfaa2fa4fa8536091f638f0755dc28352acab46e972d474249b821e34d1",
+      "EastDoor": "efffdfa0fee0b9b376bcf278bb2704e0643a47a21b334f9d39232decfd84b52a",
+      "EntrancePorch": "9e162f45102691054ce58667d63bd91dc89a1f62a63d2875af59d7ba7d8a753e",
+      "GroundShopfront": "aac321ba00f7d448dfe770cebfaa80315002d7e97a10ca8425b20628afea0cf7",
+      "Roof": "eca723a7a0a587a87606de91ce331d911e08e7cd79da74cd93b2b3dfc457e211",
+      "Site": "87ddb4dbd1d2d273458ddb011d1dda1216b509f8ae1029811992415fb84eadee",
+      "StairFlight": "21fc138c4d696ac43899bc84b28a54d8f91e05d3bd2aa9fb031ad5c544b1555e",
+      "StairRail": "288f66d372dd9fabdd312cddeb9066e45a9e6e85cff7931f05bb1a46492f0c3c",
+      "TerraceRail": "402cea83cac7aaae4be1304b30d27b2b9f8ebdbc01e49b658e729b6bfa18ae2d",
+      "UpperWindowBay": "8fe7f5247709ebb98053ea4a656b3f95de9e82caccef6ffcf07a190881a7b2b0"
+    },
+    "script_sha256": "677a31467d1a0f67cd4f050ca3a149f386150c3c52365e0f38be44b5a812d841",
+    "native_checks": [
+      {
+        "check": "transaction_status",
+        "expected": "committed",
+        "actual": "committed"
+      },
+      {
+        "check": "root_persistent_id",
+        "expected": 19,
+        "actual": 19
+      },
+      {
+        "check": "revision",
+        "expected": 18,
+        "actual": 18
+      },
+      {
+        "check": "objects_total",
+        "expected": 16,
+        "actual": 16
+      },
+      {
+        "check": "bounds_mm",
+        "expected": {
+          "min": [
+            -6000.0,
+            -6000.0,
+            -150.0
+          ],
+          "max": [
+            24000.0,
+            20000.0,
+            10450.0
+          ],
+          "size": [
+            30000.0,
+            26000.0,
+            10600.0
+          ]
+        },
+        "actual": {
+          "min": [
+            -6000.0,
+            -6000.0,
+            -150.0
+          ],
+          "max": [
+            24000.0,
+            20000.0,
+            10450.0
+          ],
+          "size": [
+            30000.0,
+            26000.0,
+            10600.0
+          ]
+        }
+      }
+    ]
+  }
+}
