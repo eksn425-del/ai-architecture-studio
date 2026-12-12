@@ -1,0 +1,10 @@
+[
+  "First offline environment lacked jsonschema. Another invocation referenced a missing test path. Fixed the test setup and dummy executor, retained earlier results.",
+  "r13-grid readback initially lacked glass caps because it checked the module name. Corrected group check, then read the same committed revision without replay.",
+  "A test driver reused a setup selector. Its assertion stopped before the transition. Separated the selectors.",
+  "An extended regression run could not locate the optional Blender executable on PATH. Ran the suite again with the existing signed executable on the test process PATH only.",
+  "Two independent Ruby contract tests were skipped because standalone Ruby was unavailable. Native SketchUp evaluation was run separately.",
+  "The initial fixture attempted a non-HTTPS product base and then omitted the tool capability declaration. Fixed the transport fixture only. HTTPS and capability checks still apply.",
+  "First diagnostic launcher opened the normal isolated window. Verified idle status, exited cleanly and fixed the entry dispatch. Two hidden startup checks passed.",
+  "No live provider, independent visual sign-off, new-image test, website SKP download or commercial verification in this session."
+]

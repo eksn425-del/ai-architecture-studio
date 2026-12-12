@@ -266,6 +266,11 @@ class ProjectRubyExecutor:
                 if update_mode == "edit" and allowed_mutation_names else []
             ),
             "  oss_method_events = []",
+            "  resize_window_bay = lambda do |spec|",
+            "    raise 'A single approved window path is required' unless [spec.fetch('path')] == JSON.parse(" +
+            self._ruby_string(json.dumps(allowed_mutation_paths or [], ensure_ascii=False)) + ")",
+            "    KStudioWindowBay.resize_width(root, spec)",
+            "  end",
             "  saie_wall = lambda { |params| KStudioOSSMethodRuntime.record(oss_method_events, 'saie.wall') { KStudioProfessionalHelpers.wall(root, params) } }",
             "  saie_wall_with_openings = lambda { |params| KStudioOSSMethodRuntime.record(oss_method_events, 'saie.wall_with_openings') { KStudioProfessionalHelpers.wall_with_openings(root, params) } }",
             "  build_window_bay = lambda do |part, piece, name|",

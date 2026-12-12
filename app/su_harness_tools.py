@@ -18,6 +18,7 @@ from pathlib import Path
 from .agent_tools import AgentToolContext, canonical_camera_from_bounds_mm
 from .level_joint import SPEC as LEVEL_JOINT_SPEC, TOOL as LEVEL_JOINT_TOOL
 from .project_ruby import ProjectRubyExecutor
+from .window_edit import check_resize, plan_resize
 
 NAMES = frozenset({"sketchup_model_state", "sketchup_apply_parts", "sketchup_inspect_part", "sketchup_view", "sketchup_save_plan", LEVEL_JOINT_TOOL})
 SCRIPT_ID = "harness_building"
@@ -59,6 +60,23 @@ def require_coplanar(points):
     raise ValueError('Polygon points are degenerate.')
 
 
+def _pane_intervals(piece, field, span, bar):
+    """Intervals between bars, in clear-opening coordinates. Centers are ratios."""
+    ratios = piece.get(field, [])
+    if not isinstance(ratios, list) or len(ratios) > 5:
+        raise ValueError(f"{field} must be an array of up to five ordered center ratios.")
+    start, spans = 0, []
+    for value in ratios:
+        center = number(value, field, 1) * span
+        if center - bar / 2 - start < 1:
+            raise ValueError(f"{field} must increase and leave at least 1 mm of glass between bars.")
+        spans.append([start, center - bar / 2])
+        start = center + bar / 2
+    if span - start < 1:
+        raise ValueError(f"{field} must leave at least 1 mm of glass at the far edge.")
+    return spans + [[start, span]]
+
+
 def validate_window_bay(piece, repeat, step, rotation):
     width, thickness, height = vector(piece["size"], "size")
     vector(piece["origin"], "origin")
@@ -81,6 +99,15 @@ def validate_window_bay(piece, repeat, step, rotation):
             validate_color(piece[key], key)
     if not 0 <= number(piece.get("glass_alpha", 0.45), "glass_alpha", 1) <= 1:
         raise ValueError("glass_alpha must be between 0 and 1.")
+    if "mullions" in piece or "transoms" in piece:
+        xs = _pane_intervals(piece, "mullions", opening_width - 2 * frame, frame)
+        zs = _pane_intervals(piece, "transoms", opening_height - 2 * frame, frame)
+        if len(xs) * len(zs) > 16:
+            raise ValueError("Use up to 16 clear panes per bay.")
+        piece["pane_rectangles"] = [
+            [offset + frame + x, sill + frame + z, x2 - x, z2 - z]
+            for x, x2 in xs for z, z2 in zs
+        ]
     if repeat > 1:
         angle = math.radians(rotation)
         dx, dy, dz = step
@@ -89,6 +116,42 @@ def validate_window_bay(piece, repeat, step, rotation):
         dimensions = (width, thickness, height)
         if all(abs(delta) + 1e-6 < size for delta, size in zip((along, across, dz), dimensions)):
             raise ValueError("Repeated bays overlap; step is in part axes after rotation and needs at least one full bay dimension.")
+
+
+def stair_flight_profiles(piece):
+    """Return paired prism rings in part axes for one straight flight and landing."""
+    x, y, start_z = vector(piece["origin"], "origin")
+    top_z = number(piece["top_z_mm"], "top_z_mm")
+    width = number(piece["width_mm"], "width_mm")
+    going = number(piece["going_mm"], "going_mm")
+    waist = number(piece["flight_thickness_mm"], "flight_thickness_mm")
+    landing_depth = number(piece["landing_depth_mm"], "landing_depth_mm")
+    landing_thickness = number(piece["landing_thickness_mm"], "landing_thickness_mm")
+    risers = piece["risers"]
+    if type(risers) is not int or not 2 <= risers <= 32:
+        raise ValueError("A straight flight requires 2..32 integer risers.")
+    rise = (top_z - start_z) / risers
+    if min(rise, width, going, waist, landing_depth) < 1:
+        raise ValueError("Rise, width, going, flight thickness and landing depth must each be at least 1 mm.")
+    if landing_thickness - rise < 1:
+        raise ValueError("Landing thickness must exceed the rise by at least 1 mm for this flight's full-width bearing face.")
+
+    end_x = x + (risers - 1) * going
+    end_y = y + width
+    profile = [[x, y, start_z - waist]]
+    for tread in range(1, risers):
+        z = start_z + tread * rise
+        profile.extend([[x + (tread - 1) * going, y, z], [x + tread * going, y, z]])
+    profile.append([end_x, y, profile[-1][2] - waist])
+    flight = [profile, [[px, end_y, pz] for px, _, pz in profile]]
+
+    landing_xy = [[end_x, y], [end_x + landing_depth, y], [end_x + landing_depth, end_y], [end_x, end_y]]
+    landing = [[[px, py, z] for px, py in landing_xy] for z in (top_z - landing_thickness, top_z)]
+    for rings in (flight, landing):
+        for ring in rings:
+            for vertex in ring:
+                vector(vertex, "stair vertex")
+    return {"Flight": flight, "UpperLanding": landing}
 
 
 def profile_vertices(piece):
@@ -119,6 +182,39 @@ def profile_vertices(piece):
     return points
 
 
+PIECE_FIELDS = {
+    "box": {"origin", "size"}, "polygon": {"vertices", "extrude"},
+    "cylinder": {"origin", "radius", "height"}, "profile": {"segments", "extrude"},
+    "window_bay": {"origin", "size", "opening", "frame_width_mm", "frame_depth_mm", "recess_mm"},
+    "stair_flight": {"origin", "top_z_mm", "width_mm", "risers", "going_mm", "flight_thickness_mm",
+                     "landing_depth_mm", "landing_thickness_mm"},
+    "resize_window": {"target", "width_mm", "anchor"},
+}
+
+
+def piece_schema():
+    # Keep a single object for providers that reject unions in function parameters.
+    point = {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3}
+    rgb = {**point, "items": {"type": "integer", "minimum": 0, "maximum": 255}}
+    ratios = {"type": "array", "items": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
+              "maxItems": 5}
+    fields = {key: {"type": "number"} for key in sorted(set.union(*PIECE_FIELDS.values()))}
+    fields.update(kind={"type": "string", "enum": list(PIECE_FIELDS)}, origin=point, size=point, step=point,
+                  opening={**point, "minItems": 4, "maxItems": 4},
+                  mullions=ratios, transoms=ratios,
+                  vertices={"type": "array", "items": point, "minItems": 3, "maxItems": 48},
+                  segments={"type": "array", "minItems": 2, "maxItems": 32,
+                            "items": {"type": "array", "items": point, "minItems": 4, "maxItems": 4}},
+                  samples={"type": "integer", "minimum": 4, "maximum": 16},
+                  repeat={"type": "integer", "minimum": 1, "maximum": 100},
+                  risers={"type": "integer", "minimum": 2, "maximum": 32},
+                  alpha={"type": "number"}, glass_alpha={"type": "number"}, glass_thickness_mm={"type": "number"},
+                  color=rgb, frame_color=rgb, glass_color=rgb, rotation_deg={"type": "number"},
+                  smooth={"type": "boolean"}, target={"type": "string"},
+                  anchor={"type": "string", "enum": ["left", "center", "right"]})
+    return {"type": "object", "properties": fields, "required": ["kind"], "additionalProperties": False}
+
+
 def validate_parts(arguments):
     if set(arguments) != {"parts"}:
         raise ValueError("Only parts is accepted; no code, paths or lifecycle options.")
@@ -136,21 +232,30 @@ def validate_parts(arguments):
         pieces = part["pieces"]
         if not isinstance(pieces, list) or not 1 <= len(pieces) <= 300:
             raise ValueError("Each part requires 1..300 pieces.")
-        for piece in pieces:
+        for index, piece in enumerate(pieces):
             if not isinstance(piece, dict):
                 raise ValueError("Invalid piece.")
             kind = piece.get("kind")
             if not isinstance(kind, str):
                 raise ValueError("Piece requires a documented kind.")
-            required = {"box": {"origin", "size"}, "polygon": {"vertices", "extrude"},
-                        "cylinder": {"origin", "radius", "height"}, "profile":{"segments","extrude"},
-                        "window_bay": {"origin", "size", "opening", "frame_width_mm", "frame_depth_mm", "recess_mm"}}.get(kind)
+            required = PIECE_FIELDS.get(kind)
+            if required is None:
+                raise ValueError(f"{name}.pieces[{index}] needs one documented kind: " + ", ".join(PIECE_FIELDS))
+            if kind == "resize_window":
+                if len(parts) != 1 or len(pieces) != 1:
+                    raise ValueError("Resize exactly one window per operation. No other parts or pieces.")
+                check_resize(piece)
+                continue
             optional={"kind", "color", "alpha", "repeat", "step", "rotation_deg", "smooth"}
             if kind=='profile':optional.add('samples')
             if kind == "window_bay":
-                optional = (optional - {"alpha", "smooth"}) | {"frame_color", "glass_color", "glass_alpha", "glass_thickness_mm"}
-            if required is None or not required.issubset(piece) or set(piece) - (required | optional):
-                raise ValueError("Piece must use a documented box, polygon, cylinder, profile or window_bay schema.")
+                optional = (optional - {"alpha", "smooth"}) | {
+                    "frame_color", "glass_color", "glass_alpha", "glass_thickness_mm", "mullions", "transoms"}
+            if kind == "stair_flight":
+                optional -= {"repeat", "step", "smooth"}
+            missing, extra = required - piece.keys(), piece.keys() - (required | optional)
+            if missing or extra:
+                raise ValueError(f"{name}.pieces[{index}] ({kind}): missing {sorted(missing)}, unsupported {sorted(extra)}.")
             if type(piece.get('smooth',False)) is not bool:raise ValueError('smooth must be boolean.')
             if kind=='profile':
                 piece['vertices']=profile_vertices(piece)
@@ -182,7 +287,11 @@ def validate_parts(arguments):
             rotation = number(piece.get("rotation_deg", 0), "rotation_deg", 360)
             if kind == "window_bay":
                 validate_window_bay(piece, repeat, step, rotation)
+                count += (len(piece.get("pane_rectangles", [None])) - 1) * repeat
                 bay_count += 1
+            if kind == "stair_flight":
+                piece["stair_profiles"] = stair_flight_profiles(piece)
+                count += 2 * piece["risers"]
             count += repeat
     if count > 3000:
         raise ValueError("At most 3000 pieces per operation.")
@@ -191,8 +300,16 @@ def validate_parts(arguments):
     return parts
 
 
-def compile_parts(arguments):
-    parts = validate_parts(arguments)
+def compile_parts(arguments, *, inspection=None, state=None):
+    return _compile_validated(validate_parts(arguments), inspection, state)
+
+
+def _compile_validated(parts, inspection, state):
+    piece = parts[0]["pieces"][0]
+    if piece["kind"] == "resize_window":
+        spec = plan_resize([parts[0]["name"], piece["target"]], piece, inspection, state or {})
+        literal = ProjectRubyExecutor._ruby_string(json.dumps(spec, ensure_ascii=True, allow_nan=False))
+        return "resize_window_bay.call(JSON.parse(" + literal + "))\n"
     literal = ProjectRubyExecutor._ruby_string(json.dumps(parts, ensure_ascii=True, allow_nan=False))
     return "parts = JSON.parse(" + literal + ")\n" + r'''
 parts.each do |part|
@@ -202,7 +319,7 @@ parts.each do |part|
   raise 'Part name must resolve to one existing group' if matches.size > 1 || (matches.first && !matches.first.is_a?(Sketchup::Group))
   group = matches.first
   if group
-    if part['pieces'].any? { |piece| piece['kind'] == 'window_bay' }
+    if part['pieces'].any? { |piece| ['window_bay', 'stair_flight'].include?(piece['kind']) }
       axes = group.transformation
       x, y, z = [axes.xaxis, axes.yaxis, axes.zaxis]
       unless [x, y, z].all? { |axis| (axis.length - 1.0).abs < 1e-6 } && x.cross(y).dot(z) > 1.0 - 1e-6
@@ -225,6 +342,7 @@ parts.each do |part|
       ent = child.entities
     end
     origin = piece.fetch('origin', [0,0,0])
+    material_groups = [child]
     case piece['kind']
     when 'box'
       x,y,z = origin.map { |n| n.mm }
@@ -246,6 +364,20 @@ parts.each do |part|
       face = ent.add_face(edges)
       face.reverse! if face.normal.z < 0
       face.pushpull(piece['height'].mm)
+    when 'stair_flight'
+      material_groups = piece.fetch('stair_profiles').map do |label, rings|
+        solid = ent.add_group
+        solid.name = label
+        low, high = rings.map { |ring| ring.map { |vertex| vertex.map { |n| n.mm } } }
+        faces = solid.entities
+        raise 'Degenerate stair cap' unless faces.add_face(low.reverse) && faces.add_face(high)
+        low.each_index do |i|
+          j = (i+1) % low.length
+          raise 'Degenerate stair side' unless faces.add_face(low[i], low[j], high[j], high[i])
+        end
+        raise 'Stair part must form a closed native solid' unless solid.manifold?
+        solid
+      end
     end
     unless window_bay
       rgb = piece.fetch('color', [190,180,160])
@@ -257,7 +389,9 @@ parts.each do |part|
         material.color = Sketchup::Color.new(*rgb)
         material.alpha = alpha
       end
-      ent.grep(Sketchup::Face).each { |f| f.material = material; f.back_material = material }
+      material_groups.each do |material_group|
+        material_group.entities.grep(Sketchup::Face).each { |f| f.material = material; f.back_material = material }
+      end
       if piece.fetch('smooth',false)
         ent.grep(Sketchup::Edge).each do |edge|
           faces = edge.faces
@@ -303,14 +437,26 @@ def tool_specs(writing=True, planning=False):
             "window_bay (SketchUp 2022+ API): origin at the outer lower left, size[width,thickness,height] along +X,+Y,+Z, "
             "opening[offset_from_left,sill,width,height], frame_width_mm, frame_depth_mm, recess_mm. "
             "Use for a straight opaque wall with one fully enclosed rectangular window; it creates separate solid Wall, Frame and Glass. "
-            "Optional frame_color, glass_color (RGB), glass_alpha and glass_thickness_mm (default 6); only ordinary pieces support alpha and smooth. "
-            "All pieces optionally color[RGB], rotation_deg about origin Z, repeat[1..100], step[3] along part axes. "
+            "Optional frame_color, glass_color (RGB), glass_alpha and glass_thickness_mm (default 6). "
+            "For visible divisions use mullions (X from left) and transoms (Z from bottom), each up to five ascending "
+            "bar-center ratios of the clear opening, e.g. [0.33] and [0.26]. Bar width equals frame width, max 16 panes. "
+            "stair_flight: origin[3] at the first riser on the lower walking level, travels +X and width +Y, "
+            "top_z_mm (exact upper walking level in part axes), width_mm, risers (integer 2..32), going_mm, "
+            "flight_thickness_mm, landing_depth_mm and landing_thickness_mm (at least rise + 1 mm for vertical bearing contact). "
+            "Makes editable Flight and UpperLanding closed solids. The landing's front forms the last riser at (risers-1)*going_mm from origin. "
+            "Does not cut a slab opening, build rails, or certify headroom. Use one piece per approved straight flight. "
+            "All pieces optionally color[RGB] and rotation_deg about origin Z. Other kinds allow repeat[1..100] and step[3] along part axes. "
+            "alpha and smooth apply to box, polygon, cylinder and profile; stair_flight supports alpha only. "
             "Check one bay before repeating. Window bay repeats share native component definitions and must not overlap. "
+            "Normal pieces replace a whole part. For just one existing window width, NEVER replace its part. "
+            "First sketchup_inspect_part(path=[part,target],window_bay=true), then submit only one piece "
+            "kind=resize_window, target=exact child name, width_mm=final wall opening width, anchor=left/center/right fixed in local X. "
+            "No other keys or pieces. If unsafe stop, do not widen the scope. "
             "Keep terraces, roof, slabs and entrance separate. Max three successful writes per part per task. "
             "Returns actual commit, KEEP and checkpoint evidence. No code accepted."
         ), "inputSchema": {"type": "object", "properties": {"parts": {"type": "array", "minItems": 1,
             "maxItems": 32, "items": {"type": "object", "properties": {"name": {"type": "string"},
-                "pieces": {"type": "array", "items": {"type": "object"}}}, "required": ["name", "pieces"],
+                "pieces": {"type": "array", "minItems": 1, "maxItems": 300, "items": piece_schema()}}, "required": ["name", "pieces"],
                 "additionalProperties": False}}, "construction_stage": {"type": "string", "enum": list(STAGES),
                     "description": "Optional label for the current bounded construction stage."}},
                 "required": ["parts"], "additionalProperties": False}})
@@ -329,6 +475,10 @@ class SUHarnessTools:
             expected_model_path=Path(model_path), expected_model_guid=model_guid, mcp=self.mcp, ruby_state=ruby_state) if mcp_enabled else None)
         writes={}
         views={}
+        measured_bays = {}
+        # Once a local edit is requested, a failed tool call must not lead to
+        # wholesale replacement of that parent by a fallback in the same turn.
+        local_only = set()
         quality={"backend":"sketchup", "views":{}, "writes":[]}
         def dispatch(name, arguments):
             if name not in NAMES:
@@ -356,7 +506,18 @@ class SUHarnessTools:
             if name == "sketchup_inspect_part":
                 if "path" not in arguments or set(arguments) - {"path", "window_bay"}:
                     raise ValueError("Provide path and optional window_bay.")
-                return executor.inspect_owned({**arguments, "script_id": SCRIPT_ID, "limit": 100})
+                if arguments.get("window_bay"):
+                    # Never reuse an earlier measurement after a failed refresh.
+                    if isinstance(arguments["path"], list) and all(isinstance(k, str) for k in arguments["path"]):
+                        measured_bays.pop(tuple(arguments["path"]), None)
+                    else:
+                        raise ValueError("Inspect an exact window path.")
+                result = executor.inspect_owned({**arguments, "script_id": SCRIPT_ID, "limit": 100})
+                if arguments.get("window_bay") and result.get("success") is not False and result.get("contentItems"):
+                    snapshot = json.loads(result["contentItems"][0]["text"])
+                    if snapshot.get("window_bay") and snapshot.get("path") == arguments["path"]:
+                        measured_bays[tuple(arguments["path"])] = (state.get("root_pid"), snapshot)
+                return result
             if name == "sketchup_apply_parts":
                 stage = arguments.get('construction_stage')
                 if 'construction_stage' in arguments and stage not in STAGES:
@@ -367,19 +528,39 @@ class SUHarnessTools:
                     for p in parts
                 ):
                     raise ValueError("Part is outside the approved scope; use only these direct part names: " + ", ".join(sorted(allowed_parts)) + ". Preserve all other parts; group subordinate elements inside the appropriate approved part.")
-                source = compile_parts({key: value for key, value in arguments.items() if key != 'construction_stage'})
+                data = {key: value for key, value in arguments.items() if key != 'construction_stage'}
+                if isinstance(parts, list):
+                    for p in parts:
+                        if (isinstance(p, dict) and isinstance(p.get("name"), str) and isinstance(p.get("pieces"), list)
+                                and any(isinstance(x, dict) and x.get("kind") == "resize_window" for x in p["pieces"])):
+                            local_only.add(p["name"])
+                checked = validate_parts(data)
+                first = checked[0]["pieces"][0]
+                target = None
+                if first["kind"] == "resize_window":
+                    target = [checked[0]["name"], first["target"]]
+                    if not allowed_parts or target[0] not in allowed_parts:
+                        raise ValueError("Window edit requires an explicitly approved part.")
+                elif any(p["name"] in local_only for p in checked):
+                    raise ValueError("Single-window edit in progress. Preserve the parent and its other windows.")
+                measured_root, inspection = measured_bays.get(tuple(target), (None, None)) if target else (None, None)
+                source = _compile_validated(checked, inspection if measured_root == state.get("root_pid") else None, state)
                 if any(writes.get(p['name'],0)>=3 for p in arguments['parts']):
                     raise ValueError('Correction limit reached for this part. Preserve the current model, inspect once and report remaining mismatches; no further cosmetic rewriting this task.')
                 params = {"script_id":SCRIPT_ID,"ruby_source":source,"update_mode":"edit" if state.get("root_pid") else "replace"}
                 if state.get("root_pid"):
-                    params["allowed_mutation_paths"] = [[p["name"]] for p in arguments["parts"]]
+                    params["allowed_mutation_paths"] = [target] if target else [[p["name"]] for p in arguments["parts"]]
+                measured_bays.clear()
                 result = executor.run(params)
                 if result.get('success') is not False:
                     for part in arguments['parts']:writes[part['name']]=writes.get(part['name'],0)+1
                     quality['writes'].append({'parts':[p['name'] for p in arguments['parts']],
                         'revision':executor.ruby_state.get(SCRIPT_ID,{}).get('revision',0)})
                 record = project_dir / "runtime" / f"parts-{uuid.uuid4().hex}.json"
-                record.write_text(json.dumps(arguments,ensure_ascii=False,indent=2),encoding="utf-8")
+                try:
+                    record.write_text(json.dumps(arguments,ensure_ascii=False,indent=2),encoding="utf-8")
+                except OSError:
+                    result = {**result, "parts_record": "unavailable_after_dispatch_do_not_replay"}
                 return result
             if set(arguments) != {"view"} or arguments["view"] not in {"front","oblique","roof"}:
                 raise ValueError("Unknown view.")

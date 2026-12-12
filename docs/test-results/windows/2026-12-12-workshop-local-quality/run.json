@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "test_id": "2026-12-12-workshop-local-quality",
+  "status": "PARTIAL",
+  "base_commit": "64405f8f1225073cee0b9321688e649b4043866b",
+  "local_snapshot": "a0c96781db0284c43cf46803e4709777cba3b07e5cfe39155eb546ffe834e585",
+  "geometry_committed": true,
+  "source_case": "Synthetic arts workshop, historic client download r12, SHA256 79bd4b0b79c14e76c1047ba7802b9733895f57eddf09be5fef8a1a4b1774cbc8",
+  "model": {
+    "actual": "NOT_RUN (no LLM, deterministic K Studio tools)",
+    "runtime": "SUHarnessTools + typed DSH surface + ProjectRuby + public connector",
+    "reasoning_effort": null
+  },
+  "environment": {
+    "sketchup": "24.0.484",
+    "os": "Windows",
+    "sdk": "0.2.1rc2",
+    "dsh": "0.2.1-rc.5",
+    "account": "isolated local profile"
+  },
+  "qa": {
+    "native_reopen": "PASS",
+    "controlled_edits": "PASS",
+    "material_fidelity": "PARTIAL",
+    "web_first_build": "NOT_RUN",
+    "independent_critic": "NOT_RUN",
+    "user_clickthrough": "NOT_RUN",
+    "cost": "no paid requests"
+  }
+}

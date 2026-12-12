@@ -1,0 +1,101 @@
+{
+  "r13": {
+    "ledger": {
+      "schema_version": 1,
+      "source_sha256": "65cf43f5895f60febf0a38d3189e24d9091cd261633b159402c685ab4764c832",
+      "events": [],
+      "status": "committed_readback",
+      "script_id": "harness_building",
+      "revision": 13,
+      "root_pid": 19
+    },
+    "adoption": {
+      "schema_version": 1,
+      "ledger_status": "committed_readback",
+      "actual_wrapped_calls": {},
+      "any_oss_product_use": false,
+      "effect_verified": false,
+      "effect_verification_required": "Named component readback and independent source-matched visual review.",
+      "plan_choices": []
+    }
+  },
+  "r13-grid": {
+    "ledger": {
+      "schema_version": 1,
+      "source_sha256": "78e9d6516452607154cdb6ef64723ba691757f817fe80c4fc7dfc5fd1536f6b5",
+      "events": [
+        {
+          "method_id": "local_mcp.window_bay",
+          "status": "returned",
+          "elapsed_ms": 2,
+          "returned_nil": false,
+          "result_entity_pid": 12410,
+          "result_entity_name": "piece_0"
+        },
+        {
+          "method_id": "local_mcp.window_bay",
+          "status": "returned",
+          "elapsed_ms": 2,
+          "returned_nil": false,
+          "result_entity_pid": 12697,
+          "result_entity_name": "piece_0"
+        }
+      ],
+      "status": "committed_readback",
+      "script_id": "harness_building",
+      "revision": 13,
+      "root_pid": 19
+    },
+    "adoption": {
+      "schema_version": 1,
+      "ledger_status": "committed_readback",
+      "actual_wrapped_calls": {
+        "local_mcp.window_bay": 2
+      },
+      "any_oss_product_use": true,
+      "effect_verified": false,
+      "effect_verification_required": "Named component readback and independent source-matched visual review.",
+      "plan_choices": []
+    }
+  },
+  "r14": {
+    "ledger": {
+      "schema_version": 1,
+      "source_sha256": "37f4e9b2a2b97f7d2ad015b0bcd26558b3b89eec102e97bee021f3c015d85755",
+      "events": [],
+      "status": "committed_readback",
+      "script_id": "harness_building",
+      "revision": 14,
+      "root_pid": 19
+    },
+    "adoption": {
+      "schema_version": 1,
+      "ledger_status": "committed_readback",
+      "actual_wrapped_calls": {},
+      "any_oss_product_use": false,
+      "effect_verified": false,
+      "effect_verification_required": "Named component readback and independent source-matched visual review.",
+      "plan_choices": []
+    }
+  },
+  "r15": {
+    "ledger": {
+      "schema_version": 1,
+      "source_sha256": "81f9b1cbebb8f84111333fb269684c6244c66f6b582a358c018cf60c38de54ef",
+      "events": [],
+      "status": "committed_readback",
+      "script_id": "harness_building",
+      "revision": 15,
+      "root_pid": 19
+    },
+    "adoption": {
+      "schema_version": 1,
+      "ledger_status": "committed_readback",
+      "actual_wrapped_calls": {},
+      "any_oss_product_use": false,
+      "effect_verified": false,
+      "effect_verification_required": "Named component readback and independent source-matched visual review.",
+      "plan_choices": []
+    }
+  }
+}

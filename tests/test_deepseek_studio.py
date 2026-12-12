@@ -25,6 +25,17 @@ def test_desktop_routes_saved_key_to_official_dsh_without_codex(tmp_path,monkeyp
     assert second.providers['deepseek-harness'].instructions==BASE
     assert second.providers['deepseek-harness'].protocol=='openai-completions'
 
+def test_typed_full_architecture_prompts_for_measured_features_only(tmp_path, monkeypatch):
+    monkeypatch.setenv("KSTUDIO_DSH_CAPABILITIES", "full")
+    monkeypatch.setenv("KSTUDIO_DSH_NATIVE_WRITER", "typed")
+    for guidance in ("architecture", "native"):
+        monkeypatch.setenv("KSTUDIO_DSH_GUIDANCE", guidance)
+        engine = DeepSeekStudioRuntime(tmp_path, connection={"model": "deepseek-v4.1-flash",
+            "api_base": "https://example.invalid/v1", "api_key": "fake", "mode": "compatible"}, mcp=None)
+        for term in ("resize_window", "mullions", "transoms", "stair_flight"):
+            assert (term in engine.instructions) == (guidance == "architecture")
+
+
 def test_old_geometry_is_not_silently_rebuilt(tmp_path,monkeypatch):
     engine=DeepSeekStudioRuntime(tmp_path,connection={'model':'deepseek-v4.1-flash',
         'api_base':'https://example.invalid/v1','api_key':'fake','mode':'codex-responses'},mcp=None)

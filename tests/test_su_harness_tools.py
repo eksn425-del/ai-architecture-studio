@@ -132,3 +132,65 @@ def test_window_bay_definition_limit_matches_native_method_ledger():
     args['parts'][0]['pieces'] *= 129
     with pytest.raises(ValueError, match='method ledger'):
         compile_parts(args)
+
+
+def test_frame_grid_preserves_offsets_real_bar_widths_and_glass_area():
+    from app.su_harness_tools import validate_parts
+    args = window_bay(mullions=[.32], transoms=[.26])
+    compiled = validate_parts(args)[0]["pieces"][0]
+    assert "pane_rectangles" not in args["parts"][0]["pieces"][0]
+    a, b, c, d = compiled["pane_rectangles"]
+    assert a == pytest.approx([560, 860, 2080*.32-30, 1530*.26-30])
+    assert c[0] - a[0] - a[2] == pytest.approx(60)
+    assert b[1] - a[1] - a[3] == pytest.approx(60)
+    assert d[0] + d[2] == pytest.approx(2640)
+    assert d[1] + d[3] == pytest.approx(2390)
+    assert sum(w*h for _, _, w, h in (a, b, c, d)) == pytest.approx((2080-60)*(1530-60))
+    assert "pane_rectangles" in compile_parts(args)
+
+
+@pytest.mark.parametrize("bad", [
+    {"mullions": 2}, {"mullions": [.8, .4]}, {"transoms": [.1, .11]}, {"transoms": [True]},
+    {"mullions": [.99]}, {"mullions": [0]}, {"mullions": [float("nan")]},
+    {"transoms": [.2, .4, .6, .8], "mullions": [.2, .4, .6, .8]},
+    {"pane_rectangles": [[0, 0, 9999, 33]]}, {"transoms": [.1, .2, .3, .4, .5, .6]}])
+def test_bad_grids_fail_before_a_write(bad):
+    with pytest.raises(ValueError):
+        compile_parts(window_bay(**bad))
+
+
+def straight_stair(**changes):
+    return {'parts': [{'name': 'EastStair', 'pieces': [{
+        'kind': 'stair_flight', 'origin': [1000, 2000, 100], 'top_z_mm': 3200,
+        'width_mm': 1350, 'risers': 18, 'going_mm': 265, 'flight_thickness_mm': 170,
+        'landing_depth_mm': 1400, 'landing_thickness_mm': 230, **changes,
+    }]}]}
+
+
+def test_straight_flight_and_landing_use_one_level_and_full_width_bearing_face():
+    args = straight_stair()
+    presets = validate_parts(args)[0]['pieces'][0]['stair_profiles']
+    near, far = presets['Flight']
+    landing_low, landing_high = presets['UpperLanding']
+    rise = 3100 / 18
+    assert [point[2] for point in near[1:-1:2]] == pytest.approx([100 + i * rise for i in range(1, 18)])
+    assert near[-2] == pytest.approx([5505, 2000, 3200 - rise])
+    assert far[-2] == pytest.approx([5505, 3350, 3200 - rise])
+    assert all(point[2] == 3200 for point in landing_high)
+    assert (landing_low[0], landing_low[-1]) == ([5505, 2000, 2970], [5505, 3350, 2970])
+    assert near[-1][2] < landing_low[0][2] < near[-2][2]
+    assert 'stair_profiles' not in args['parts'][0]['pieces'][0]
+    source = compile_parts(args)
+    stair_source = source.split("when 'stair_flight'", 1)[1]
+    assert 'solid.manifold?' in stair_source and 'pushpull' not in stair_source
+    assert validate_project_ruby_source('harness_building', source) == source
+
+
+@pytest.mark.parametrize('change', [
+    {'risers': 1}, {'risers': 18.0}, {'risers': 33}, {'top_z_mm': 110},
+    {'landing_thickness_mm': 170}, {'going_mm': 10000}, {'width_mm': 0},
+    {'repeat': 2}, {'stair_profiles': []},
+])
+def test_straight_flight_rejects_invalid_or_untrusted_geometry(change):
+    with pytest.raises(ValueError):
+        compile_parts(straight_stair(**change))

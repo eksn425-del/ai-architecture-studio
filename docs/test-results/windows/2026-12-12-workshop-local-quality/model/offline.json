@@ -1,0 +1,104 @@
+{
+  "suites": {
+    "candidate": {
+      "tests": "352",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "2",
+      "time": "92.149",
+      "not_passed": [
+        "test_ruby_scope_contracts_when_ruby_is_available[path_scope_guard_test.rb]",
+        "test_ruby_scope_contracts_when_ruby_is_available[absent_path_creation_test.rb]"
+      ]
+    },
+    "transport10": {
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "103.129",
+      "not_passed": []
+    },
+    "harness4": {
+      "tests": "351",
+      "failures": "1",
+      "errors": "0",
+      "skipped": "3",
+      "time": "98.733",
+      "not_passed": [
+        "test_ruby_scope_contracts_when_ruby_is_available[path_scope_guard_test.rb]",
+        "test_ruby_scope_contracts_when_ruby_is_available[absent_path_creation_test.rb]",
+        "test_real_blender_saved_reopened_stair_landing_clearance",
+        "test_real_blender_budget_identical_no_progress_and_retained_candidate"
+      ]
+    }
+  },
+  "desktop": [
+    {
+      "hidden_test": true,
+      "webview_loaded": true,
+      "verified_resources": true,
+      "paths": {
+        "/": 200,
+        "/static/studio.js": 200,
+        "/api/status": 200,
+        "/api/projects": 200
+      },
+      "seconds": 2.17,
+      "profile_on_E": true
+    },
+    {
+      "hidden_test": true,
+      "webview_loaded": true,
+      "verified_resources": true,
+      "paths": {
+        "/": 200,
+        "/static/studio.js": 200,
+        "/api/projects": 200,
+        "/api/status": 200
+      },
+      "seconds": 2.06,
+      "profile_on_E": true
+    }
+  ],
+  "sdk": {
+    "boot1": {
+      "app": "ready",
+      "personal_desktop": true,
+      "installed_commit": "local-a0c96781db02",
+      "native_agent_available": false,
+      "credential_storage": "windows-dpapi",
+      "credential_restore_error": false,
+      "sketchup_configured": true,
+      "runtime": "local"
+    },
+    "boot2": {
+      "app": "ready",
+      "personal_desktop": true,
+      "installed_commit": "local-a0c96781db02",
+      "native_agent_available": false,
+      "credential_storage": "windows-dpapi",
+      "credential_restore_error": false,
+      "sketchup_configured": true,
+      "runtime": "local"
+    },
+    "no_provider_keys": true,
+    "inference_called": false,
+    "tool_names": [
+      "sketchup_apply_parts",
+      "sketchup_inspect_part",
+      "sketchup_measure_level_joint",
+      "sketchup_model_state",
+      "sketchup_view"
+    ],
+    "prompt_features": {
+      "resize_window": true,
+      "mullions": true,
+      "stair_flight": true,
+      "窗内另有分格": true,
+      "只改一扇矩形窗": true
+    },
+    "schema_checked": true,
+    "full_official_sdk_loopback": true
+  }
+}

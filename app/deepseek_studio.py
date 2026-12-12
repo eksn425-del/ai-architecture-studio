@@ -46,6 +46,16 @@ For continued construction or local changes use edit with exact allowed_mutation
             if self.typed_only:
                 self.instructions += ('Use sketchup_apply_parts for native geometry. If a shape requires an unavailable capability, '
                                       'state the remaining limitation and finish the supported scope. Use exact approved part names.')
+                if self.guidance == 'architecture':
+                    self.instructions += (
+                        '\nRead the facade skill for windows. Derive mullions and transoms from visible divisions, '
+                        'verify one real bay and recheck measured glass against the frame before repeating. '
+                        'For straight flights use stair_flight and measure the upper landing joint. '
+                        'For only one window width, read the edit skill. Resolve the exact bay in world space using '
+                        'sketchup_inspect_part with window_bay=true, then use resize_window alone on that child. '
+                        'Never substitute a replacement of its parent. The typed host sets the mutation paths. '
+                        'Reinspect the anchor, adjacent bays and KEEP after the change. If a receipt is uncertain, '
+                        'reconcile the current revision before any further writes.')
             else:
                 self.instructions += ('For source-specific parts, the internal profile may use a reviewed workspace Ruby script '
                                       'through sketchup_run_workspace_ruby with script_id=harness_building. Check the native usage ledger.')
