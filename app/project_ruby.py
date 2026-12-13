@@ -9,6 +9,7 @@ import uuid
 from pathlib import Path
 from typing import Any
 
+from .entry_door import INSPECT as INSPECT_DOOR
 from .sketchup_mcp import (
     ConfiguredSketchUpMCP,
     MCPCallError,
@@ -322,6 +323,9 @@ class ProjectRubyExecutor:
         offset, limit = arguments.get("offset", 0), arguments.get("limit", 50)
         batch_paths = arguments.get("_batch_paths")
         window_bay = arguments.get("window_bay", False)
+        door = arguments.get("door_set", False)
+        if type(door) is not bool or (door and (window_bay or not path or batch_paths is not None or "paths" in arguments or offset)):
+            raise ValueError("Door inspection needs one exact path without window or pagination options.")
         if type(window_bay) is not bool or (window_bay and (not path or batch_paths is not None or "paths" in arguments)):
             raise ValueError("Window bay inspection needs one exact, nonempty owned path.")
         if "paths" in arguments:
@@ -377,6 +381,17 @@ class ProjectRubyExecutor:
                 "bay = KStudioProfessionalHelpers.named_owned_group(root, bay_path)",
                 "snapshot[:window_bay] = KStudioWindowBay.inspect_bay(bay, world)",
             ] if window_bay else []),
+            *([
+                f"door_path = JSON.parse({self._ruby_string(json.dumps(path, ensure_ascii=False))})",
+                "world = Geom::Transformation.new",
+                "(0..door_path.length).each do |n|",
+                "  group = KStudioProfessionalHelpers.named_owned_group(root, door_path.take(n))",
+                "  raise 'Hidden door or ancestor' if group.hidden? || !group.layer.visible?",
+                "  world *= group.transformation",
+                "end",
+                "door = KStudioProfessionalHelpers.named_owned_group(root, door_path)",
+                INSPECT_DOOR,
+            ] if door else []),
             *([
                 f"focus_path = JSON.parse({self._ruby_string(json.dumps(path, ensure_ascii=False))})",
                 "local_box = KStudioProfessionalHelpers.named_owned_group(root, focus_path).definition.bounds",

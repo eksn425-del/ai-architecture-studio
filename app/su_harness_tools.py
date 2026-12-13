@@ -16,6 +16,7 @@ import uuid
 from pathlib import Path
 
 from .agent_tools import AgentToolContext
+from . import entry_door
 from .level_joint import SPEC as LEVEL_JOINT_SPEC, TOOL as LEVEL_JOINT_TOOL
 from .project_ruby import ProjectRubyExecutor
 from .window_edit import check_resize, plan_resize, measure_bay
@@ -184,6 +185,7 @@ def profile_vertices(piece):
 
 
 PIECE_FIELDS = {
+    "glazed_door": {"origin", "size", "leaves", "frame_width_mm"},
     "panel_run": {"origin", "size", "axis", "count", "gap_mm"},
     "box": {"origin", "size"}, "polygon": {"vertices", "extrude"},
     "cylinder": {"origin", "radius", "height"}, "profile": {"segments", "extrude"},
@@ -206,6 +208,7 @@ def piece_schema():
                   count={"type":"integer", "minimum":2, "maximum":100},
                   opening={**point, "minItems": 4, "maxItems": 4},
                   mullions=ratios, transoms=ratios,
+                  leaves={"type":"integer", "enum":[1, 2]}, transom_mm={"type":"number", "minimum":0},
                   vertices={"type": "array", "items": point, "minItems": 3, "maxItems": 48},
                   segments={"type": "array", "minItems": 2, "maxItems": 32,
                             "items": {"type": "array", "items": point, "minItems": 4, "maxItems": 4}},
@@ -293,6 +296,8 @@ def validate_parts(arguments):
             optional={"kind", "color", "alpha", "repeat", "step", "rotation_deg", "smooth"}
             if kind == "panel_run":
                 optional = {"kind", "color"}
+            if kind == "glazed_door":
+                optional = {"kind", "rotation_deg", "transom_mm", "glass_color", "glass_alpha", "frame_color"}
             if kind=='profile':optional.add('samples')
             if kind == "window_bay":
                 optional = (optional - {"alpha", "smooth"}) | {
@@ -334,6 +339,18 @@ def validate_parts(arguments):
             if any(abs(c * (repeat-1)) > 100000 for c in step):
                 raise ValueError("Repeated translation exceeds limit.")
             rotation = number(piece.get("rotation_deg", 0), "rotation_deg", 360)
+            if kind == "glazed_door":
+                vector(piece["origin"], "origin")
+                for key in ("frame_color", "glass_color"):
+                    if key in piece:
+                        validate_color(piece[key], key)
+                if not 0 < number(piece.get("glass_alpha", .45), "glass_alpha", 1) <= 1:
+                    raise ValueError("Use visible glass with alpha in (0,1].")
+                groups = entry_door.members(vector(piece["size"], "size"), piece["leaves"],
+                                            number(piece["frame_width_mm"], "frame_width_mm"),
+                                            number(piece.get("transom_mm", 0), "transom_mm"))
+                piece["door_members"] = groups
+                count += len(groups) + sum(len(v) for v in groups.values())
             if kind == "window_bay":
                 validate_window_bay(piece, repeat, step, rotation)
                 count += (len(piece.get("pane_rectangles", [None])) - 1) * repeat
@@ -370,7 +387,7 @@ parts.each do |part|
   raise 'Part name must resolve to one existing group' if matches.size > 1 || (matches.first && !matches.first.is_a?(Sketchup::Group))
   group = matches.first
   if group
-    if part['pieces'].any? { |piece| ['window_bay', 'stair_flight'].include?(piece['kind']) }
+    if part['pieces'].any? { |piece| ['window_bay', 'stair_flight', 'glazed_door'].include?(piece['kind']) }
       axes = group.transformation
       x, y, z = [axes.xaxis, axes.yaxis, axes.zaxis]
       unless [x, y, z].all? { |axis| (axis.length - 1.0).abs < 1e-6 } && x.cross(y).dot(z) > 1.0 - 1e-6
@@ -394,18 +411,34 @@ parts.each do |part|
     end
     origin = piece.fetch('origin', [0,0,0])
     material_groups = [child]
-    case piece['kind']
-    when 'box'
-      x,y,z = (piece['board_definition'] ? [0,0,0] : origin).map { |n| n.mm }
-      w,d,h = piece['size'].map { |n| n.mm }
+    draw_box = lambda do |solid, start, size|
+      faces = solid.entities
+      x,y,z = start.map { |n| n.mm }
+      w,d,h = size.map { |n| n.mm }
       low = [[x,y,z], [x+w,y,z], [x+w,y+d,z], [x,y+d,z]]
       high = low.map { |px,py,pz| [px,py,pz+h] }
-      raise 'Degenerate box cap' unless ent.add_face(low.reverse) && ent.add_face(high)
+      raise 'Degenerate box cap' unless faces.add_face(low.reverse) && faces.add_face(high)
       4.times do |i|
         j = (i+1) % 4
-        raise 'Degenerate box side' unless ent.add_face(low[i], low[j], high[j], high[i])
+        raise 'Degenerate box side' unless faces.add_face(low[i], low[j], high[j], high[i])
       end
-      raise 'Box must form a closed native solid' unless child.manifold?
+      raise 'Box must form a closed native solid' unless solid.manifold?
+    end
+    case piece['kind']
+    when 'box'
+      draw_box.call(child, piece['board_definition'] ? [0,0,0] : origin, piece['size'])
+    when 'glazed_door'
+      material_groups = []
+      piece.fetch('door_members').each do |label, items|
+        assembly = ent.add_group
+        assembly.name = label
+        items.each do |id, dims|
+          solid = assembly.entities.add_group
+          solid.name = id
+          draw_box.call(solid, *dims)
+          material_groups << solid
+        end
+      end
     when 'polygon'
       face = ent.add_face(piece['vertices'].map { |v| v.map { |n| n.mm } })
       raise 'Nonplanar or degenerate polygon' unless face
@@ -431,16 +464,22 @@ parts.each do |part|
       end
     end
     unless window_bay
-      rgb = piece.fetch('color', [190,180,160])
-      alpha = piece.fetch('alpha', 1)
-      material_name = 'KStudioAB_' + rgb.join('_') + '_' + alpha.to_s
-      material = model.materials[material_name]
-      unless material
-        material = model.materials.add(material_name)
-        material.color = Sketchup::Color.new(*rgb)
-        material.alpha = alpha
-      end
       material_groups.each do |material_group|
+        if piece['kind'] == 'glazed_door'
+          glass = material_group.name == 'Glass'
+          rgb = glass ? piece.fetch('glass_color', [140,178,186]) : piece.fetch('frame_color', [40,42,48])
+          alpha = glass ? piece.fetch('glass_alpha', 0.45) : 1
+        else
+          rgb = piece.fetch('color', [190,180,160])
+          alpha = piece.fetch('alpha', 1)
+        end
+        material_name = 'KStudioAB_' + rgb.join('_') + '_' + alpha.to_s
+        material = model.materials[material_name]
+        unless material
+          material = model.materials.add(material_name)
+          material.color = Sketchup::Color.new(*rgb)
+          material.alpha = alpha
+        end
         material_group.entities.grep(Sketchup::Face).each { |f| f.material = material; f.back_material = material }
       end
       if piece.fetch('smooth',false)
@@ -459,7 +498,7 @@ parts.each do |part|
       child.name = name
       child.definition.name = "Panel_#{part['name']}_#{index}"
     end
-    if window_bay || piece['board_definition']
+    if window_bay || piece['board_definition'] || piece['kind'] == 'glazed_door'
       rotation *= Geom::Transformation.translation(origin.map { |n| n.mm })
     end
     child.transform!(rotation)
@@ -483,7 +522,7 @@ def tool_specs(writing=True, planning=False):
     specs = [
         {"name":"sketchup_save_plan","description":"Save the plain-language modeling plan in this project's fixed plan card, for the user's visible approval. Describe observations, estimates, coordinates, semantic parts and KEEP constraints. Does not approve or build anything. No filename or code accepted.","inputSchema":{"type":"object","properties":{"text":{"type":"string","minLength":40,"maxLength":16000}},"required":["text"],"additionalProperties":False}},
         {"name":"sketchup_model_state","description":"Read actual bound SU document identity and current owned root/revision. Always inspect before construction.","inputSchema":{"type":"object","properties":{},"additionalProperties":False}},
-        {"name":"sketchup_inspect_part","description":"Read actual dimensions and hierarchy. Empty path reads the owned root. For long assemblies pass next_offset as offset on the same path and revision until null. For one window use its exact nested path (e.g. ['FrontEast','piece_0']) and window_bay:true without offset for native hole loops, depth, measured grid centers and instance count.","inputSchema":{"type":"object","properties":{"path":{"type":"array","items":{"type":"string"},"maxItems":8},"window_bay":{"type":"boolean"},"offset":{"type":"integer","minimum":0,"maximum":1000000}},"required":["path"],"additionalProperties":False}},
+        {"name":"sketchup_inspect_part","description":"Read actual dimensions and hierarchy. Empty path reads the owned root. For long assemblies pass next_offset as offset on the same path and revision until null. For one window use its exact nested path (e.g. ['FrontEast','piece_0']) and window_bay:true without offset for native hole loops, depth, measured grid centers and instance count. For one glazed_door piece use door_set:true alone to check frame, overlight, leaf, glass, pulls and world jamb positions.","inputSchema":{"type":"object","properties":{"path":{"type":"array","items":{"type":"string"},"maxItems":8},"window_bay":{"type":"boolean"},"door_set":{"type":"boolean"},"offset":{"type":"integer","minimum":0,"maximum":1000000}},"required":["path"],"additionalProperties":False}},
         {"name":"sketchup_view","description":"Capture real native view pixels. Omit focus_path for whole-building review. Optional exact owned focus_path frames one actual assembly, without hiding neighbors. A detail never counts as a whole view.","inputSchema":{"type":"object","properties":{"view":{"type":"string","enum":["front","oblique","roof"]},"focus_path":{"type":"array","items":{"type":"string"},"minItems":1,"maxItems":8}},"required":["view"],"additionalProperties":False}},
     ]
     if writing:
@@ -502,6 +541,10 @@ def tool_specs(writing=True, planning=False):
             "Optional frame_color, glass_color (RGB), glass_alpha and glass_thickness_mm (default 6). "
             "For visible divisions use mullions (X from left) and transoms (Z from bottom), each up to five ascending "
             "bar-center ratios of the clear opening, e.g. [0.33] and [0.26]. Bar width equals frame width, max 16 panes. "
+            "glazed_door fills a measured existing rectangular opening only. origin at outer left jamb on floor, "
+            "size[width,depth,height] along +X,+Y inward,+Z, leaves 1 or 2, frame_width_mm 30..120. Optional "
+            "transom_mm (clear overlight height, >=80), frame_color, glass_color, glass_alpha, rotation_deg. "
+            "Closed leaves, no fixed sill, pulls face -Y. No wall cut, repeat, swing or clearance guarantee. "
             "stair_flight: origin[3] at the first riser on the lower walking level, travels +X and width +Y, "
             "top_z_mm (exact upper walking level in part axes), width_mm, risers (integer 2..32), going_mm, "
             "flight_thickness_mm, landing_depth_mm and landing_thickness_mm (at least rise + 1 mm for vertical bearing contact). "
@@ -566,8 +609,11 @@ class SUHarnessTools:
                 if arguments: raise ValueError("No arguments accepted.")
                 return {"success":True, "identity":identity, "script_id":SCRIPT_ID, "revision":state.get("revision",0), "root_pid":state.get("root_pid")}
             if name == "sketchup_inspect_part":
-                if "path" not in arguments or set(arguments) - {"path", "window_bay", "offset"}:
-                    raise ValueError("Provide path and optional window_bay or offset.")
+                if "path" not in arguments or set(arguments) - {"path", "window_bay", "door_set", "offset"}:
+                    raise ValueError("Provide a path and optional window_bay, door_set or offset.")
+                if type(arguments.get("door_set", False)) is not bool or (arguments.get("door_set") and
+                        (not arguments["path"] or "offset" in arguments or arguments.get("window_bay"))):
+                    raise ValueError("Inspect an exact door piece without a window or offset.")
                 if "offset" in arguments and (type(arguments["offset"]) is not int
                         or not 0 <= arguments["offset"] <= 1000000 or arguments.get("window_bay")):
                     raise ValueError("Use an integer page offset only for ordinary part inspection.")
@@ -578,6 +624,14 @@ class SUHarnessTools:
                     else:
                         raise ValueError("Inspect an exact window path.")
                 result = executor.inspect_owned({**arguments, "script_id": SCRIPT_ID, "limit": 100})
+                if arguments.get("door_set") and result.get("success") is not False and result.get("contentItems"):
+                    snapshot = json.loads(result["contentItems"][0]["text"])
+                    if snapshot.get("path") != arguments["path"] or snapshot.get("revision") != state.get("revision"):
+                        raise ValueError("Door readback path or revision changed. Refresh model identity.")
+                    check = {**entry_door.measure(snapshot), "path":snapshot["path"],
+                             "root_pid":state.get("root_pid"), "revision":snapshot["revision"]}
+                    quality.setdefault("door_checks", []).append(check)
+                    result["contentItems"][0]["text"] = json.dumps({**snapshot, "native_quality":check}, ensure_ascii=False)
                 if arguments.get("window_bay") and result.get("success") is not False and result.get("contentItems"):
                     snapshot = json.loads(result["contentItems"][0]["text"])
                     if snapshot.get("window_bay") and snapshot.get("path") == arguments["path"]:

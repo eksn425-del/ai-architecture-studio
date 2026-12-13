@@ -125,6 +125,45 @@ def test_probe_distinguishes_bridge_from_project_binding(connection, ready, own_
     assert result['project_copy_open'] is own_model
 
 
+@pytest.mark.parametrize('scenario', ['same','other_window','missing_pin','new_guid','moved','edit','pending','changed_pin','bad_receipt'])
+def test_public_picker_uses_one_snapshot_and_preserves_binding_checks(connection, monkeypatch, scenario):
+    from app.sketchup_mcp import SketchUpAdapter
+    app, client, pid, root, model = connection
+    store = app.state.store
+    session = store.load_state(pid, 'agent_session.json', AgentSession)
+    session.status, session.model_guid = 'ready', 'id'
+    session.model_path = model.relative_to(root).as_posix()
+    if scenario == 'pending':
+        session.ruby_state = {'harness_building': {'write_in_flight': True}}
+    if scenario == 'bad_receipt':
+        (root/'runtime').mkdir(exist_ok=True)
+        (root/'runtime/project_ruby_state.json').write_text('{')
+    store.save_state(pid, session, 'agent_session.json')
+    pin = dict(instance_id='one', model_guid='id', model_path=str(model))
+    replies = iter([pin, dict(pin, instance_id='two') if scenario == 'changed_pin' else pin])
+    monkeypatch.setattr('app.connector_instances.lifecycle_pin',
+                        lambda _: None if scenario == 'missing_pin' else next(replies))
+    changes = {'other_window': dict(instance_id='two'), 'new_guid':dict(model_guid='new'),
+               'moved':dict(model_path=str(root/'other.skp'))}
+    calls = []
+
+    class Paired:
+        requires_document_binding = True
+
+        def call(self, name, params):
+            calls.append(name)
+            return {**pin, **changes.get(scenario, {}), 'main_thread':True, 'active_context':scenario == 'edit'}
+
+    app.state.sketchup = SketchUpAdapter(Paired())
+    result = client.get(f'/api/projects/{pid}/connector').json()
+    assert calls == ['sketchup_get_model_context']
+    assert result['project_bound'] is (scenario == 'same')
+    assert result['reachable'] is (scenario != 'bad_receipt')
+    assert str(root) not in json.dumps(result)
+    if scenario == 'pending':
+        assert result['binding_status'] == 'pending_recovery'
+
+
 def test_script_compatibility_alias_requires_same_physical_root(tmp_path, monkeypatch):
     root = tmp_path / 'generated'; root.mkdir()
     script = root / 'read.rb'; script.write_text('# ARCHFLOW_GENERATED_SCRIPT')

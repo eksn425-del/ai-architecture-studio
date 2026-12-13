@@ -87,7 +87,10 @@ def test_noncoplanar_polygon_is_blocked_and_box_uses_closed_faces():
         compile_parts(bad)
     source = compile_parts(parts())
     box = source.split("when 'box'",1)[1].split("when 'polygon'",1)[0]
-    assert 'child.manifold?' in box and 'pushpull' not in box
+    helper = source.split("draw_box = lambda",1)[1].split("case piece['kind']",1)[0]
+    assert 'draw_box.call(child,' in box and 'draw_box.call(solid,' in box
+    assert 'solid.manifold?' in helper and 'faces.add_face' in helper
+    assert 'pushpull' not in helper + box
 
 def curved_profile():
     return {'parts':[{'name':'Balcony','pieces':[{'kind':'profile','segments':[

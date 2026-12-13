@@ -597,7 +597,7 @@ function friendlyError(error) {
   if (error?.code === "MODEL_API_NOT_CONFIGURED" || /(?:Economy|Premium) provider unavailable|model API (?:is )?not configured|API key (?:is )?(?:missing|not configured)/i.test(message)) return "模型 API 尚未配置、未启用或当前不可用。请打开「API 连接」检查服务商、地址、模型和 Key，再发送。图片和草稿仍保留；这不是 SketchUp 连接失败。";
   if (/pending plan (?:was|has been|is) already consumed(?: or replaced)?|pending[_ -]plan.*(?:consumed|replaced)/i.test(message)) return "这份计划的批准记录已使用或已更新，本次未开始建模。若下方显示「检查空白副本并恢复批准」，请先点击完成核验，再单独批准建模；不要重复发送“开始建模”。普通问题仍可继续交流，资料与草稿保留。";
   if (/Official DeepSeek Harness.*TRANSPORT:/i.test(message)) return "模型 API 连接中断，本轮未完成。图片、计划和已提交模型已保留；请先查看当前成果，再在原会话恢复。这条错误本身不能说明 Key 无效，也不代表 SU 连接失败。";
-  if (/Official DeepSeek Harness ended with max-tokens\b|Response incomplete:\s*length|output.*token.*limit/i.test(message)) return "模型单次输出达到上限。已保存的模型和计划仍在，请核对当前成果，把余下的修改拆成较小的步骤再继续。";
+  if (/Official DeepSeek Harness ended with max-tokens\b|Response incomplete:\s*length|output.*token.*limit/i.test(message)) return "模型单次输出达到上限。这条提示指向模型输出，不是 SU 连接失败。计划和已保存模型仍保留，页面不会自动重试或重建。请先核对当前模型，再分步继续，或检查推理档位或输出设置。";
   if (/SCRIPT_PATH_NOT_ALLOWED|Script path must be under generated_scripts/i.test(message)) return "网站与 SU 插件的脚本目录不一致，尚未绑定模型。请修复本机连接配置后重试。";
   if (/dynamic tools must use either canonical or legacy format consistently/i.test(message)) return "建模未启动：本机 Agent 的工具注册格式不一致。项目、图片和计划已保留，需要更新 K Studio 后重新检查并批准计划。";
   if (/Connection file not found:/i.test(message)) return "本机连接程序已就绪，但还没收到 SketchUp 插件的连接信息。请先在连接器向导完成本机配对，再安装或启用插件。新连接器可在 SketchUp 的「扩展程序 → K Studio Connector → Start paired local connector」重新启动；已有其他插件配置请按原说明启动。";
@@ -1126,7 +1126,8 @@ async function checkConnector() {
   try {
     const result = await api(`/api/projects/${encodeURIComponent(state.projectId)}/connector`);
     if (projectId !== state.projectId) return;
-    const connectionText = result.project_bound ? "已连接 · 本会话模型已匹配"
+    const connectionText = result.binding_status === 'pending_recovery' ? "上次写入或恢复尚未确认，请先核对保存版本"
+      : result.project_bound ? "已连接 · 本会话模型已匹配"
       : result.reachable ? "MCP 可达 · 本会话尚未绑定" : "本地桥接未响应";
     $("connector-state").textContent = connectionText;
     window.setModelingConnection?.("sketchup", connectionText);

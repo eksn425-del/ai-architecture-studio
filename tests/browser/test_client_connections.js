@@ -11,7 +11,7 @@ test('real client preserves missing-API draft and synchronizes configuration acr
     context:{project_id:'fixture-p',project_name:'客户端工程验收（无真实模型）',conversation:[],references:[{type:'image',source:'inputs/reference/fixture.svg'}],brief:{text:'',source_files:[]},site:{text:'',source_files:[]}},
     agent_session:{status:'conversation',modeling_backend:'sketchup',reconstruction_state:'idle'},artifacts:[],model_state:{objects:[]}};
   let model='obsolete-fixture-model',configured=false,connection=null;const requests=[];
-  let selectedId=null,instanceLive=true;
+  let selectedId=null,instanceLive=true,staleReads=0;
   let recoveryCase=false,pendingConsumed=true;
   const recoveryCard='# 既有方案\n此处仅验证用户界面，没有真实建筑模型。';
   const recoveryHash=require('node:crypto').createHash('sha256').update(recoveryCard).digest('hex');
@@ -37,8 +37,16 @@ test('real client preserves missing-API draft and synchronizes configuration acr
     if(route==='/api/projects')return reply([{project_id:project.project_id,project_name:project.project_name}]);
     if(route==='/api/projects/fixture-p')return reply(project);
     if(route.endsWith('/agent/progress'))return reply({running:false,activities:[]});
-    if(route.endsWith('/connector'))return reply({reachable:!!selectedId&&instanceLive,project_bound:!!selectedId&&instanceLive});
-    if(route==='/api/connectors/sketchup/instances')return reply(instances());
+    if(route.endsWith('/connector'))return reply({reachable:!!selectedId&&instanceLive,project_bound:!!selectedId&&instanceLive,native_instance_id:instanceLive?selectedId:null});
+    if(route==='/api/connectors/sketchup/instances'){
+      const snapshot=instances();
+      if(staleReads>0){
+        staleReads--;
+        snapshot.selection_status='stale';
+        Object.assign(snapshot.instances[0],{status:'stale',selectable:false,reason:'旧窗口快照'});
+      }
+      return reply(snapshot);
+    }
     if(route.endsWith('/connector/instance')&&req.method==='POST'){
       const chunks=[];for await(const chunk of req)chunks.push(chunk);const body=JSON.parse(Buffer.concat(chunks));
       assert.deepEqual(body,{instance_id:'owned-2024-boot1',expected_model_path:'E:/fixture/blank-disposable.skp',expected_model_guid:'fixture-guid'});
@@ -99,6 +107,17 @@ test('real client preserves missing-API draft and synchronizes configuration acr
     await a.locator('#sketchup-instance-connect').click();
     await a.locator('#modeling-connection-status').filter({hasText:'本会话模型已核验'}).waitFor();
     await screenshot(a,'client-selected-window-fixture.png');
+    staleReads=2;
+    await a.locator('#sketchup-instances-refresh').click();
+    await a.locator('#modeling-connection-status').filter({hasText:'窗口状态有变化'}).waitFor();
+    assert.equal(staleReads,0);
+    assert.ok(await a.locator('#sketchup-instance-connect').isDisabled());
+    staleReads=1;
+    await a.locator('#sketchup-instances-refresh').click();
+    await a.locator('#sketchup-instance-note').filter({hasText:'已核对当前窗口'}).waitFor();
+    assert.equal(staleReads,0);
+    assert.equal(await a.locator('#sketchup-instance-select').inputValue(),'owned-2024-boot1');
+    assert.ok(await a.locator('#sketchup-instance-connect').isEnabled());
     assert.equal(requests.filter(r=>r.method==='POST'&&r.path.endsWith('/connector/instance')).length,1);
     instanceLive=false;await a.locator('#sketchup-instances-refresh').click();
     await a.locator('#sketchup-instance-note').filter({hasText:'所选窗口已退出'}).waitFor();

@@ -29,9 +29,12 @@
     instanceSelect.disabled = state.busy || selectingInstance || checkingInstances || !rows.length;
     document.getElementById('sketchup-instances-refresh').disabled = state.busy || selectingInstance || checkingInstances;
     const selected = selectedInstance();
+    const confirmed = selected && selected.instance_id === connection?.verifiedId
+      && selected.instance_id === instances?.selected_instance_id && instances?.selection_status === 'selected';
     document.getElementById('sketchup-instance-connect').disabled = state.busy || selectingInstance || checkingInstances || selected?.selectable !== true;
     document.getElementById('sketchup-instance-note').textContent = selectingInstance ? '正在核验所选窗口与本会话模型…'
       : checkingInstances ? '正在读取活跃窗口…' : instanceError || (selected?.selectable === false ? (selected.reason || '此窗口不是本会话已授权的模型。请使用下方连接入口打开本会话副本。')
+      : confirmed ? '已核对当前窗口和会话模型。更换窗口后请重新核验。'
       : instances?.detail || (rows.length ? '核对版本和模型后选择连接。不会修改窗口内模型，也不会开始建模。' : '未发现当前连接器的活跃窗口。请打开 SketchUp 并启用 K Studio 插件，再刷新；可在下方打开本会话副本。'));
   }
   const stopCheck = () => {
@@ -60,21 +63,45 @@
     const controller = new AbortController();
     currentController = controller;
     const timeout = setTimeout(() => controller.abort(), 5000);
+    const discover = () => api(`/api/connectors/sketchup/instances?project_id=${encodeURIComponent(projectId)}`, {signal:controller.signal});
+    const current = () => generation === checkGeneration && picker.open && projectId === state.projectId && backendForProject() === 'sketchup';
     try {
       const [health, discovery] = await Promise.allSettled([
         api(`/api/projects/${encodeURIComponent(projectId)}/connector`, {signal:controller.signal}),
-        api(`/api/connectors/sketchup/instances?project_id=${encodeURIComponent(projectId)}`, {signal:controller.signal})
+        discover()
       ]);
-      if (generation !== checkGeneration || !picker.open || projectId !== state.projectId || backendForProject() !== 'sketchup') return;
+      if (!current()) return;
       instances = discovery.status === 'fulfilled' ? discovery.value : null;
       instanceError = discovery.status === 'fulfilled' ? '' : '暂时无法读取 SketchUp 窗口。请检查连接器版本后刷新；未自动选择其他窗口。';
       if (health.status === 'rejected') throw health.reason;
       const result = health.value;
-      connection = {projectId, backend:'sketchup', message:result.reachable === true && result.project_bound === true
+      if (result.binding_status === 'pending_recovery') {
+        connection = {projectId, backend:'sketchup', message:'上次写入或恢复尚未确认，请先核对保存版本'};
+        return;
+      }
+      // The first roster may predate the native reply. Re-read the signed
+      // roster once on conflict, never select another instance or replay a write.
+      const id = result.native_instance_id;
+      const matches = () => instances?.instances?.some(r => r.instance_id === id && r.status === 'live')
+        && (!result.project_bound || (instances.selected_instance_id === id && instances.selection_status === 'selected'
+          && instances.instances.some(r => r.instance_id === id && r.selectable === true)));
+      if (id && !matches()) {
+        const fresh = await discover();
+        if (!current()) return;
+        instances = fresh;
+        instanceError = '';
+        if (!matches()) {
+          connection = {projectId, backend:'sketchup', message:'窗口状态有变化，请刷新后核对当前模型'};
+          return;
+        }
+      }
+      connection = {projectId, backend:'sketchup', verifiedId:result.project_bound ? id : null,
+        message:result.reachable === true && result.project_bound === true
         ? '已连接 · 本会话模型已核验' : result.reachable === true ? 'MCP 可达 · 本会话尚未绑定' : '本地桥接未响应'};
     } catch (_) {
       if (generation !== checkGeneration || !picker.open || projectId !== state.projectId || backendForProject() !== 'sketchup') return;
-      connection = {projectId, backend:'sketchup', message:'连接检查失败 · 请重试'};
+      connection = {projectId, backend:'sketchup', message:controller.signal.aborted
+        ? '原生核验超时，连接状态待确认。请检查 SketchUp 弹窗后刷新。' : '连接检查失败 · 请重试'};
     } finally {
       clearTimeout(timeout);
       if (generation === checkGeneration) {

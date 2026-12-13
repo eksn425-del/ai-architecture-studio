@@ -1571,23 +1571,49 @@ def create_app(runtime_root: Path | None = None, brain: CodexBrainAdapter | None
     def connector_status(project_id: str) -> dict[str, Any]:
         try:
             project_dir = store.ensure_layout(project_id)
-            health = app.state.sketchup.ping()
-            model_info = app.state.sketchup.get_model_info()
+            adapter = app.state.sketchup
+            paired = isinstance(adapter, SketchUpAdapter) and getattr(getattr(adapter, "client", None), "requires_document_binding", False)
+            pin_ok = True
+            if paired:
+                # The public adapter reads native context (including identity) in one
+                # round trip. A ping plus two snapshots can span a window change.
+                from .connector_instances import lifecycle_pin, path_key
+                selected = lifecycle_pin(project_dir)
+                identity = model_info = adapter.get_active_model_identity()
+                health = {"status": "native_context_read"}
+                if selected or identity.get("instance_id"):
+                    pin_ok = bool(selected and identity.get("instance_id") and selected == lifecycle_pin(project_dir)
+                                  and selected.get("instance_id") == identity.get("instance_id")
+                                  and selected.get("model_guid") == identity.get("model_guid")
+                                  and path_key(selected.get("model_path")) == path_key(identity.get("model_path")))
+                else:
+                    pin_ok = lifecycle_pin(project_dir) is None
+            else:
+                health = adapter.ping()
+                model_info = adapter.get_model_info()
+                identity_reader = getattr(adapter, "get_active_model_identity", None)
+                identity = identity_reader() if callable(identity_reader) else {}
             session = store.load_state(project_id, "agent_session.json", AgentSession)
-            identity_reader = getattr(app.state.sketchup, "get_active_model_identity", None)
-            identity = identity_reader() if callable(identity_reader) else {}
+            from .connector_instances import unresolved
+            pending = unresolved(project_dir, session) or (project_dir / "runtime/native-recovery/pending.json").exists()
             active = _disposable_model_path(str(identity.get("model_path") or ""), project_dir)
             expected = _disposable_model_path(session.model_path, project_dir) if Path(session.model_path).is_absolute() else (
                 _disposable_model_path(str(project_dir / session.model_path), project_dir) if session.model_path else None)
-            bound = bool(session.status == "ready" and active and active == expected and identity.get("model_guid")
+            bound = bool(pin_ok and not pending and session.status == "ready" and active and active == expected and identity.get("model_guid")
                          and identity.get("model_guid") == session.model_guid
-                         and not identity.get("active_context") and identity.get("main_thread") is True)
+                         and identity.get("active_context") is False and identity.get("main_thread") is True)
             return {"configured": True, "reachable": True, "project_bound": bound,
-                    "project_copy_open": active is not None, "binding_status": "bound" if bound else "project_copy_unbound" if active else "different_model",
+                    "native_instance_id": identity.get("instance_id") if paired else None,
+                    "project_copy_open": active is not None,
+                    "binding_status": ("pending_recovery" if pending else "bound" if bound else
+                                       "project_copy_unbound" if active else "different_model"),
                     "model_name": str(identity.get("model_name") or ""),
                     "health": _safe_readback(health), "model": _safe_readback(model_info)}
         except UnsavedModelError:
             return {"configured": True, "reachable": True, "project_bound": False, "binding_status": "unsaved_model"}
+        except (OSError, ValueError):
+            return {"configured": True, "reachable": False, "project_bound": False,
+                    "detail": "无法核验本会话的窗口绑定或保存记录，请先检查当前模型。"}
         except (ConnectorUnavailable, MCPCallError) as error:
             return {"configured": True, "reachable": False, "project_bound": False, "detail": str(error)}
 
