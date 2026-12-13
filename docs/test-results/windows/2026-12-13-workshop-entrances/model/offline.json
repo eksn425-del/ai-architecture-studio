@@ -1,0 +1,90 @@
+{
+  "pytest": {
+    "first": {
+      "tests": 272,
+      "skipped": 2,
+      "failures": 1,
+      "errors": 0
+    },
+    "second": {
+      "tests": 272,
+      "skipped": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    "connect": {
+      "tests": 293,
+      "skipped": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    "wide": {
+      "tests": 381,
+      "skipped": 2,
+      "failures": 0,
+      "errors": 0
+    }
+  },
+  "skips": "Two optional standalone Ruby contracts, native SU tested separately",
+  "node_ui_checks": 164,
+  "browser_fixture": "PASS after restoring output-limit guidance",
+  "desktop_boot": {
+    "hidden_test": true,
+    "webview_loaded": true,
+    "verified_resources": true,
+    "paths": {
+      "/": 200,
+      "/static/studio.js": 200,
+      "/api/status": 200,
+      "/api/projects": 200
+    },
+    "seconds": 3.06,
+    "profile_on_E": true
+  },
+  "local_sdk": {
+    "boot1": {
+      "app": "ready",
+      "personal_desktop": true,
+      "installed_commit": "local-daef0e64dfc6",
+      "native_agent_available": false,
+      "credential_storage": "windows-dpapi",
+      "credential_restore_error": false,
+      "sketchup_configured": true,
+      "runtime": "local"
+    },
+    "boot2": {
+      "app": "ready",
+      "personal_desktop": true,
+      "installed_commit": "local-daef0e64dfc6",
+      "native_agent_available": false,
+      "credential_storage": "windows-dpapi",
+      "credential_restore_error": false,
+      "sketchup_configured": true,
+      "runtime": "local"
+    },
+    "no_provider_keys": true,
+    "inference_called": false,
+    "tool_names": [
+      "sketchup_apply_parts",
+      "sketchup_inspect_part",
+      "sketchup_measure_level_joint",
+      "sketchup_model_state",
+      "sketchup_view"
+    ],
+    "prompt_features": {
+      "glazed_door": true,
+      "door_set": true,
+      "resize_window": true,
+      "mullions": true,
+      "stair_flight": true,
+      "窗内另有分格": true,
+      "只改一扇矩形窗": true
+    },
+    "sketchup_view.focus_path": true,
+    "sketchup_inspect_part.door_set": true,
+    "sketchup_inspect_part.offset": true,
+    "schema_checked": true,
+    "panel_run": true,
+    "full_official_sdk_loopback": true
+  }
+}

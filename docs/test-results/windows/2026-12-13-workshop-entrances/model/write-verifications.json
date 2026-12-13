@@ -1,0 +1,1407 @@
+{
+  "receipt": {
+    "status": "passed",
+    "guard": "deep_exact_paths_v2",
+    "allowed_paths": [
+      [
+        "EntrancePorch"
+      ],
+      [
+        "EastDoor"
+      ]
+    ],
+    "required_deep_keep_paths": [],
+    "allowed_top_level": [
+      "EntrancePorch",
+      "EastDoor"
+    ],
+    "protected_deep_geometry_and_loose_entities": true
+  },
+  "root_readback": {
+    "schema_version": 1,
+    "verified": true,
+    "source": "post_commit_owned_root_readback",
+    "checks": [
+      {
+        "check": "transaction_status",
+        "expected": "committed",
+        "actual": "committed"
+      },
+      {
+        "check": "root_persistent_id",
+        "expected": 19,
+        "actual": 19
+      },
+      {
+        "check": "revision",
+        "expected": 19,
+        "actual": 19
+      },
+      {
+        "check": "objects_total",
+        "expected": 16,
+        "actual": 16
+      },
+      {
+        "check": "bounds_mm",
+        "expected": {
+          "min": [
+            -6000.0,
+            -6000.0,
+            -150.0
+          ],
+          "max": [
+            24000.0,
+            20000.0,
+            10450.0
+          ],
+          "size": [
+            30000.0,
+            26000.0,
+            10600.0
+          ]
+        },
+        "actual": {
+          "min": [
+            -6000.0,
+            -6000.0,
+            -150.0
+          ],
+          "max": [
+            24000.0,
+            20000.0,
+            10450.0
+          ],
+          "size": [
+            30000.0,
+            26000.0,
+            10600.0
+          ]
+        }
+      }
+    ],
+    "direct_part_readback": [
+      {
+        "name": "Site",
+        "bounds_mm": {
+          "min": [
+            -6000.0,
+            -6000.0,
+            -150.0
+          ],
+          "max": [
+            24000.0,
+            20000.0,
+            0.0
+          ],
+          "size": [
+            30000.0,
+            26000.0,
+            150.0
+          ]
+        }
+      },
+      {
+        "name": "BrickBody_L1",
+        "bounds_mm": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            15800.0,
+            12000.0,
+            3100.0
+          ],
+          "size": [
+            15800.0,
+            12000.0,
+            3100.0
+          ]
+        }
+      },
+      {
+        "name": "BrickBody_L2",
+        "bounds_mm": {
+          "min": [
+            0.0,
+            0.0,
+            3500.0
+          ],
+          "max": [
+            15800.0,
+            12000.0,
+            6900.0
+          ],
+          "size": [
+            15800.0,
+            12000.0,
+            3400.0
+          ]
+        }
+      },
+      {
+        "name": "SlabBand",
+        "bounds_mm": {
+          "min": [
+            -100.0,
+            -100.0,
+            3100.0
+          ],
+          "max": [
+            15900.0,
+            12100.0,
+            7200.0
+          ],
+          "size": [
+            16000.0,
+            12200.0,
+            4100.0
+          ]
+        }
+      },
+      {
+        "name": "UpperWindowBay",
+        "bounds_mm": {
+          "min": [
+            500.0,
+            0.0,
+            3500.0
+          ],
+          "max": [
+            15300.0,
+            350.0,
+            6900.0
+          ],
+          "size": [
+            14800.0,
+            350.0,
+            3400.0
+          ]
+        }
+      },
+      {
+        "name": "GroundShopfront",
+        "bounds_mm": {
+          "min": [
+            4200.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            15300.0,
+            350.0,
+            3100.0
+          ],
+          "size": [
+            11100.0,
+            350.0,
+            3100.0
+          ]
+        }
+      },
+      {
+        "name": "EntrancePorch",
+        "bounds_mm": {
+          "min": [
+            550.0,
+            350.0,
+            0.0
+          ],
+          "max": [
+            3750.0,
+            2145.0,
+            3100.0
+          ],
+          "size": [
+            3200.0,
+            1795.0,
+            3100.0
+          ]
+        }
+      },
+      {
+        "name": "EastDoor",
+        "bounds_mm": {
+          "min": [
+            15600.0,
+            350.0,
+            3500.0
+          ],
+          "max": [
+            15750.0,
+            1550.0,
+            5600.0
+          ],
+          "size": [
+            150.0,
+            1200.0,
+            2100.0
+          ]
+        }
+      },
+      {
+        "name": "StairFlight",
+        "bounds_mm": {
+          "min": [
+            15800.0,
+            -4595.0,
+            0.0
+          ],
+          "max": [
+            17200.0,
+            250.0,
+            3305.6
+          ],
+          "size": [
+            1400.0,
+            4845.0,
+            3305.6
+          ]
+        }
+      },
+      {
+        "name": "CornerLanding",
+        "bounds_mm": {
+          "min": [
+            15800.0,
+            250.0,
+            3250.0
+          ],
+          "max": [
+            17200.0,
+            1650.0,
+            3500.0
+          ],
+          "size": [
+            1400.0,
+            1400.0,
+            250.0
+          ]
+        }
+      },
+      {
+        "name": "StairRail",
+        "bounds_mm": {
+          "min": [
+            15800.0,
+            -4606.3,
+            194.4
+          ],
+          "max": [
+            17200.0,
+            1650.0,
+            4550.0
+          ],
+          "size": [
+            1400.0,
+            6256.3,
+            4355.6
+          ]
+        }
+      },
+      {
+        "name": "TerraceRail",
+        "bounds_mm": {
+          "min": [
+            80.0,
+            80.0,
+            7200.0
+          ],
+          "max": [
+            15720.0,
+            11920.0,
+            8280.0
+          ],
+          "size": [
+            15640.0,
+            11840.0,
+            1080.0
+          ]
+        }
+      },
+      {
+        "name": "CubeGlassWall",
+        "bounds_mm": {
+          "min": [
+            2400.0,
+            2790.0,
+            7200.0
+          ],
+          "max": [
+            14800.0,
+            2860.0,
+            10250.0
+          ],
+          "size": [
+            12400.0,
+            70.0,
+            3050.0
+          ]
+        }
+      },
+      {
+        "name": "CubeWoodWall",
+        "bounds_mm": {
+          "min": [
+            2400.0,
+            2860.0,
+            7200.0
+          ],
+          "max": [
+            14800.0,
+            12000.0,
+            10250.0
+          ],
+          "size": [
+            12400.0,
+            9140.0,
+            3050.0
+          ]
+        }
+      },
+      {
+        "name": "CubeRafters",
+        "bounds_mm": {
+          "min": [
+            2400.0,
+            1500.0,
+            9900.0
+          ],
+          "max": [
+            14800.0,
+            2810.0,
+            10200.0
+          ],
+          "size": [
+            12400.0,
+            1310.0,
+            300.0
+          ]
+        }
+      },
+      {
+        "name": "Roof",
+        "bounds_mm": {
+          "min": [
+            1890.0,
+            1490.0,
+            10200.0
+          ],
+          "max": [
+            15310.0,
+            12010.0,
+            10450.0
+          ],
+          "size": [
+            13420.0,
+            10520.0,
+            250.0
+          ]
+        }
+      }
+    ]
+  },
+  "extra_keep_guard": {
+    "armed": false,
+    "passed": null,
+    "paths": []
+  },
+  "before": {
+    "BrickBody_L1": {
+      "pid": 56,
+      "geometry_material_sha256": "31df3bf0c154239d868f71ae1babe2cb884f38bf59465e5ec4e1cd337240b906",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 36,
+        "edges": 72,
+        "instances": 6
+      }
+    },
+    "BrickBody_L2": {
+      "pid": 251,
+      "geometry_material_sha256": "404b072681936e6bb25db1b1b82a5acd908f00f7b54077cb90be090a40bb1802",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 60,
+        "edges": 120,
+        "instances": 10
+      }
+    },
+    "CornerLanding": {
+      "pid": 2119,
+      "geometry_material_sha256": "f2bb8c78f56c765c88eedb6cd335ef9cb0353478450653daaf5ba234d8f7689b",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 6,
+        "edges": 12,
+        "instances": 1
+      }
+    },
+    "CubeGlassWall": {
+      "pid": 3854,
+      "geometry_material_sha256": "9921804e27dd1be76360467b911685565215dbe3609a008d09d525f47389e44f",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 90,
+        "edges": 180,
+        "instances": 15
+      }
+    },
+    "CubeRafters": {
+      "pid": 4489,
+      "geometry_material_sha256": "c12a66cca3097e41b10a4dfe648076e1c17d01c29c5886c5d179deea1b913f57",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 102,
+        "edges": 204,
+        "instances": 17
+      }
+    },
+    "CubeWoodWall": {
+      "pid": 4293,
+      "geometry_material_sha256": "1d8ffcfaa2fa4fa8536091f638f0755dc28352acab46e972d474249b821e34d1",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 606,
+        "edges": 1212,
+        "instances": 101
+      }
+    },
+    "EastDoor": {
+      "pid": 1378,
+      "geometry_material_sha256": "efffdfa0fee0b9b376bcf278bb2704e0643a47a21b334f9d39232decfd84b52a",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 36,
+        "edges": 72,
+        "instances": 6
+      }
+    },
+    "EntrancePorch": {
+      "pid": 1054,
+      "geometry_material_sha256": "9e162f45102691054ce58667d63bd91dc89a1f62a63d2875af59d7ba7d8a753e",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 60,
+        "edges": 120,
+        "instances": 10
+      }
+    },
+    "GroundShopfront": {
+      "pid": 916,
+      "geometry_material_sha256": "aac321ba00f7d448dfe770cebfaa80315002d7e97a10ca8425b20628afea0cf7",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 168,
+        "edges": 396,
+        "instances": 12
+      }
+    },
+    "Roof": {
+      "pid": 4975,
+      "geometry_material_sha256": "eca723a7a0a587a87606de91ce331d911e08e7cd79da74cd93b2b3dfc457e211",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 18,
+        "edges": 36,
+        "instances": 3
+      }
+    },
+    "Site": {
+      "pid": 21,
+      "geometry_material_sha256": "87ddb4dbd1d2d273458ddb011d1dda1216b509f8ae1029811992415fb84eadee",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 6,
+        "edges": 12,
+        "instances": 1
+      }
+    },
+    "SlabBand": {
+      "pid": 573,
+      "geometry_material_sha256": "129f15c377a10f13bb88a4800ec0527152ac50d79cf0e8667bf6b2ba404680c8",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 12,
+        "edges": 24,
+        "instances": 2
+      }
+    },
+    "StairFlight": {
+      "pid": 1572,
+      "geometry_material_sha256": "21fc138c4d696ac43899bc84b28a54d8f91e05d3bd2aa9fb031ad5c544b1555e",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 141,
+        "edges": 315,
+        "instances": 18
+      }
+    },
+    "StairRail": {
+      "pid": 2249,
+      "geometry_material_sha256": "288f66d372dd9fabdd312cddeb9066e45a9e6e85cff7931f05bb1a46492f0c3c",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 988,
+        "edges": 2520,
+        "instances": 74
+      }
+    },
+    "TerraceRail": {
+      "pid": 2796,
+      "geometry_material_sha256": "402cea83cac7aaae4be1304b30d27b2b9f8ebdbc01e49b658e729b6bfa18ae2d",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 1824,
+        "edges": 3648,
+        "instances": 304
+      }
+    },
+    "UpperWindowBay": {
+      "pid": 640,
+      "geometry_material_sha256": "8fe7f5247709ebb98053ea4a656b3f95de9e82caccef6ffcf07a190881a7b2b0",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 224,
+        "edges": 528,
+        "instances": 16
+      }
+    }
+  },
+  "after": {
+    "BrickBody_L1": {
+      "pid": 56,
+      "geometry_material_sha256": "31df3bf0c154239d868f71ae1babe2cb884f38bf59465e5ec4e1cd337240b906",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 36,
+        "edges": 72,
+        "instances": 6
+      }
+    },
+    "BrickBody_L2": {
+      "pid": 251,
+      "geometry_material_sha256": "404b072681936e6bb25db1b1b82a5acd908f00f7b54077cb90be090a40bb1802",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 60,
+        "edges": 120,
+        "instances": 10
+      }
+    },
+    "CornerLanding": {
+      "pid": 2119,
+      "geometry_material_sha256": "f2bb8c78f56c765c88eedb6cd335ef9cb0353478450653daaf5ba234d8f7689b",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 6,
+        "edges": 12,
+        "instances": 1
+      }
+    },
+    "CubeGlassWall": {
+      "pid": 3854,
+      "geometry_material_sha256": "9921804e27dd1be76360467b911685565215dbe3609a008d09d525f47389e44f",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 90,
+        "edges": 180,
+        "instances": 15
+      }
+    },
+    "CubeRafters": {
+      "pid": 4489,
+      "geometry_material_sha256": "c12a66cca3097e41b10a4dfe648076e1c17d01c29c5886c5d179deea1b913f57",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 102,
+        "edges": 204,
+        "instances": 17
+      }
+    },
+    "CubeWoodWall": {
+      "pid": 4293,
+      "geometry_material_sha256": "1d8ffcfaa2fa4fa8536091f638f0755dc28352acab46e972d474249b821e34d1",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 606,
+        "edges": 1212,
+        "instances": 101
+      }
+    },
+    "EastDoor": {
+      "pid": 1378,
+      "geometry_material_sha256": "0c70bf3f7eaac28cc519bf604af17afce58a2c4e66659e3ca8a6aec3d71ab4d0",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 114,
+        "edges": 228,
+        "instances": 23
+      }
+    },
+    "EntrancePorch": {
+      "pid": 1054,
+      "geometry_material_sha256": "1c96f15effffad716d2f90eb11b59f7635b52a5f7f4d1cf927912dd6da8668d1",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 138,
+        "edges": 276,
+        "instances": 27
+      }
+    },
+    "GroundShopfront": {
+      "pid": 916,
+      "geometry_material_sha256": "aac321ba00f7d448dfe770cebfaa80315002d7e97a10ca8425b20628afea0cf7",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 168,
+        "edges": 396,
+        "instances": 12
+      }
+    },
+    "Roof": {
+      "pid": 4975,
+      "geometry_material_sha256": "eca723a7a0a587a87606de91ce331d911e08e7cd79da74cd93b2b3dfc457e211",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 18,
+        "edges": 36,
+        "instances": 3
+      }
+    },
+    "Site": {
+      "pid": 21,
+      "geometry_material_sha256": "87ddb4dbd1d2d273458ddb011d1dda1216b509f8ae1029811992415fb84eadee",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 6,
+        "edges": 12,
+        "instances": 1
+      }
+    },
+    "SlabBand": {
+      "pid": 573,
+      "geometry_material_sha256": "129f15c377a10f13bb88a4800ec0527152ac50d79cf0e8667bf6b2ba404680c8",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 12,
+        "edges": 24,
+        "instances": 2
+      }
+    },
+    "StairFlight": {
+      "pid": 1572,
+      "geometry_material_sha256": "21fc138c4d696ac43899bc84b28a54d8f91e05d3bd2aa9fb031ad5c544b1555e",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 141,
+        "edges": 315,
+        "instances": 18
+      }
+    },
+    "StairRail": {
+      "pid": 2249,
+      "geometry_material_sha256": "288f66d372dd9fabdd312cddeb9066e45a9e6e85cff7931f05bb1a46492f0c3c",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 988,
+        "edges": 2520,
+        "instances": 74
+      }
+    },
+    "TerraceRail": {
+      "pid": 2796,
+      "geometry_material_sha256": "402cea83cac7aaae4be1304b30d27b2b9f8ebdbc01e49b658e729b6bfa18ae2d",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 1824,
+        "edges": 3648,
+        "instances": 304
+      }
+    },
+    "UpperWindowBay": {
+      "pid": 640,
+      "geometry_material_sha256": "8fe7f5247709ebb98053ea4a656b3f95de9e82caccef6ffcf07a190881a7b2b0",
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts": {
+        "faces": 224,
+        "edges": 528,
+        "instances": 16
+      }
+    }
+  },
+  "changed": [
+    "EastDoor",
+    "EntrancePorch"
+  ],
+  "unchanged": [
+    "BrickBody_L1",
+    "BrickBody_L2",
+    "CornerLanding",
+    "CubeGlassWall",
+    "CubeRafters",
+    "CubeWoodWall",
+    "GroundShopfront",
+    "Roof",
+    "Site",
+    "SlabBand",
+    "StairFlight",
+    "StairRail",
+    "TerraceRail",
+    "UpperWindowBay"
+  ],
+  "plan": {
+    "construction_stage": "correction",
+    "parts": [
+      {
+        "name": "EntrancePorch",
+        "pieces": [
+          {
+            "kind": "glazed_door",
+            "origin": [
+              900,
+              2045,
+              0
+            ],
+            "size": [
+              2500,
+              100,
+              3100
+            ],
+            "rotation_deg": 0,
+            "leaves": 2,
+            "frame_width_mm": 50,
+            "transom_mm": 580,
+            "frame_color": [
+              38,
+              40,
+              46
+            ],
+            "glass_color": [
+              129,
+              167,
+              177
+            ],
+            "glass_alpha": 0.46
+          },
+          {
+            "kind": "box",
+            "origin": [
+              550,
+              350,
+              0
+            ],
+            "size": [
+              350,
+              1795,
+              3100
+            ],
+            "color": [
+              174,
+              86,
+              68
+            ]
+          },
+          {
+            "kind": "box",
+            "origin": [
+              3400,
+              350,
+              0
+            ],
+            "size": [
+              350,
+              1795,
+              3100
+            ],
+            "color": [
+              174,
+              86,
+              68
+            ]
+          }
+        ]
+      },
+      {
+        "name": "EastDoor",
+        "pieces": [
+          {
+            "kind": "glazed_door",
+            "origin": [
+              15700,
+              350,
+              3500
+            ],
+            "size": [
+              1200,
+              100,
+              2100
+            ],
+            "rotation_deg": 90,
+            "leaves": 2,
+            "frame_width_mm": 42,
+            "transom_mm": 0,
+            "frame_color": [
+              38,
+              40,
+              46
+            ],
+            "glass_color": [
+              129,
+              167,
+              177
+            ],
+            "glass_alpha": 0.46
+          }
+        ]
+      }
+    ]
+  },
+  "note": "Two scoped changes in one transaction. No extra manual KEEP paths requested. All other direct groups compared independently by hash, transform and PID after reopen."
+}

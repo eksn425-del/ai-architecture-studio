@@ -1,0 +1,199 @@
+{
+  "role": "developer calibration",
+  "independent": false,
+  "verdict": "PARTIAL",
+  "review": {
+    "massing": {
+      "grade": 3,
+      "note": "两层砖体和顶层退台明确，顶层玻璃起点与侧墙宽度仍有偏差。",
+      "proof": [
+        "ref",
+        "image",
+        "views"
+      ]
+    },
+    "openings": {
+      "grade": 3,
+      "note": "中层四跨和首层三跨可辨，窗分格比例近似，横向板带偏重。",
+      "proof": [
+        "ref",
+        "image",
+        "views"
+      ]
+    },
+    "entry_circulation": {
+      "grade": 2,
+      "note": "凹门廊透出门头玻璃。侧门补齐双扇及拉手，实际侧洞比参考图窄，缺上亮与固定侧窗。楼梯朝向、起步及栏杆仍有偏差，组合项保持近似。",
+      "proof": [
+        "ref",
+        "image",
+        "front",
+        "side",
+        "views",
+        "geometry"
+      ]
+    },
+    "terrace_roof": {
+      "grade": 3,
+      "note": "薄檐和屋面收边已分层，栏杆侧视仍连成黑带。",
+      "proof": [
+        "ref",
+        "image",
+        "views"
+      ]
+    },
+    "material_detail": {
+      "grade": 2,
+      "note": "可辨木墙竖向分缝，砖墙仍为纯色，缺砖缝、木纹和窗台细部。",
+      "proof": [
+        "ref",
+        "image",
+        "views"
+      ]
+    },
+    "opening_geometry": {
+      "grade": 1,
+      "note": "7 个开间共 28 块玻璃，洞口、框与玻璃双面边界一致。r15 和 r18 分别测量，中间版本用不变指纹核对。 本次通过相同分组深层指纹沿用 r18 检查。",
+      "proof": [
+        "geometry",
+        "write",
+        "inherited"
+      ]
+    },
+    "assembly_contacts": {
+      "grade": 1,
+      "note": "屋面芯层、檐下板和金属盖板分别占据相接的高度区间。 本次通过相同分组深层指纹沿用 r18 检查。",
+      "proof": [
+        "geometry",
+        "write",
+        "inherited"
+      ]
+    },
+    "circulation_seam": {
+      "grade": 1,
+      "note": "侧门两端与洞边、平台上皮一致。实测 1200、1400 毫米两段接边完整。无固定底框，扇底缝 8 毫米。未模拟开门及通行。",
+      "proof": [
+        "geometry",
+        "write"
+      ]
+    },
+    "editable_hierarchy": {
+      "grade": 1,
+      "note": "98 个木板实例分属三组定义，每排分别有 29、29、40 个实例。 本次通过相同分组深层指纹沿用 r18 检查。",
+      "proof": [
+        "geometry",
+        "write",
+        "inherited"
+      ]
+    },
+    "local_edit": {
+      "grade": 1,
+      "note": "测试者一次提交正门与侧门。原生回读两个门组与实测洞口一致。",
+      "proof": [
+        "write",
+        "geometry"
+      ]
+    },
+    "keep": {
+      "grade": 1,
+      "note": "其余 14 组几何与材质哈希保持，全部 16 组身份及坐标变换不变。",
+      "proof": [
+        "write"
+      ]
+    },
+    "native_reopen": {
+      "grade": 1,
+      "note": "工作文件副本和恢复件均独立重开，整体文档、根和显示设置指纹一致。",
+      "proof": [
+        "save"
+      ]
+    },
+    "interruption_recovery": {
+      "grade": null,
+      "note": "本次打断发生在首次写入意图前，不能当成写入中断恢复。",
+      "proof": []
+    },
+    "no_duplicate_commit": {
+      "grade": null,
+      "note": "本批次未模拟真实未知提交。",
+      "proof": []
+    },
+    "actual_download": {
+      "grade": 1,
+      "note": "用预置真实模型和交付记录的会话，在本机 Edge 页面选窗、更新并点击下载。下载 SKP 的等字节副本在 SU2024 重开，深层指纹与门组、测线一致。未测桌面安装包内另存。",
+      "proof": [
+        "client",
+        "screen",
+        "save",
+        "geometry"
+      ]
+    },
+    "first_setup": {
+      "grade": null,
+      "note": "本机启动自测已通过，缺少陌生人独立连接记录。",
+      "proof": []
+    },
+    "unaided_iteration": {
+      "grade": null,
+      "note": "没有陌生人完整建模、修改、保存的记录。",
+      "proof": []
+    }
+  },
+  "proof_role_map": {
+    "ref": {
+      "file": "reference.png",
+      "role": "reference",
+      "sha256": "79bd4b0b79c14e76c1047ba7802b9733895f57eddf09be5fef8a1a4b1774cbc8"
+    },
+    "image": {
+      "file": "r19-street.png",
+      "role": "model_view",
+      "sha256": "148a98f777afc1f8e657b090018580e26971e5ba66f4859ffacf7c1abc9107e5"
+    },
+    "geometry": {
+      "file": "proof/geometry-readback.json",
+      "role": "native",
+      "sha256": "7521d4fdd3dc06d1a2602a29591d4eeff7bf1871522c56fe1c8d2564ca72f754"
+    },
+    "write": {
+      "file": "proof/write-verifications.json",
+      "role": "scope",
+      "sha256": "d7acfb18bb3fe87b2d4a2aad5b22ee2e28b138dea48803b2e508b28c523c73ad"
+    },
+    "save": {
+      "file": "proof/native-reopen.json",
+      "role": "delivery",
+      "sha256": "de6e80984c2726d112beeb77f07dfbb9c44ee9ca9099720beb02310406997bcf"
+    },
+    "views": {
+      "file": "proof/camera-comparison.json",
+      "role": "camera",
+      "sha256": "e0672fc8a2613b13fb33dc3cd8dc83bcfe084f14bf5393572925732925f0617e"
+    },
+    "client": {
+      "file": "proof/client-trace.json",
+      "role": "client_trace",
+      "sha256": "9dd47b9da18acf194bbd4e0aa10c683c817bd380de0daa2318c3a82627c901c7"
+    },
+    "screen": {
+      "file": "client-download.png",
+      "role": "ui",
+      "sha256": "34cee971f19636a02fd980d8021b57925b0e705d328e1c560bcc3b16865a0c93"
+    },
+    "front": {
+      "file": "r19-front_entry.png",
+      "role": "model_view",
+      "sha256": "94bd2ced95b8423cec0fc3119da5cc135423dad0a6573dec1c7c8ed1ba71257a"
+    },
+    "side": {
+      "file": "r19-side_entry.png",
+      "role": "model_view",
+      "sha256": "35d2617a271acd55a65815f49c44c66b7d335a077a5fafa569ea3c164c4695db"
+    },
+    "inherited": {
+      "file": "baseline/proof/geometry-readback.json",
+      "role": "native",
+      "sha256": "c3108dd154ca1d061532bfa0f4809d6b7a060aaf04d55ea728f8b15150639e9b"
+    }
+  }
+}

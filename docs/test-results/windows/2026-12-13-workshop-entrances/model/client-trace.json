@@ -1,0 +1,49 @@
+{
+  "mode": "prepared real project files and host delivery receipt, isolated Edge browser, no inference",
+  "events": [
+    "01 Opened isolated workshop in K Studio",
+    [
+      "instances",
+      200,
+      0.64
+    ],
+    [
+      "connector",
+      200,
+      2.72
+    ],
+    "PID match count 1",
+    "Exact model selected",
+    [
+      "instance",
+      200,
+      4.78
+    ],
+    "02 Selected exact QA window, native verification HTTP 200",
+    "03 Updated preview and download HTTP 200 preview=True",
+    "04 Clicked download, browser file bytes match registered checkpoint"
+  ],
+  "js_errors": [],
+  "preview_saved": true,
+  "sha256": "4818a0975fb3faad77d5f2c0a5c1a594a92416df45ff974c8cd1410831abd096",
+  "bytes": 393393,
+  "picker": {
+    "before": {
+      "samples_s": [
+        2.34,
+        2.36,
+        2.38
+      ],
+      "median_s": 2.36
+    },
+    "after": {
+      "samples_s": [
+        0.81,
+        1.31,
+        1.31
+      ],
+      "median_s": 1.31
+    }
+  },
+  "test_boundary": "Authenticated local connector. Tester populated project context, actual committed state and host delivery receipt in an isolated workspace. Edge exercised window selection, preview refresh and download. No AI project creation, manual user, packaged download or payment test."
+}

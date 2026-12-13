@@ -1,6 +1,6 @@
 # 2026-12-13 · 本机建模优先
 
-当前只推进建模质量、稳定性和独立初用。按[迭代与评分说明](LOCAL_QUALITY_LOOP.md)继续。最新[工坊 r15 至 r18 记录](test-results/windows/2026-12-12-workshop-quality-cycle/README.md)为受控校准。建模自评 46/60，已证实 61/100，25 分未测。尚无留出图盲测或陌生人验收，暂缓商业化。原模型、桌面安装和先前失败继续保留。
+当前只推进建模质量、稳定性和独立初用。按[迭代与评分说明](LOCAL_QUALITY_LOOP.md)继续。[工坊 r19 门组与真实交付](test-results/windows/2026-12-13-workshop-entrances/README.md)从[上轮 r18](test-results/windows/2026-12-12-workshop-quality-cycle/README.md)独立副本继续。建模自评维持 46/60。隔离 Edge 会话的下载件在 SketchUp 2024 重开核验通过，已证实 61 → 66/100，20 分未测。下一项先查外梯方向、起步和栏杆。尚无写入中断及未知提交验收、真实模型留出图盲测或独立初用验收，暂缓商业化。原模型、桌面安装和先前失败继续保留。
 
 # R3 云端部署接续 — 2026-11-15
 
