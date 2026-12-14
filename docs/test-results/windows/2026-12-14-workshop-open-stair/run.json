@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "test_id": "2026-12-14-workshop-open-stair",
+  "status": "PARTIAL",
+  "base_commit": "6508d88547258cf07df74ed8ae87c8789649889e",
+  "candidate_commit": "49c0d245d12b207cd3cb4acfc0e95e7c72a70453",
+  "local_snapshot": "cf2a2ed01e69dca2cd8e3829d74cb970ec30944212b07555e4698f046f5f5b71",
+  "geometry_committed": true,
+  "source_case": "Historic synthetic arts workshop SHA256 79bd4b0b79c14e76c1047ba7802b9733895f57eddf09be5fef8a1a4b1774cbc8; private local calibration reference, no new LLM",
+  "model": {
+    "actual": "NOT_RUN (tester-driven parameterized tool surface)",
+    "runtime": "SUHarnessTools / ProjectRuby / paired public connector",
+    "reasoning_effort": null
+  },
+  "environment": {
+    "sketchup": "24.0.484",
+    "os": "Windows",
+    "profile": "isolated desktop preview"
+  },
+  "qa": {
+    "native_reopen": "PASS",
+    "visual": "PARTIAL",
+    "scope": "PASS",
+    "stair_edges": "MISALIGNED r19; ALIGNED by edge coverage r20; not safety certification",
+    "door_group": "PASS for two closed assemblies only",
+    "seam": "PASS for two measured spans",
+    "web_download": "PASS from a prepared r20 delivery session in Edge",
+    "independent_critic": "NOT_RUN",
+    "strangers": "NOT_RUN",
+    "production": "HOLD"
+  }
+}

@@ -1,0 +1,1080 @@
+{
+  "before": {
+    "document_geometry_material_sha256": "67cdc424442ba361e06bafe1d0e763b489bcbbdb576ec83bf04972b974dba869",
+    "root_geometry_material_sha256": "91e7a709a103d446c9424dc024ddb298cd751f694871cff80a2b9f572845e966",
+    "presentation_sha256": "e13f785fa5ad8de3781caad71345c09c0bb98cb54219201a05617856e7ad6b60",
+    "counts": {
+      "faces": 4533,
+      "edges": 9783,
+      "instances": 646
+    },
+    "native_version": "24.0.484",
+    "root_pid": 19,
+    "model_modified": false,
+    "revision": 19
+  },
+  "after": {
+    "document_geometry_material_sha256": "1d26596ce1120dbfd366b76d5edf2b732791207789d58cb81f44af028fe8ab8b",
+    "root_geometry_material_sha256": "741668884e065cd320e02f5b2de6f7809819009a1e7588042f55f9a4d093bce3",
+    "presentation_sha256": "e13f785fa5ad8de3781caad71345c09c0bb98cb54219201a05617856e7ad6b60",
+    "counts": {
+      "faces": 4743,
+      "edges": 10203,
+      "instances": 683
+    },
+    "native_version": "24.0.484",
+    "root_pid": 19,
+    "model_modified": false,
+    "revision": 20
+  },
+  "stair_edges": {
+    "before": {
+      "kind": "stair_edges",
+      "status": "MISALIGNED",
+      "frame": "owned_root_mm",
+      "edges": {
+        "left": {
+          "full_slope": false,
+          "supported_treads": 0,
+          "missing_feet": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "missing_head_contact": []
+        },
+        "right": {
+          "full_slope": true,
+          "supported_treads": 17,
+          "missing_feet": [],
+          "missing_head_contact": []
+        }
+      },
+      "uphill": "+Y",
+      "treads": 17,
+      "first_nosing_mm": [
+        [
+          15800.0,
+          -4595.0,
+          194.4444
+        ],
+        [
+          17200.0,
+          -4595.0,
+          194.4444
+        ]
+      ],
+      "going_mm": 285.0,
+      "rise_mm": 194.44445,
+      "scope": "Both edges: cap extent, pitch and at least one post per tread by foot and head bounds. Check joints, landing and clearances separately.",
+      "path": [
+        "StairFlight"
+      ],
+      "rail_paths": [
+        [
+          "StairRail"
+        ]
+      ],
+      "root_pid": 19,
+      "revision": 19
+    },
+    "after": {
+      "kind": "stair_edges",
+      "status": "ALIGNED",
+      "frame": "owned_root_mm",
+      "edges": {
+        "left": {
+          "full_slope": true,
+          "supported_treads": 17,
+          "missing_feet": [],
+          "missing_head_contact": []
+        },
+        "right": {
+          "full_slope": true,
+          "supported_treads": 17,
+          "missing_feet": [],
+          "missing_head_contact": []
+        }
+      },
+      "uphill": "+Y",
+      "treads": 17,
+      "first_nosing_mm": [
+        [
+          15800.0,
+          -4595.0,
+          194.4444
+        ],
+        [
+          17200.0,
+          -4595.0,
+          194.4444
+        ]
+      ],
+      "going_mm": 285.0,
+      "rise_mm": 194.44445,
+      "scope": "Both edges: cap extent, pitch and at least one post per tread by foot and head bounds. Check joints, landing and clearances separately.",
+      "path": [
+        "StairFlight"
+      ],
+      "rail_paths": [
+        [
+          "StairRail"
+        ],
+        [
+          "LeftFlightGuard"
+        ]
+      ],
+      "root_pid": 19,
+      "revision": 20
+    },
+    "initial_read": {
+      "kind": "stair_edges",
+      "status": "RECHECK",
+      "frame": "owned_root_mm",
+      "reason": "Need a complete single straight, root-axis flight with uniform rectangular treads.",
+      "path": [
+        "StairFlight"
+      ],
+      "rail_paths": [
+        [
+          "StairRail"
+        ]
+      ],
+      "root_pid": 19,
+      "revision": 19
+    },
+    "download": {
+      "kind": "stair_edges",
+      "status": "ALIGNED",
+      "frame": "owned_root_mm",
+      "edges": {
+        "left": {
+          "full_slope": true,
+          "supported_treads": 17,
+          "missing_feet": [],
+          "missing_head_contact": []
+        },
+        "right": {
+          "full_slope": true,
+          "supported_treads": 17,
+          "missing_feet": [],
+          "missing_head_contact": []
+        }
+      },
+      "uphill": "+Y",
+      "treads": 17,
+      "first_nosing_mm": [
+        [
+          15800.0,
+          -4595.0,
+          194.4444
+        ],
+        [
+          17200.0,
+          -4595.0,
+          194.4444
+        ]
+      ],
+      "going_mm": 285.0,
+      "rise_mm": 194.44445,
+      "scope": "Both edges: cap extent, pitch and at least one post per tread by foot and head bounds. Check joints, landing and clearances separately.",
+      "path": [
+        "StairFlight"
+      ],
+      "rail_paths": [
+        [
+          "StairRail"
+        ],
+        [
+          "LeftFlightGuard"
+        ]
+      ],
+      "root_pid": 19,
+      "revision": 20
+    }
+  },
+  "first_pass_failure": "FAIL",
+  "new_closed_solids": 35,
+  "new_post_count": 34,
+  "new_cap_bounds_mm": [
+    [
+      15800.0,
+      -4595.0,
+      1204.4444
+    ],
+    [
+      15840.0,
+      250.0,
+      4550.0
+    ]
+  ],
+  "new_post_foot_z_error_max_mm": 4e-05,
+  "new_post_top_envelope_error_max_mm": 8e-05,
+  "new_member_boxes_mm": [
+    [
+      [
+        15800.0,
+        -4595.0,
+        1204.4444
+      ],
+      [
+        15840.0,
+        250.0,
+        4550.0
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -4529.75,
+        194.4444
+      ],
+      [
+        15826.0,
+        -4517.75,
+        1257.1491
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -4387.25,
+        194.4444
+      ],
+      [
+        15826.0,
+        -4375.25,
+        1354.3713
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -4244.75,
+        388.8889
+      ],
+      [
+        15826.0,
+        -4232.75,
+        1451.5936
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -4102.25,
+        388.8889
+      ],
+      [
+        15826.0,
+        -4090.25,
+        1548.8158
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -3959.75,
+        583.3333
+      ],
+      [
+        15826.0,
+        -3947.75,
+        1646.038
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -3817.25,
+        583.3333
+      ],
+      [
+        15826.0,
+        -3805.25,
+        1743.2602
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -3674.75,
+        777.7778
+      ],
+      [
+        15826.0,
+        -3662.75,
+        1840.4825
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -3532.25,
+        777.7778
+      ],
+      [
+        15826.0,
+        -3520.25,
+        1937.7047
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -3389.75,
+        972.2222
+      ],
+      [
+        15826.0,
+        -3377.75,
+        2034.9269
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -3247.25,
+        972.2222
+      ],
+      [
+        15826.0,
+        -3235.25,
+        2132.1491
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -3104.75,
+        1166.6667
+      ],
+      [
+        15826.0,
+        -3092.75,
+        2229.3713
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -2962.25,
+        1166.6667
+      ],
+      [
+        15826.0,
+        -2950.25,
+        2326.5936
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -2819.75,
+        1361.1111
+      ],
+      [
+        15826.0,
+        -2807.75,
+        2423.8158
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -2677.25,
+        1361.1111
+      ],
+      [
+        15826.0,
+        -2665.25,
+        2521.038
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -2534.75,
+        1555.5556
+      ],
+      [
+        15826.0,
+        -2522.75,
+        2618.2602
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -2392.25,
+        1555.5556
+      ],
+      [
+        15826.0,
+        -2380.25,
+        2715.4825
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -2249.75,
+        1750.0
+      ],
+      [
+        15826.0,
+        -2237.75,
+        2812.7047
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -2107.25,
+        1750.0
+      ],
+      [
+        15826.0,
+        -2095.25,
+        2909.9269
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -1964.75,
+        1944.4444
+      ],
+      [
+        15826.0,
+        -1952.75,
+        3007.1491
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -1822.25,
+        1944.4444
+      ],
+      [
+        15826.0,
+        -1810.25,
+        3104.3713
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -1679.75,
+        2138.8889
+      ],
+      [
+        15826.0,
+        -1667.75,
+        3201.5936
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -1537.25,
+        2138.8889
+      ],
+      [
+        15826.0,
+        -1525.25,
+        3298.8158
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -1394.75,
+        2333.3333
+      ],
+      [
+        15826.0,
+        -1382.75,
+        3396.038
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -1252.25,
+        2333.3333
+      ],
+      [
+        15826.0,
+        -1240.25,
+        3493.2602
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -1109.75,
+        2527.7778
+      ],
+      [
+        15826.0,
+        -1097.75,
+        3590.4825
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -967.25,
+        2527.7778
+      ],
+      [
+        15826.0,
+        -955.25,
+        3687.7047
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -824.75,
+        2722.2222
+      ],
+      [
+        15826.0,
+        -812.75,
+        3784.9269
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -682.25,
+        2722.2222
+      ],
+      [
+        15826.0,
+        -670.25,
+        3882.1491
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -539.75,
+        2916.6667
+      ],
+      [
+        15826.0,
+        -527.75,
+        3979.3713
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -397.25,
+        2916.6667
+      ],
+      [
+        15826.0,
+        -385.25,
+        4076.5936
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -254.75,
+        3111.1111
+      ],
+      [
+        15826.0,
+        -242.75,
+        4173.8158
+      ]
+    ],
+    [
+      [
+        15814.0,
+        -112.25,
+        3111.1111
+      ],
+      [
+        15826.0,
+        -100.25,
+        4271.038
+      ]
+    ],
+    [
+      [
+        15814.0,
+        30.25,
+        3305.5556
+      ],
+      [
+        15826.0,
+        42.25,
+        4368.2602
+      ]
+    ],
+    [
+      [
+        15814.0,
+        172.75,
+        3305.5556
+      ],
+      [
+        15826.0,
+        184.75,
+        4465.4825
+      ]
+    ]
+  ],
+  "other_observation": {
+    "tread_intervals_mm": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "scope": "Difference between lower two of three horizontal face levels at matching footprints. Pre-existing, further contact review needed. No displacement of stair bodies."
+  },
+  "downloaded_native_doors": {
+    "EntrancePorch": {
+      "kind": "glazed_door",
+      "status": "ALIGNED",
+      "scope": "closed assembly only; compare frame location to wall, landing and floor separately",
+      "outer_size_mm": [
+        2500.0,
+        100.0,
+        3100.0
+      ],
+      "leaves": 2,
+      "jamb_span_mm": 2400.0,
+      "header_height_mm": 2420.0,
+      "transom_mm": 580.0,
+      "fixed_sill": false,
+      "leaf_floor_gap_mm": 8.0,
+      "outer_sill_endpoints_mm": [
+        [
+          900.0,
+          2045.0,
+          0.0
+        ],
+        [
+          3400.0,
+          2045.0,
+          0.0
+        ]
+      ],
+      "path": [
+        "EntrancePorch",
+        "piece_0"
+      ],
+      "root_pid": 19,
+      "revision": 20
+    },
+    "EastDoor": {
+      "kind": "glazed_door",
+      "status": "ALIGNED",
+      "scope": "closed assembly only; compare frame location to wall, landing and floor separately",
+      "outer_size_mm": [
+        1200.0,
+        100.0,
+        2100.0
+      ],
+      "leaves": 2,
+      "jamb_span_mm": 1116.0,
+      "header_height_mm": 2058.0,
+      "transom_mm": 0,
+      "fixed_sill": false,
+      "leaf_floor_gap_mm": 8.0,
+      "outer_sill_endpoints_mm": [
+        [
+          15700.0,
+          350.0,
+          3500.0
+        ],
+        [
+          15700.0,
+          1550.0,
+          3500.0
+        ]
+      ],
+      "path": [
+        "EastDoor",
+        "piece_0"
+      ],
+      "root_pid": 19,
+      "revision": 20
+    }
+  },
+  "joints": [
+    {
+      "success": true,
+      "read_only": true,
+      "root_pid": 19,
+      "revision": 20,
+      "negative_path": [
+        "SlabBand"
+      ],
+      "positive_path": [
+        "CornerLanding"
+      ],
+      "axis": "x",
+      "position_mm": 15800,
+      "elevation_mm": 3500,
+      "span_mm": [
+        350,
+        1550
+      ],
+      "status": "FULL_WIDTH",
+      "negative_beyond_plane_mm": [],
+      "positive_beyond_plane_mm": [],
+      "negative_levels_at_plane_mm": [
+        3100.0,
+        3500.0,
+        6900.0,
+        7200.0
+      ],
+      "positive_levels_at_plane_mm": [
+        3250.0,
+        3500.0
+      ],
+      "shared_intervals_mm": [
+        [
+          350,
+          1550
+        ]
+      ],
+      "missing_intervals_mm": [],
+      "covered_width_mm": 1200,
+      "tolerance_mm": 0.05
+    },
+    {
+      "success": true,
+      "read_only": true,
+      "root_pid": 19,
+      "revision": 20,
+      "negative_path": [
+        "SlabBand"
+      ],
+      "positive_path": [
+        "CornerLanding"
+      ],
+      "axis": "x",
+      "position_mm": 15800,
+      "elevation_mm": 3500,
+      "span_mm": [
+        250,
+        1650
+      ],
+      "status": "FULL_WIDTH",
+      "negative_beyond_plane_mm": [],
+      "positive_beyond_plane_mm": [],
+      "negative_levels_at_plane_mm": [
+        3100.0,
+        3500.0,
+        6900.0,
+        7200.0
+      ],
+      "positive_levels_at_plane_mm": [
+        3250.0,
+        3500.0
+      ],
+      "shared_intervals_mm": [
+        [
+          250,
+          1650
+        ]
+      ],
+      "missing_intervals_mm": [],
+      "covered_width_mm": 1400,
+      "tolerance_mm": 0.05
+    }
+  ],
+  "current_host_review": {
+    "evidence_current": true,
+    "view_issues": {},
+    "views": {
+      "front": {
+        "success": true,
+        "root_pid": 19,
+        "revision": 20,
+        "view": "front",
+        "sha256": "983b47e2af62070849bee63f271223be12daf4ae7b8db7a7ba6e2eda6a5e75f9",
+        "camera": {
+          "target_m": [
+            9.0,
+            7.0,
+            5.15
+          ],
+          "eye_m": [
+            9.0,
+            -59.161805546355325,
+            5.15
+          ],
+          "up_m": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "bounds_mm": {
+          "min": [
+            -6000.0,
+            -6000.0,
+            -150.0
+          ],
+          "max": [
+            24000.0,
+            20000.0,
+            10450.0
+          ],
+          "size": [
+            30000.0,
+            26000.0,
+            10600.0
+          ]
+        },
+        "focus_path": []
+      },
+      "oblique": {
+        "success": true,
+        "root_pid": 19,
+        "revision": 20,
+        "view": "oblique",
+        "sha256": "3210266948cedf14adbffc3c821294449eb0de20c942548696694c2585cbaa75",
+        "camera": {
+          "target_m": [
+            9.0,
+            7.0,
+            5.15
+          ],
+          "eye_m": [
+            58.03411611387762,
+            -40.65597906739428,
+            32.47018880948595
+          ],
+          "up_m": [
+            -0.26607129054879575,
+            0.25859317670537824,
+            0.928620286934934
+          ]
+        },
+        "bounds_mm": {
+          "min": [
+            -6000.0,
+            -6000.0,
+            -150.0
+          ],
+          "max": [
+            24000.0,
+            20000.0,
+            10450.0
+          ],
+          "size": [
+            30000.0,
+            26000.0,
+            10600.0
+          ]
+        },
+        "focus_path": []
+      },
+      "roof": {
+        "success": true,
+        "root_pid": 19,
+        "revision": 20,
+        "view": "roof",
+        "sha256": "2d228d8b4cfc9160c2a820252c4a43f5a0f3ad94a2e22e8a1441a9425cbf42e1",
+        "camera": {
+          "target_m": [
+            9.0,
+            7.0,
+            5.15
+          ],
+          "eye_m": [
+            9.0,
+            7.0,
+            65.73827776820953
+          ],
+          "up_m": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "bounds_mm": {
+          "min": [
+            -6000.0,
+            -6000.0,
+            -150.0
+          ],
+          "max": [
+            24000.0,
+            20000.0,
+            10450.0
+          ],
+          "size": [
+            30000.0,
+            26000.0,
+            10600.0
+          ]
+        },
+        "focus_path": []
+      }
+    },
+    "door_checks": [
+      {
+        "kind": "glazed_door",
+        "status": "ALIGNED",
+        "scope": "closed assembly only; compare frame location to wall, landing and floor separately",
+        "outer_size_mm": [
+          1200.0,
+          100.0,
+          2100.0
+        ],
+        "leaves": 2,
+        "jamb_span_mm": 1116.0,
+        "header_height_mm": 2058.0,
+        "transom_mm": 0,
+        "fixed_sill": false,
+        "leaf_floor_gap_mm": 8.0,
+        "outer_sill_endpoints_mm": [
+          [
+            15700.0,
+            350.0,
+            3500.0
+          ],
+          [
+            15700.0,
+            1550.0,
+            3500.0
+          ]
+        ],
+        "path": [
+          "EastDoor",
+          "piece_0"
+        ],
+        "root_pid": 19,
+        "revision": 20
+      },
+      {
+        "kind": "glazed_door",
+        "status": "ALIGNED",
+        "scope": "closed assembly only; compare frame location to wall, landing and floor separately",
+        "outer_size_mm": [
+          2500.0,
+          100.0,
+          3100.0
+        ],
+        "leaves": 2,
+        "jamb_span_mm": 2400.0,
+        "header_height_mm": 2420.0,
+        "transom_mm": 580.0,
+        "fixed_sill": false,
+        "leaf_floor_gap_mm": 8.0,
+        "outer_sill_endpoints_mm": [
+          [
+            900.0,
+            2045.0,
+            0.0
+          ],
+          [
+            3400.0,
+            2045.0,
+            0.0
+          ]
+        ],
+        "path": [
+          "EntrancePorch",
+          "piece_0"
+        ],
+        "root_pid": 19,
+        "revision": 20
+      }
+    ],
+    "stair_checks": [
+      {
+        "kind": "stair_edges",
+        "status": "ALIGNED",
+        "frame": "owned_root_mm",
+        "edges": {
+          "left": {
+            "full_slope": true,
+            "supported_treads": 17,
+            "missing_feet": [],
+            "missing_head_contact": []
+          },
+          "right": {
+            "full_slope": true,
+            "supported_treads": 17,
+            "missing_feet": [],
+            "missing_head_contact": []
+          }
+        },
+        "uphill": "+Y",
+        "treads": 17,
+        "first_nosing_mm": [
+          [
+            15800.0,
+            -4595.0,
+            194.4444
+          ],
+          [
+            17200.0,
+            -4595.0,
+            194.4444
+          ]
+        ],
+        "going_mm": 285.0,
+        "rise_mm": 194.44445,
+        "scope": "Both edges: cap extent, pitch and at least one post per tread by foot and head bounds. Check joints, landing and clearances separately.",
+        "path": [
+          "StairFlight"
+        ],
+        "rail_paths": [
+          [
+            "StairRail"
+          ],
+          [
+            "LeftFlightGuard"
+          ]
+        ],
+        "root_pid": 19,
+        "revision": 20
+      }
+    ],
+    "geometry_status": "MEASURED_SUBSET",
+    "unresolved_measurements": []
+  }
+}
