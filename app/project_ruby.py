@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from .entry_door import INSPECT as INSPECT_DOOR
+from . import stair_edges
 from .sketchup_mcp import (
     ConfiguredSketchUpMCP,
     MCPCallError,
@@ -324,6 +325,11 @@ class ProjectRubyExecutor:
         batch_paths = arguments.get("_batch_paths")
         window_bay = arguments.get("window_bay", False)
         door = arguments.get("door_set", False)
+        stair = "stair_rails" in arguments
+        if stair:
+            if window_bay or door or batch_paths is not None or "paths" in arguments or "offset" in arguments:
+                raise ValueError("Select one exact open flight and separate guard paths.")
+            stair_edges.validate_paths(path, arguments["stair_rails"])
         if type(door) is not bool or (door and (window_bay or not path or batch_paths is not None or "paths" in arguments or offset)):
             raise ValueError("Door inspection needs one exact path without window or pagination options.")
         if type(window_bay) is not bool or (window_bay and (not path or batch_paths is not None or "paths" in arguments)):
@@ -381,6 +387,10 @@ class ProjectRubyExecutor:
                 "bay = KStudioProfessionalHelpers.named_owned_group(root, bay_path)",
                 "snapshot[:window_bay] = KStudioWindowBay.inspect_bay(bay, world)",
             ] if window_bay else []),
+            *([
+                f"stair_paths = JSON.parse({self._ruby_string(json.dumps([path, *arguments['stair_rails']]))})",
+                stair_edges.INSPECT,
+            ] if stair else []),
             *([
                 f"door_path = JSON.parse({self._ruby_string(json.dumps(path, ensure_ascii=False))})",
                 "world = Geom::Transformation.new",
