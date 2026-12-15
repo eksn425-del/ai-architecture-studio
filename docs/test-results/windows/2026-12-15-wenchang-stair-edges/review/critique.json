@@ -1,0 +1,423 @@
+{
+  "assessment": "Host visual calibration. No independent user. Only modeling items have comparable coverage across revisions.",
+  "scores": {
+    "13": {
+      "result": {
+        "verdict": "FAIL",
+        "demonstrated": 21,
+        "unseen": 45,
+        "categories": {
+          "model": {
+            "earned": 21,
+            "weight": 60,
+            "unseen": 5
+          },
+          "stability": {
+            "earned": 0,
+            "weight": 20,
+            "unseen": 20
+          },
+          "delivery": {
+            "earned": 0,
+            "weight": 10,
+            "unseen": 10
+          },
+          "novice": {
+            "earned": 0,
+            "weight": 10,
+            "unseen": 10
+          }
+        },
+        "points": {
+          "massing": 4,
+          "openings": 4,
+          "entry_circulation": 2,
+          "terrace_roof": 4,
+          "material_detail": 2,
+          "opening_geometry": null,
+          "assembly_contacts": 0,
+          "circulation_seam": 5,
+          "editable_hierarchy": 0,
+          "local_edit": null,
+          "keep": null,
+          "interruption_recovery": null,
+          "no_duplicate_commit": null,
+          "native_reopen": null,
+          "actual_download": null,
+          "first_setup": null,
+          "unaided_iteration": null
+        },
+        "failed": [
+          "assembly_contacts",
+          "editable_hierarchy"
+        ],
+        "untested": [
+          "opening_geometry",
+          "local_edit",
+          "keep",
+          "interruption_recovery",
+          "no_duplicate_commit",
+          "native_reopen",
+          "actual_download",
+          "first_setup",
+          "unaided_iteration"
+        ],
+        "blockers": [
+          "calibration_only",
+          "needs_independent_review",
+          "not_unaided",
+          "missing_blind_review",
+          "missing_client_trace",
+          "missing_provider_receipt",
+          "failed_checks",
+          "unknown_checks",
+          "below_target"
+        ],
+        "ranked_gaps": [
+          "material_detail",
+          "entry_circulation",
+          "editable_hierarchy",
+          "assembly_contacts",
+          "terrace_roof",
+          "openings",
+          "massing"
+        ]
+      },
+      "criteria": {
+        "massing": {
+          "grade": 2,
+          "note": "有架空基座、中部露窗和上部折罩。体量偏方，收分、壳体高低和侧边折向还原有限。",
+          "proof": [
+            "ref1",
+            "ref6",
+            "air",
+            "source"
+          ]
+        },
+        "openings": {
+          "grade": 2,
+          "note": "主开口分成两层，内侧玻璃可见。梁带偏重，中缝和框格比例偏离原图。",
+          "proof": [
+            "ref4",
+            "ref5",
+            "source"
+          ]
+        },
+        "entry_circulation": {
+          "grade": 1,
+          "note": "折返方向可辨。四跑下方均封成整块，入口及梯底与原图差异大。",
+          "proof": [
+            "ref2",
+            "ref3",
+            "ref5",
+            "stair",
+            "landing",
+            "source"
+          ]
+        },
+        "terrace_roof": {
+          "grade": 2,
+          "note": "有围合的屋面与凸出机房，退让和折角关系近似。总平轮廓和平台开合还有差距。",
+          "proof": [
+            "ref1",
+            "ref6",
+            "air"
+          ]
+        },
+        "material_detail": {
+          "grade": 1,
+          "note": "外罩偏蓝透明，三角分割边显眼。乳白漫透感、连接点、入口细节没有达到参考效果。",
+          "proof": [
+            "ref4",
+            "ref5",
+            "source",
+            "air"
+          ]
+        },
+        "opening_geometry": {
+          "grade": null,
+          "note": "尚未逐扇测量主开口窗框与内层玻璃边界。",
+          "proof": []
+        },
+        "assembly_contacts": {
+          "grade": 0,
+          "note": "屋面过渡板顶 16260，平台顶 16200 毫米。接边有 60 毫米高差，尚未验证收口方案。",
+          "proof": [
+            "geometry-readback",
+            "landing"
+          ]
+        },
+        "circulation_seam": {
+          "grade": 1,
+          "note": "只计四跑末级至各自上平台。四条测线均接合 1100 毫米，不涵盖首级、护栏、屋面通行或净空。",
+          "proof": [
+            "geometry-readback",
+            "stair"
+          ]
+        },
+        "editable_hierarchy": {
+          "grade": 0,
+          "note": "梯段可以分组选取。两层幕墙共 117 个含父级的分组节点没有共享定义，不能联动改窗。",
+          "proof": [
+            "geometry-readback",
+            "write-verifications"
+          ]
+        },
+        "local_edit": {
+          "grade": null,
+          "note": "本轮仅重开归档 r13 下载件用于校准。旧版记录单列，本次未重新执行该环节。",
+          "proof": []
+        },
+        "keep": {
+          "grade": null,
+          "note": "本轮仅重开归档 r13 下载件用于校准。旧版记录单列，本次未重新执行该环节。",
+          "proof": []
+        },
+        "native_reopen": {
+          "grade": null,
+          "note": "本轮仅重开归档 r13 下载件用于校准。旧版记录单列，本次未重新执行该环节。",
+          "proof": []
+        },
+        "actual_download": {
+          "grade": null,
+          "note": "本轮仅重开归档 r13 下载件用于校准。旧版记录单列，本次未重新执行该环节。",
+          "proof": []
+        },
+        "interruption_recovery": {
+          "grade": null,
+          "note": "没有在原生写入中制造断电或进程退出。",
+          "proof": []
+        },
+        "no_duplicate_commit": {
+          "grade": null,
+          "note": "离线用例验证未知回执时停止。未在本次原生提交制造未知结果。",
+          "proof": []
+        },
+        "first_setup": {
+          "grade": null,
+          "note": "本机已有开发环境与连接器，未进行独立初装。",
+          "proof": []
+        },
+        "unaided_iteration": {
+          "grade": null,
+          "note": "没有陌生人独立完成从参考图到建模再追改的记录。",
+          "proof": []
+        }
+      }
+    },
+    "14": {
+      "result": {
+        "verdict": "FAIL",
+        "demonstrated": 43,
+        "unseen": 25,
+        "categories": {
+          "model": {
+            "earned": 23,
+            "weight": 60,
+            "unseen": 5
+          },
+          "stability": {
+            "earned": 10,
+            "weight": 20,
+            "unseen": 10
+          },
+          "delivery": {
+            "earned": 10,
+            "weight": 10,
+            "unseen": 0
+          },
+          "novice": {
+            "earned": 0,
+            "weight": 10,
+            "unseen": 10
+          }
+        },
+        "points": {
+          "massing": 4,
+          "openings": 4,
+          "entry_circulation": 4,
+          "terrace_roof": 4,
+          "material_detail": 2,
+          "opening_geometry": null,
+          "assembly_contacts": 0,
+          "circulation_seam": 5,
+          "editable_hierarchy": 0,
+          "local_edit": 5,
+          "keep": 5,
+          "interruption_recovery": null,
+          "no_duplicate_commit": null,
+          "native_reopen": 5,
+          "actual_download": 5,
+          "first_setup": null,
+          "unaided_iteration": null
+        },
+        "failed": [
+          "assembly_contacts",
+          "editable_hierarchy"
+        ],
+        "untested": [
+          "opening_geometry",
+          "interruption_recovery",
+          "no_duplicate_commit",
+          "first_setup",
+          "unaided_iteration"
+        ],
+        "blockers": [
+          "calibration_only",
+          "needs_independent_review",
+          "not_unaided",
+          "missing_blind_review",
+          "missing_client_trace",
+          "missing_provider_receipt",
+          "failed_checks",
+          "unknown_checks",
+          "below_target"
+        ],
+        "ranked_gaps": [
+          "material_detail",
+          "editable_hierarchy",
+          "assembly_contacts",
+          "terrace_roof",
+          "openings",
+          "massing",
+          "entry_circulation"
+        ]
+      },
+      "criteria": {
+        "massing": {
+          "grade": 2,
+          "note": "有架空基座、中部露窗和上部折罩。体量偏方，收分、壳体高低和侧边折向还原有限。",
+          "proof": [
+            "ref1",
+            "ref6",
+            "air",
+            "source"
+          ]
+        },
+        "openings": {
+          "grade": 2,
+          "note": "主开口分成两层，内侧玻璃可见。梁带偏重，中缝和框格比例偏离原图。",
+          "proof": [
+            "ref4",
+            "ref5",
+            "source"
+          ]
+        },
+        "entry_circulation": {
+          "grade": 2,
+          "note": "四跑现已显露逐级梯底和梯下空隙。斜栏板有缺证的一侧，入口受遮挡，未核实首层净空。",
+          "proof": [
+            "ref2",
+            "ref3",
+            "ref5",
+            "stair",
+            "landing",
+            "source"
+          ]
+        },
+        "terrace_roof": {
+          "grade": 2,
+          "note": "有围合的屋面与凸出机房，退让和折角关系近似。总平轮廓和平台开合还有差距。",
+          "proof": [
+            "ref1",
+            "ref6",
+            "air"
+          ]
+        },
+        "material_detail": {
+          "grade": 1,
+          "note": "外罩偏蓝透明，三角分割边显眼。乳白漫透感、连接点、入口细节没有达到参考效果。",
+          "proof": [
+            "ref4",
+            "ref5",
+            "source",
+            "air"
+          ]
+        },
+        "opening_geometry": {
+          "grade": null,
+          "note": "尚未逐扇测量主开口窗框与内层玻璃边界。",
+          "proof": []
+        },
+        "assembly_contacts": {
+          "grade": 0,
+          "note": "屋面过渡板顶 16260，平台顶 16200 毫米。接边有 60 毫米高差，尚未验证收口方案。",
+          "proof": [
+            "geometry-readback",
+            "landing"
+          ]
+        },
+        "circulation_seam": {
+          "grade": 1,
+          "note": "只计四跑末级至各自上平台。四条测线均接合 1100 毫米，不涵盖首级、护栏、屋面通行或净空。",
+          "proof": [
+            "geometry-readback",
+            "stair"
+          ]
+        },
+        "editable_hierarchy": {
+          "grade": 0,
+          "note": "梯段可以分组选取。两层幕墙共 117 个含父级的分组节点没有共享定义，不能联动改窗。",
+          "proof": [
+            "geometry-readback",
+            "write-verifications"
+          ]
+        },
+        "local_edit": {
+          "grade": 1,
+          "note": "只替换四段实心梯底。92 级顶面平面范围和高度未变，重开后均可量到逐级梯底。",
+          "proof": [
+            "geometry-readback",
+            "write-verifications",
+            "stair"
+          ]
+        },
+        "keep": {
+          "grade": 1,
+          "note": "其余 24 个直接分组的标识、位置、几何和材质指纹逐一保持。",
+          "proof": [
+            "write-verifications",
+            "native-reopen"
+          ]
+        },
+        "native_reopen": {
+          "grade": 1,
+          "note": "工作件和检查点副本均在原生软件重新打开，保存后的三类指纹一致。",
+          "proof": [
+            "native-reopen",
+            "skp"
+          ]
+        },
+        "actual_download": {
+          "grade": 1,
+          "note": "预置交付会话中用真实网页选择测试窗口、更新预览并点击下载。下载件的逐字节副本重开、深层比对及接边复测通过。",
+          "proof": [
+            "client-trace",
+            "native-reopen",
+            "skp"
+          ]
+        },
+        "interruption_recovery": {
+          "grade": null,
+          "note": "没有在原生写入中制造断电或进程退出。",
+          "proof": []
+        },
+        "no_duplicate_commit": {
+          "grade": null,
+          "note": "离线用例验证未知回执时停止。未在本次原生提交制造未知结果。",
+          "proof": []
+        },
+        "first_setup": {
+          "grade": null,
+          "note": "本机已有开发环境与连接器，未进行独立初装。",
+          "proof": []
+        },
+        "unaided_iteration": {
+          "grade": null,
+          "note": "没有陌生人独立完成从参考图到建模再追改的记录。",
+          "proof": []
+        }
+      }
+    }
+  }
+}

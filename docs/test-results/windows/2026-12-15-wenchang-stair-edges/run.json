@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "test_id": "2026-12-15-wenchang-stair-edges",
+  "status": "PARTIAL",
+  "base_commit": "d9bb675448be9b89c397d61bf4cdaab024234ccf",
+  "candidate_commit": "b1743ba74526e9364dbe417a280a1899e0074319",
+  "geometry_committed": true,
+  "source_case": "Wenchang Lighthouse private six references in their original order. Reuse r13 Edge download 13149ae6619109c39064ebb5f648ffd1b2e3e820e944077732fcdab380e585dd",
+  "model": {
+    "actual": "NOT_RUN (human-directed parameters, official SDK tested on local fixture only)",
+    "runtime": "K Studio SUHarnessTools / ProjectRuby / paired connector",
+    "reasoning_effort": null
+  },
+  "root_pid": 19,
+  "revision": 14,
+  "environment": {
+    "os": "Windows",
+    "sketchup": "24.0.484",
+    "profile": "isolated local candidate",
+    "new_install": false
+  },
+  "qa": {
+    "scoped_write": "PASS",
+    "verified_upper_joints": 4,
+    "stair_guards": "RECHECK",
+    "visual": "PARTIAL",
+    "novice": "NOT_RUN",
+    "download_and_reopen": "PASS",
+    "overall_quality_gate": "FAIL"
+  }
+}

@@ -1,0 +1,73 @@
+[
+  {
+    "stage": "r13 pre-fix",
+    "path": [
+      "Stair_Flight_01"
+    ],
+    "tool": "sketchup_inspect_part",
+    "failure": "Select closed visible stair solids",
+    "after": "Native samples read at r13 and r14, unresolved side checks retained as RECHECK"
+  },
+  {
+    "stage": "r13 pre-fix",
+    "path": [
+      "Stair_Flight_02"
+    ],
+    "tool": "sketchup_inspect_part",
+    "failure": "Select closed visible stair solids",
+    "after": "Native samples read at r13 and r14, unresolved side checks retained as RECHECK"
+  },
+  {
+    "stage": "r13 pre-fix",
+    "path": [
+      "Stair_Flight_03"
+    ],
+    "tool": "sketchup_inspect_part",
+    "failure": "Select closed visible stair solids",
+    "after": "Native samples read at r13 and r14, unresolved side checks retained as RECHECK"
+  },
+  {
+    "stage": "r13 pre-fix",
+    "path": [
+      "Stair_Flight_04"
+    ],
+    "tool": "sketchup_inspect_part",
+    "failure": "Select closed visible stair solids",
+    "after": "Native samples read at r13 and r14, unresolved side checks retained as RECHECK"
+  },
+  {
+    "stage": "legacy review",
+    "failure": "Four failed stair reads absent behind a good landing joint.",
+    "after": "Record an unresolved check before reading. A landing cannot close it."
+  },
+  {
+    "stage": "QA preparation",
+    "failure": "Helper generation used a short source slice. First copy helper had a stream API typo. Camera-only identity did not include process ID.",
+    "after": "Preserved the zero-byte copy attempt separately. Verified native PID and camera identity via distinct calls before switching copies. No native write attempted at this step."
+  },
+  {
+    "stage": "capture",
+    "failure": "First rear frame was solid gray. The initial site framing clipped neighboring context.",
+    "after": "Recomputed six cameras from measured document bounds and added two elevated angles. Keep context occlusion as a limitation."
+  },
+  {
+    "stage": "local comparison",
+    "failure": "Original back face has no assigned material. First comparison expected both sides to have one.",
+    "after": "Verified front RGBA and coordinates separately. Documented the new back face color and generated material name."
+  },
+  {
+    "stage": "test environment",
+    "failure": "Two SDK tests skipped until the local launcher was set.",
+    "after": "Re-ran with the existing bundled SDK on loopback. No skips."
+  },
+  {
+    "stage": "quality",
+    "failure": "60 mm roof transition and 30 mm paving/foot overlap remain. No complete handrail verification, facade instance reuse or independent assessment.",
+    "after": "Kept unresolved. No edits to the original site, walls, panels or roof."
+  },
+  {
+    "stage": "review support",
+    "failure": "A reporting helper used the wrong local regression key. The offline page smoke initially referenced an older caption element.",
+    "after": "Corrected the two test helpers. Verified the two historical inputs and four local triptychs with all 17 score rows in both widths. No model changes."
+  }
+]

@@ -1,0 +1,2587 @@
+{
+  "plan": {
+    "parts": [
+      {
+        "name": "Stair_Flight_01",
+        "pieces": [
+          {
+            "kind": "folded_flight",
+            "origin": [
+              15780.0,
+              4350.0,
+              175.0
+            ],
+            "treads": 24,
+            "width_mm": 1100.0,
+            "rise_mm": 175.0,
+            "going_mm": 260.0,
+            "flight_thickness_mm": 255.0,
+            "base_z_mm": 0.0,
+            "rotation_deg": 90,
+            "color": [
+              226,
+              226,
+              221
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Stair_Flight_02",
+        "pieces": [
+          {
+            "kind": "folded_flight",
+            "origin": [
+              15880.0,
+              10590.0,
+              4375.0
+            ],
+            "treads": 24,
+            "width_mm": 1100.0,
+            "rise_mm": 175.0,
+            "going_mm": 260.0,
+            "flight_thickness_mm": 255.0,
+            "base_z_mm": 4120.0,
+            "rotation_deg": -90,
+            "color": [
+              226,
+              226,
+              221
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Stair_Flight_03",
+        "pieces": [
+          {
+            "kind": "folded_flight",
+            "origin": [
+              15780.0,
+              4350.0,
+              8575.0
+            ],
+            "treads": 24,
+            "width_mm": 1100.0,
+            "rise_mm": 175.0,
+            "going_mm": 260.0,
+            "flight_thickness_mm": 255.0,
+            "base_z_mm": 8320.0,
+            "rotation_deg": 90,
+            "color": [
+              226,
+              226,
+              221
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Stair_Flight_04",
+        "pieces": [
+          {
+            "kind": "folded_flight",
+            "origin": [
+              15880.0,
+              10590.0,
+              12780.0
+            ],
+            "treads": 20,
+            "width_mm": 1100.0,
+            "rise_mm": 180.0,
+            "going_mm": 312.0,
+            "flight_thickness_mm": 260.0,
+            "base_z_mm": 12520.0,
+            "rotation_deg": -90,
+            "color": [
+              226,
+              226,
+              221
+            ]
+          }
+        ]
+      }
+    ],
+    "construction_stage": "correction"
+  },
+  "scope": {
+    "status": "passed",
+    "guard": "deep_exact_paths_v2",
+    "allowed_paths": [
+      [
+        "Stair_Flight_01"
+      ],
+      [
+        "Stair_Flight_02"
+      ],
+      [
+        "Stair_Flight_03"
+      ],
+      [
+        "Stair_Flight_04"
+      ]
+    ],
+    "required_deep_keep_paths": [],
+    "allowed_top_level": [
+      "Stair_Flight_01",
+      "Stair_Flight_02",
+      "Stair_Flight_03",
+      "Stair_Flight_04"
+    ],
+    "protected_deep_geometry_and_loose_entities": true
+  },
+  "verified": {
+    "schema_version": 1,
+    "verified": true,
+    "source": "post_commit_owned_root_readback",
+    "checks": [
+      {
+        "check": "transaction_status",
+        "expected": "committed",
+        "actual": "committed"
+      },
+      {
+        "check": "root_persistent_id",
+        "expected": 19,
+        "actual": 19
+      },
+      {
+        "check": "revision",
+        "expected": 14,
+        "actual": 14
+      },
+      {
+        "check": "objects_total",
+        "expected": 28,
+        "actual": 28
+      },
+      {
+        "check": "bounds_mm",
+        "expected": {
+          "min": [
+            -22000.0,
+            -9000.0,
+            0.0
+          ],
+          "max": [
+            22000.0,
+            38000.0,
+            19110.0
+          ],
+          "size": [
+            44000.0,
+            47000.0,
+            19110.0
+          ]
+        },
+        "actual": {
+          "min": [
+            -22000.0,
+            -9000.0,
+            0.0
+          ],
+          "max": [
+            22000.0,
+            38000.0,
+            19110.0
+          ],
+          "size": [
+            44000.0,
+            47000.0,
+            19110.0
+          ]
+        }
+      }
+    ],
+    "direct_part_readback": [
+      {
+        "name": "Base_Podium",
+        "bounds_mm": {
+          "min": [
+            2250.0,
+            2500.0,
+            0.0
+          ],
+          "max": [
+            14750.0,
+            17500.0,
+            4200.0
+          ],
+          "size": [
+            12500.0,
+            15000.0,
+            4200.0
+          ]
+        }
+      },
+      {
+        "name": "Canopy_Soffit",
+        "bounds_mm": {
+          "min": [
+            900.0,
+            300.0,
+            3900.0
+          ],
+          "max": [
+            16100.0,
+            18700.0,
+            4200.0
+          ],
+          "size": [
+            15200.0,
+            18400.0,
+            300.0
+          ]
+        }
+      },
+      {
+        "name": "Slab_L2",
+        "bounds_mm": {
+          "min": [
+            1500.0,
+            1500.0,
+            8100.0
+          ],
+          "max": [
+            14500.0,
+            18500.0,
+            8400.0
+          ],
+          "size": [
+            13000.0,
+            17000.0,
+            300.0
+          ]
+        }
+      },
+      {
+        "name": "Slab_L3",
+        "bounds_mm": {
+          "min": [
+            1500.0,
+            1500.0,
+            12300.0
+          ],
+          "max": [
+            14500.0,
+            18500.0,
+            12600.0
+          ],
+          "size": [
+            13000.0,
+            17000.0,
+            300.0
+          ]
+        }
+      },
+      {
+        "name": "Slab_Roof",
+        "bounds_mm": {
+          "min": [
+            1500.0,
+            1500.0,
+            15800.0
+          ],
+          "max": [
+            14500.0,
+            18500.0,
+            16200.0
+          ],
+          "size": [
+            13000.0,
+            17000.0,
+            400.0
+          ]
+        }
+      },
+      {
+        "name": "Ring_Beam",
+        "bounds_mm": {
+          "min": [
+            1500.0,
+            1500.0,
+            7200.0
+          ],
+          "max": [
+            14500.0,
+            18500.0,
+            15800.0
+          ],
+          "size": [
+            13000.0,
+            17000.0,
+            8600.0
+          ]
+        }
+      },
+      {
+        "name": "Structure_Columns",
+        "bounds_mm": {
+          "min": [
+            1550.0,
+            1550.0,
+            4200.0
+          ],
+          "max": [
+            14450.0,
+            18450.0,
+            15900.0
+          ],
+          "size": [
+            12900.0,
+            16900.0,
+            11700.0
+          ]
+        }
+      },
+      {
+        "name": "Stair_Core_Wall",
+        "bounds_mm": {
+          "min": [
+            14500.0,
+            3000.0,
+            0.0
+          ],
+          "max": [
+            14650.0,
+            16200.0,
+            15900.0
+          ],
+          "size": [
+            150.0,
+            13200.0,
+            15900.0
+          ]
+        }
+      },
+      {
+        "name": "Curtain_Glass_L2",
+        "bounds_mm": {
+          "min": [
+            2200.0,
+            2200.0,
+            4300.0
+          ],
+          "max": [
+            13860.0,
+            17800.0,
+            7100.0
+          ],
+          "size": [
+            11660.0,
+            15600.0,
+            2800.0
+          ]
+        }
+      },
+      {
+        "name": "Curtain_Glass_L3",
+        "bounds_mm": {
+          "min": [
+            2200.0,
+            2200.0,
+            8500.0
+          ],
+          "max": [
+            13860.0,
+            17800.0,
+            11300.0
+          ],
+          "size": [
+            11660.0,
+            15600.0,
+            2800.0
+          ]
+        }
+      },
+      {
+        "name": "Shell_Folded",
+        "bounds_mm": {
+          "min": [
+            -700.0,
+            -700.0,
+            3600.0
+          ],
+          "max": [
+            17700.0,
+            20700.0,
+            19110.0
+          ],
+          "size": [
+            18400.0,
+            21400.0,
+            15510.0
+          ]
+        }
+      },
+      {
+        "name": "Stair_Flight_01",
+        "bounds_mm": {
+          "min": [
+            14680.0,
+            4350.0,
+            0.0
+          ],
+          "max": [
+            15780.0,
+            10590.0,
+            4200.0
+          ],
+          "size": [
+            1100.0,
+            6240.0,
+            4200.0
+          ]
+        }
+      },
+      {
+        "name": "Stair_Flight_02",
+        "bounds_mm": {
+          "min": [
+            15880.0,
+            4350.0,
+            4120.0
+          ],
+          "max": [
+            16980.0,
+            10590.0,
+            8400.0
+          ],
+          "size": [
+            1100.0,
+            6240.0,
+            4280.0
+          ]
+        }
+      },
+      {
+        "name": "Stair_Flight_03",
+        "bounds_mm": {
+          "min": [
+            14680.0,
+            4350.0,
+            8320.0
+          ],
+          "max": [
+            15780.0,
+            10590.0,
+            12600.0
+          ],
+          "size": [
+            1100.0,
+            6240.0,
+            4280.0
+          ]
+        }
+      },
+      {
+        "name": "Stair_Flight_04",
+        "bounds_mm": {
+          "min": [
+            15880.0,
+            4350.0,
+            12520.0
+          ],
+          "max": [
+            16980.0,
+            10590.0,
+            16200.0
+          ],
+          "size": [
+            1100.0,
+            6240.0,
+            3680.0
+          ]
+        }
+      },
+      {
+        "name": "Stair_Landing",
+        "bounds_mm": {
+          "min": [
+            14680.0,
+            3150.0,
+            3950.0
+          ],
+          "max": [
+            16980.0,
+            11790.0,
+            16200.0
+          ],
+          "size": [
+            2300.0,
+            8640.0,
+            12250.0
+          ]
+        }
+      },
+      {
+        "name": "Stair_Parapet",
+        "bounds_mm": {
+          "min": [
+            14680.0,
+            2950.0,
+            0.0
+          ],
+          "max": [
+            17180.0,
+            11990.0,
+            17300.0
+          ],
+          "size": [
+            2500.0,
+            9040.0,
+            17300.0
+          ]
+        }
+      },
+      {
+        "name": "Roof",
+        "bounds_mm": {
+          "min": [
+            1500.0,
+            1500.0,
+            16200.0
+          ],
+          "max": [
+            14680.0,
+            18500.0,
+            16260.0
+          ],
+          "size": [
+            13180.0,
+            17000.0,
+            60.0
+          ]
+        }
+      },
+      {
+        "name": "Roof_Parapet",
+        "bounds_mm": {
+          "min": [
+            1500.0,
+            1500.0,
+            16260.0
+          ],
+          "max": [
+            14500.0,
+            18500.0,
+            17200.0
+          ],
+          "size": [
+            13000.0,
+            17000.0,
+            940.0
+          ]
+        }
+      },
+      {
+        "name": "Roof_Louver",
+        "bounds_mm": {
+          "min": [
+            1780.0,
+            5000.0,
+            16260.0
+          ],
+          "max": [
+            2080.0,
+            13060.0,
+            17200.0
+          ],
+          "size": [
+            300.0,
+            8060.0,
+            940.0
+          ]
+        }
+      },
+      {
+        "name": "Roof_Penthouse",
+        "bounds_mm": {
+          "min": [
+            9400.0,
+            12900.0,
+            16260.0
+          ],
+          "max": [
+            12600.0,
+            16100.0,
+            18050.0
+          ],
+          "size": [
+            3200.0,
+            3200.0,
+            1790.0
+          ]
+        }
+      },
+      {
+        "name": "Entry_Recess",
+        "bounds_mm": {
+          "min": [
+            6800.0,
+            2500.0,
+            0.0
+          ],
+          "max": [
+            9400.0,
+            4650.0,
+            3600.0
+          ],
+          "size": [
+            2600.0,
+            2150.0,
+            3600.0
+          ]
+        }
+      },
+      {
+        "name": "Site_Paving",
+        "bounds_mm": {
+          "min": [
+            -5000.0,
+            -5000.0,
+            0.0
+          ],
+          "max": [
+            22000.0,
+            24000.0,
+            30.0
+          ],
+          "size": [
+            27000.0,
+            29000.0,
+            30.0
+          ]
+        }
+      },
+      {
+        "name": "Planting_Strip",
+        "bounds_mm": {
+          "min": [
+            -5000.0,
+            -5000.0,
+            0.0
+          ],
+          "max": [
+            22000.0,
+            24000.0,
+            260.0
+          ],
+          "size": [
+            27000.0,
+            29000.0,
+            260.0
+          ]
+        }
+      },
+      {
+        "name": "Courtyard_Wall",
+        "bounds_mm": {
+          "min": [
+            -5000.0,
+            -3800.0,
+            0.0
+          ],
+          "max": [
+            22000.0,
+            -3600.0,
+            2100.0
+          ],
+          "size": [
+            27000.0,
+            200.0,
+            2100.0
+          ]
+        }
+      },
+      {
+        "name": "Neighbor_Block_North",
+        "bounds_mm": {
+          "min": [
+            -4000.0,
+            28000.0,
+            0.0
+          ],
+          "max": [
+            20000.0,
+            38000.0,
+            15000.0
+          ],
+          "size": [
+            24000.0,
+            10000.0,
+            15000.0
+          ]
+        }
+      },
+      {
+        "name": "Neighbor_Block_West",
+        "bounds_mm": {
+          "min": [
+            -22000.0,
+            -1000.0,
+            0.0
+          ],
+          "max": [
+            -13000.0,
+            21000.0,
+            13500.0
+          ],
+          "size": [
+            9000.0,
+            22000.0,
+            13500.0
+          ]
+        }
+      },
+      {
+        "name": "Neighbor_House_South",
+        "bounds_mm": {
+          "min": [
+            12000.0,
+            -9000.0,
+            0.0
+          ],
+          "max": [
+            18500.0,
+            -4200.0,
+            4400.0
+          ],
+          "size": [
+            6500.0,
+            4800.0,
+            4400.0
+          ]
+        }
+      }
+    ]
+  },
+  "extra_guard": {
+    "armed": false,
+    "passed": null,
+    "paths": []
+  },
+  "unchanged": [
+    "Base_Podium",
+    "Canopy_Soffit",
+    "Courtyard_Wall",
+    "Curtain_Glass_L2",
+    "Curtain_Glass_L3",
+    "Entry_Recess",
+    "Neighbor_Block_North",
+    "Neighbor_Block_West",
+    "Neighbor_House_South",
+    "Planting_Strip",
+    "Ring_Beam",
+    "Roof",
+    "Roof_Louver",
+    "Roof_Parapet",
+    "Roof_Penthouse",
+    "Shell_Folded",
+    "Site_Paving",
+    "Slab_L2",
+    "Slab_L3",
+    "Slab_Roof",
+    "Stair_Core_Wall",
+    "Stair_Landing",
+    "Stair_Parapet",
+    "Structure_Columns"
+  ],
+  "before": {
+    "Base_Podium": {
+      "pid": 23,
+      "geometry_material_sha256": "9539e9b014ef2a12542e3c41454a36387eeca409cd2749b7ffa98142cf49fc4d",
+      "counts": {
+        "faces": 24,
+        "edges": 43,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Canopy_Soffit": {
+      "pid": 115,
+      "geometry_material_sha256": "2ca39507a02f7fdcf776091525d992d148e4de2c03e034e666772384ec68475c",
+      "counts": {
+        "faces": 6,
+        "edges": 12,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Courtyard_Wall": {
+      "pid": 14791,
+      "geometry_material_sha256": "f88884e01670e3a7fbeaf4254c41da76828e7b15041bddcaa83161efede7ee9b",
+      "counts": {
+        "faces": 18,
+        "edges": 35,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Curtain_Glass_L2": {
+      "pid": 791,
+      "geometry_material_sha256": "519d6385d720ceac7f5672d1b0e1fe4cf273d76fe63383162a8687c0f22a7eec",
+      "counts": {
+        "faces": 750,
+        "edges": 1500,
+        "instances": 61
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Curtain_Glass_L3": {
+      "pid": 4165,
+      "geometry_material_sha256": "429db3afcd70c51c60b9a5df45a19a85534c86376cd566f9889fa9329df5539e",
+      "counts": {
+        "faces": 720,
+        "edges": 1440,
+        "instances": 54
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Entry_Recess": {
+      "pid": 14487,
+      "geometry_material_sha256": "79e017ffb1539de10d1df99fa2658f3156f462610780f2e0cdbea1e47efc120e",
+      "counts": {
+        "faces": 44,
+        "edges": 88,
+        "instances": 2
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Neighbor_Block_North": {
+      "pid": 14868,
+      "geometry_material_sha256": "132c00b3ff0a419e997a22f87c22e03de6cf38b88ce1322f84b72745d0441aa4",
+      "counts": {
+        "faces": 6,
+        "edges": 12,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Neighbor_Block_West": {
+      "pid": 14896,
+      "geometry_material_sha256": "05f76bcc38838f8790224c0c04874c46d49c82ba44133c35e269a670a52146c2",
+      "counts": {
+        "faces": 6,
+        "edges": 12,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Neighbor_House_South": {
+      "pid": 14924,
+      "geometry_material_sha256": "2df0943a7053d5e2dd2baefbacd81749de8a1fb8303bf9deadad5f93dc599cb1",
+      "counts": {
+        "faces": 10,
+        "edges": 17,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Planting_Strip": {
+      "pid": 14714,
+      "geometry_material_sha256": "0f8e6239a4286a7e7a391770b7f711e8f781f65e316a1c2c2d982118e8ea5a73",
+      "counts": {
+        "faces": 18,
+        "edges": 35,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Ring_Beam": {
+      "pid": 243,
+      "geometry_material_sha256": "9a9d4d403bc122f3a10ea31840dec13fb4f8dd875b9b619a12795d9fbe799aea",
+      "counts": {
+        "faces": 66,
+        "edges": 132,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Roof": {
+      "pid": 12815,
+      "geometry_material_sha256": "61bf9ff793bab59c6d86f55640800c269d2c73e25c8edc70d988380609f3a550",
+      "counts": {
+        "faces": 12,
+        "edges": 24,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Roof_Louver": {
+      "pid": 12989,
+      "geometry_material_sha256": "5f4daf55f5bb625394c3914eaca64ced38537930a1cef9da312ea5f8585f112a",
+      "counts": {
+        "faces": 246,
+        "edges": 492,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Roof_Parapet": {
+      "pid": 12869,
+      "geometry_material_sha256": "300d11482bc1d05294a7298f94896e7e0fc7b2a2b4e152a4a19e09abc60a5a7b",
+      "counts": {
+        "faces": 30,
+        "edges": 56,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Roof_Penthouse": {
+      "pid": 14057,
+      "geometry_material_sha256": "7c092af4229c32c9c0a43c8a5b83aac5b816680c42a606a7502e35d584b91e45",
+      "counts": {
+        "faces": 12,
+        "edges": 24,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Shell_Folded": {
+      "pid": 7760,
+      "geometry_material_sha256": "2f7a4fb2a86dc522b7ad4b5d54adac9778f4011ad6ce897154411bee2b9d7ded",
+      "counts": {
+        "faces": 542,
+        "edges": 1148,
+        "instances": 2
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Site_Paving": {
+      "pid": 14686,
+      "geometry_material_sha256": "d8fe0382350697153bdf6c70ef0b2e5844743584853de3ada25fd2b38dfc8bf8",
+      "counts": {
+        "faces": 6,
+        "edges": 12,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Slab_L2": {
+      "pid": 147,
+      "geometry_material_sha256": "4c4a33c22a63ef6f4d07f6986e1248f20b4b234551a572921d0ec1a6f3199df2",
+      "counts": {
+        "faces": 6,
+        "edges": 12,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Slab_L3": {
+      "pid": 179,
+      "geometry_material_sha256": "b270fcb99bdd1187e01316dfedcc19774619acb23fa5be8607846ff4f76258cd",
+      "counts": {
+        "faces": 6,
+        "edges": 12,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Slab_Roof": {
+      "pid": 211,
+      "geometry_material_sha256": "ab3cbd460b47a307cab73315662346a86c1ed56cc7787f3eb4e42dc84007201e",
+      "counts": {
+        "faces": 6,
+        "edges": 12,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Stair_Core_Wall": {
+      "pid": 757,
+      "geometry_material_sha256": "da8703bcfae0c0a222e8dc1af546ca7ba623e5988fa0ef396ece3d21ca1806ed",
+      "counts": {
+        "faces": 6,
+        "edges": 12,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Stair_Flight_01": {
+      "pid": 10194,
+      "geometry_material_sha256": "296ef6db7a16bfd94a380c7a36bdffcf7d0f3430dff473103b77e76767d4c539",
+      "counts": {
+        "faces": 144,
+        "edges": 265,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Stair_Flight_02": {
+      "pid": 10751,
+      "geometry_material_sha256": "937de479ca64639f0560dd23081a2fdf48e75e891129745a4a8feb960f6ba84b",
+      "counts": {
+        "faces": 144,
+        "edges": 265,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Stair_Flight_03": {
+      "pid": 11308,
+      "geometry_material_sha256": "b476e536fe5c7f8db12891d5b5db5f7c9e47a0d8a10a3c578ae5601453ed9300",
+      "counts": {
+        "faces": 144,
+        "edges": 265,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Stair_Flight_04": {
+      "pid": 11865,
+      "geometry_material_sha256": "a99eb58a60b04d4227f51ac2add1727e8fe9ee9619c475bb2f29302cfa6a55cb",
+      "counts": {
+        "faces": 120,
+        "edges": 221,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Stair_Landing": {
+      "pid": 12422,
+      "geometry_material_sha256": "792c8607003d7939d8492b8a9e7ac522c466444667b6909086e301957bdd5c37",
+      "counts": {
+        "faces": 24,
+        "edges": 48,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Stair_Parapet": {
+      "pid": 12528,
+      "geometry_material_sha256": "142393f119a6d002a1db809642ddccb4282d7fb2f5389d3a93501bf5dd1b3fa1",
+      "counts": {
+        "faces": 68,
+        "edges": 124,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Structure_Columns": {
+      "pid": 575,
+      "geometry_material_sha256": "3285ddb02bf00465db847c24454b259fdcdf6951ea3be0ac3408128d9fbdf98c",
+      "counts": {
+        "faces": 36,
+        "edges": 72,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    }
+  },
+  "after": {
+    "Base_Podium": {
+      "pid": 23,
+      "geometry_material_sha256": "9539e9b014ef2a12542e3c41454a36387eeca409cd2749b7ffa98142cf49fc4d",
+      "counts": {
+        "faces": 24,
+        "edges": 43,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Canopy_Soffit": {
+      "pid": 115,
+      "geometry_material_sha256": "2ca39507a02f7fdcf776091525d992d148e4de2c03e034e666772384ec68475c",
+      "counts": {
+        "faces": 6,
+        "edges": 12,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Courtyard_Wall": {
+      "pid": 14791,
+      "geometry_material_sha256": "f88884e01670e3a7fbeaf4254c41da76828e7b15041bddcaa83161efede7ee9b",
+      "counts": {
+        "faces": 18,
+        "edges": 35,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Curtain_Glass_L2": {
+      "pid": 791,
+      "geometry_material_sha256": "519d6385d720ceac7f5672d1b0e1fe4cf273d76fe63383162a8687c0f22a7eec",
+      "counts": {
+        "faces": 750,
+        "edges": 1500,
+        "instances": 61
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Curtain_Glass_L3": {
+      "pid": 4165,
+      "geometry_material_sha256": "429db3afcd70c51c60b9a5df45a19a85534c86376cd566f9889fa9329df5539e",
+      "counts": {
+        "faces": 720,
+        "edges": 1440,
+        "instances": 54
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Entry_Recess": {
+      "pid": 14487,
+      "geometry_material_sha256": "79e017ffb1539de10d1df99fa2658f3156f462610780f2e0cdbea1e47efc120e",
+      "counts": {
+        "faces": 44,
+        "edges": 88,
+        "instances": 2
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Neighbor_Block_North": {
+      "pid": 14868,
+      "geometry_material_sha256": "132c00b3ff0a419e997a22f87c22e03de6cf38b88ce1322f84b72745d0441aa4",
+      "counts": {
+        "faces": 6,
+        "edges": 12,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Neighbor_Block_West": {
+      "pid": 14896,
+      "geometry_material_sha256": "05f76bcc38838f8790224c0c04874c46d49c82ba44133c35e269a670a52146c2",
+      "counts": {
+        "faces": 6,
+        "edges": 12,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Neighbor_House_South": {
+      "pid": 14924,
+      "geometry_material_sha256": "2df0943a7053d5e2dd2baefbacd81749de8a1fb8303bf9deadad5f93dc599cb1",
+      "counts": {
+        "faces": 10,
+        "edges": 17,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Planting_Strip": {
+      "pid": 14714,
+      "geometry_material_sha256": "0f8e6239a4286a7e7a391770b7f711e8f781f65e316a1c2c2d982118e8ea5a73",
+      "counts": {
+        "faces": 18,
+        "edges": 35,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Ring_Beam": {
+      "pid": 243,
+      "geometry_material_sha256": "9a9d4d403bc122f3a10ea31840dec13fb4f8dd875b9b619a12795d9fbe799aea",
+      "counts": {
+        "faces": 66,
+        "edges": 132,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Roof": {
+      "pid": 12815,
+      "geometry_material_sha256": "61bf9ff793bab59c6d86f55640800c269d2c73e25c8edc70d988380609f3a550",
+      "counts": {
+        "faces": 12,
+        "edges": 24,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Roof_Louver": {
+      "pid": 12989,
+      "geometry_material_sha256": "5f4daf55f5bb625394c3914eaca64ced38537930a1cef9da312ea5f8585f112a",
+      "counts": {
+        "faces": 246,
+        "edges": 492,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Roof_Parapet": {
+      "pid": 12869,
+      "geometry_material_sha256": "300d11482bc1d05294a7298f94896e7e0fc7b2a2b4e152a4a19e09abc60a5a7b",
+      "counts": {
+        "faces": 30,
+        "edges": 56,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Roof_Penthouse": {
+      "pid": 14057,
+      "geometry_material_sha256": "7c092af4229c32c9c0a43c8a5b83aac5b816680c42a606a7502e35d584b91e45",
+      "counts": {
+        "faces": 12,
+        "edges": 24,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Shell_Folded": {
+      "pid": 7760,
+      "geometry_material_sha256": "2f7a4fb2a86dc522b7ad4b5d54adac9778f4011ad6ce897154411bee2b9d7ded",
+      "counts": {
+        "faces": 542,
+        "edges": 1148,
+        "instances": 2
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Site_Paving": {
+      "pid": 14686,
+      "geometry_material_sha256": "d8fe0382350697153bdf6c70ef0b2e5844743584853de3ada25fd2b38dfc8bf8",
+      "counts": {
+        "faces": 6,
+        "edges": 12,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Slab_L2": {
+      "pid": 147,
+      "geometry_material_sha256": "4c4a33c22a63ef6f4d07f6986e1248f20b4b234551a572921d0ec1a6f3199df2",
+      "counts": {
+        "faces": 6,
+        "edges": 12,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Slab_L3": {
+      "pid": 179,
+      "geometry_material_sha256": "b270fcb99bdd1187e01316dfedcc19774619acb23fa5be8607846ff4f76258cd",
+      "counts": {
+        "faces": 6,
+        "edges": 12,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Slab_Roof": {
+      "pid": 211,
+      "geometry_material_sha256": "ab3cbd460b47a307cab73315662346a86c1ed56cc7787f3eb4e42dc84007201e",
+      "counts": {
+        "faces": 6,
+        "edges": 12,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Stair_Core_Wall": {
+      "pid": 757,
+      "geometry_material_sha256": "da8703bcfae0c0a222e8dc1af546ca7ba623e5988fa0ef396ece3d21ca1806ed",
+      "counts": {
+        "faces": 6,
+        "edges": 12,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Stair_Flight_01": {
+      "pid": 10194,
+      "geometry_material_sha256": "084d02559d9c594fa7e32ef0343c850ad8cc89638c6396f27aa8fdb2c077769c",
+      "counts": {
+        "faces": 98,
+        "edges": 288,
+        "instances": 2
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Stair_Flight_02": {
+      "pid": 10751,
+      "geometry_material_sha256": "d82e9b0c431b14f0b14487a1fe87c1168fcf4fdcb2f69a5586e9c548417e474c",
+      "counts": {
+        "faces": 98,
+        "edges": 288,
+        "instances": 2
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Stair_Flight_03": {
+      "pid": 11308,
+      "geometry_material_sha256": "e2cd3ad4f1e1227588a61472d529b9e42410c6ed9f5535a78a8ea1c13a76322d",
+      "counts": {
+        "faces": 98,
+        "edges": 288,
+        "instances": 2
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Stair_Flight_04": {
+      "pid": 11865,
+      "geometry_material_sha256": "52647c7ef479bd11f41a384a3b2c978a6caa99b4e338438e6ee101634901ab4e",
+      "counts": {
+        "faces": 82,
+        "edges": 240,
+        "instances": 2
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Stair_Landing": {
+      "pid": 12422,
+      "geometry_material_sha256": "792c8607003d7939d8492b8a9e7ac522c466444667b6909086e301957bdd5c37",
+      "counts": {
+        "faces": 24,
+        "edges": 48,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Stair_Parapet": {
+      "pid": 12528,
+      "geometry_material_sha256": "142393f119a6d002a1db809642ddccb4282d7fb2f5389d3a93501bf5dd1b3fa1",
+      "counts": {
+        "faces": 68,
+        "edges": 124,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Structure_Columns": {
+      "pid": 575,
+      "geometry_material_sha256": "3285ddb02bf00465db847c24454b259fdcdf6951ea3be0ac3408128d9fbdf98c",
+      "counts": {
+        "faces": 36,
+        "edges": 72,
+        "instances": 0
+      },
+      "world_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    }
+  },
+  "note": "Exact scoped guard and post-reopen group fingerprint comparison. No additional explicit KEEP list."
+}

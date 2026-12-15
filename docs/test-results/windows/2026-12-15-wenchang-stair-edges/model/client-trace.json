@@ -1,0 +1,31 @@
+{
+  "mode": "prepared real project files and host delivery receipt, isolated Edge browser, no inference",
+  "events": [
+    "01 Opened isolated stair QA in K Studio",
+    [
+      "instances",
+      200,
+      0.64
+    ],
+    [
+      "connector",
+      200,
+      0.92
+    ],
+    "PID match count 1",
+    "Exact model selected",
+    [
+      "instance",
+      200,
+      1.94
+    ],
+    "02 Selected exact QA window, native verification HTTP 200",
+    "03 Updated preview and download HTTP 200 preview=True",
+    "04 Clicked download, browser file bytes match registered checkpoint"
+  ],
+  "js_errors": [],
+  "preview_saved": true,
+  "sha256": "30f840ace358a21d0caf8750853fa7ed4bc8de5009fc472ee1803b6ff902ff7a",
+  "bytes": 264946,
+  "boundary": "Prepared test session. Actual local Edge clicks, no LLM or unassisted user."
+}
