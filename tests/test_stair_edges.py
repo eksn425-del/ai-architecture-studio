@@ -112,3 +112,90 @@ def test_stair_review_keeps_miss_until_same_flight_checked_and_strips_raw_vertic
     after = measured_review(ctx.quality_state,state,failed)
     assert after["geometry_status"] == "MEASURED_SUBSET" and len(after["stair_checks"])==1
     assert not after["unresolved_measurements"]
+
+
+def folded(**kw):
+    part = dict(kind="folded_flight", origin=[0,0,175], rise_mm=175, treads=24,
+                going_mm=260, width_mm=1100, flight_thickness_mm=255, base_z_mm=0)
+    return {"parts":[{"name":"IndependentFlight","pieces":[{**part,**kw}]}]}
+
+
+def test_stepped_underside_keeps_original_tread_levels_and_opens_space():
+    data = folded()
+    code = su.compile_parts(data)
+    assert validate_project_ruby_source(su.SCRIPT_ID, code) == code
+    assert "Every tread corner" in code and "group.definition.instances.length == 1" in code
+    piece = su.validate_parts(data)[0]["pieces"][0]
+    assert set(piece["stair_profiles"]) == {"Flight"}
+    a,b = piece["stair_profiles"]["Flight"]
+    assert len(a) == len(b) == 96
+    assert a[0] == [0,0,175] and a[47] == [6240,0,4200] and a[-1] == [0,0,0]
+    assert all(a[i][2] > a[-(i+3)][2] for i in range(0,46,2))
+    flats = [[a[i],a[i+1],b[i+1],b[i]] for i in range(0,96,2)]
+    raw = {"flats":flats, "members":[], "topology_recheck":[1]}
+    done = stair_edges.measure(raw)
+    assert done["underside"] == {"kind":"stepped", "paired_treads":24,
+                                "base_range_mm":[0,3945],"last_depth_mm":255}
+    for face in flats[24:]:
+        for p in face:
+            p[2] = 0
+    before = stair_edges.measure(raw)
+    assert before["underside"]["kind"] == "level_base" and before["underside"]["last_depth_mm"] == 4200
+    assert all(done[k] == before[k] for k in ("first_nosing_mm","going_mm","rise_mm","treads"))
+    flats.pop()
+    assert stair_edges.measure(raw)["underside"]["kind"] == "unresolved"
+
+
+@pytest.mark.parametrize("change", [
+    dict(treads=True), dict(going_mm=0), dict(flight_thickness_mm=175), dict(base_z_mm=1),
+    dict(base_z_mm=-81), dict(origin=[99000,0,175]), dict(repeat=1), dict(stair_profiles=[]),
+    dict(width_mm=float("inf")), dict(rise_mm=0)])
+def test_bad_folded_flight_does_not_compile(change):
+    with pytest.raises(ValueError):
+        su.compile_parts(folded(**change))
+
+
+def test_panel_pair_whole_slope_wall_setback_and_nonmanifold_are_diagnostic_only():
+    raw = sample()
+    raw["members"] = []
+    def panel(y):
+        return [1, 10, [[617,y,500],[2237,y,1460],[2237,y,2560],[617,y,1600]]]
+    def wall(y):
+        return [2, 11, [[100,y,500],[2600,y,500],[2600,y,3200],[100,y,3200]]]
+    raw.update(profiles=[panel(148),panel(348),wall(-982),wall(-1132)],topology_recheck=[0,1])
+    check = stair_edges.measure(raw)
+    assert check["status"] == "RECHECK" and check["topology_recheck"] == [0,1]
+    left, right = (check["edges"][side] for side in ("left","right"))
+    assert left["profiles"][0]["kind"] == "sloping_panel" and left["profiles"][0]["thickness_mm"] == 200
+    assert right["profiles"][0]["kind"] == "adjacent_wall" and right["profiles"][0]["side_gap_mm"] == 30
+    assert "missing_feet" not in left and "missing_feet" not in right
+    raw["profiles"][0][1] += 1
+    assert stair_edges.measure(raw)["edges"]["left"]["evidence"] == "no_full_side_evidence"
+    raw["profiles"][0][1] -= 1
+    for _, _, pts in raw["profiles"][:2]:
+        for pt in pts:
+            pt[2] += 960 if pt[0] == 617 else -960
+    assert stair_edges.measure(raw)["edges"]["left"]["evidence"] == "no_full_side_evidence"
+    assert stair_edges.measure({**sample(),"topology_recheck":[0]})["status"] == "RECHECK"
+
+
+def test_inspection_error_survives_a_good_landing_and_a_previous_success(tmp_path,monkeypatch):
+    state = dict(root_pid=19, revision=13)
+    row = dict(path=["Flight"],revision=13,stair_samples=sample())
+    ex = SimpleNamespace(verify_active_model=lambda:{},ruby_state={su.SCRIPT_ID:state},
+                         inspect_owned=lambda a:dict(success=True,contentItems=[dict(text=json.dumps(row))]))
+    monkeypatch.setattr(su,"ProjectRubyExecutor",lambda *a,**kw:ex)
+    ctx = su.SUHarnessTools(tmp_path,None).prepare(project_dir=tmp_path,mcp_enabled=True,model_path="m.skp",model_guid="g")
+    ctx.quality_state["level_joints"] = [dict(**state, negative_path=["Landing"],status="FULL_WIDTH")]
+    def read():
+        return ctx.dispatch("sketchup_inspect_part",dict(path=["Flight"],stair_rails=[["Sides"]]))
+    read()
+    def unavailable(a):
+        raise RuntimeError("no fresh measurement")
+    ex.inspect_owned = unavailable
+    with pytest.raises(RuntimeError):
+        read()
+    report = measured_review(ctx.quality_state,state,{})
+    assert report["geometry_status"] == "RECHECK"
+    assert report["unresolved_measurements"][0]["path"] == ["Flight"]
+    assert report["level_joints"][0]["status"] == "FULL_WIDTH"

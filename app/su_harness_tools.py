@@ -185,6 +185,7 @@ def profile_vertices(piece):
 
 
 PIECE_FIELDS = {
+    "folded_flight": {"origin", "treads", "rise_mm", "going_mm", "width_mm", "flight_thickness_mm", "base_z_mm"},
     "stair_guard": {"origin", "treads", "going_mm", "rise_mm", "height_mm", "cap_mm", "post_mm", "posts_per_tread"},
     "glazed_door": {"origin", "size", "leaves", "frame_width_mm"},
     "panel_run": {"origin", "size", "axis", "count", "gap_mm"},
@@ -305,6 +306,10 @@ def validate_parts(arguments):
                 if len(pieces) != 1:
                     raise ValueError("One new guard per dedicated group. Keep existing rail assemblies intact.")
                 optional = {"kind", "rotation_deg", "color"}
+            if kind == "folded_flight":
+                if len(pieces) != 1:
+                    raise ValueError("Use one dedicated flight per part, excluding landings and guards.")
+                optional = {"kind", "rotation_deg", "color"}
             if kind=='profile':optional.add('samples')
             if kind == "window_bay":
                 optional = (optional - {"alpha", "smooth"}) | {
@@ -365,6 +370,9 @@ def validate_parts(arguments):
             if kind == "stair_flight":
                 piece["stair_profiles"] = stair_flight_profiles(piece)
                 count += 2 * piece["risers"]
+            if kind == "folded_flight":
+                piece["stair_profiles"] = stair_edges.folded_profiles(piece, vector, number)
+                count += 4 * piece["treads"]
             if kind == "stair_guard":
                 piece["stair_profiles"] = stair_edges.profiles(piece, vector, number)
                 count += len(piece["stair_profiles"])
@@ -398,7 +406,29 @@ parts.each do |part|
   group = matches.first
   if group
     raise 'New guard needs its own unused part name' if part['pieces'].any? { |piece| piece['kind'] == 'stair_guard' }
-    if part['pieces'].any? { |piece| ['window_bay', 'stair_flight', 'glazed_door'].include?(piece['kind']) }
+    if part['pieces'].first['kind'] == 'folded_flight'
+      # Only convert a dedicated, raw, flat-bottom flight. The path check alone
+      # cannot protect a landing or a rail embedded in the same parent.
+      p = part['pieces'].first
+      n = p['treads']
+      faces = group.entities.grep(Sketchup::Face)
+      unless group.transformation.identity? && group.definition.instances.length == 1 &&
+             !group.locked? && !group.hidden? && group.layer.visible? && faces.size == 6*n &&
+             group.entities.all? { |e| (e.is_a?(Sketchup::Face) || e.is_a?(Sketchup::Edge)) && !e.hidden? && e.layer.visible? }
+        raise 'Need one bare, unshared boxed flight without landings or other objects'
+      end
+      rot = Geom::Transformation.rotation(p['origin'].map(&:mm), [0,0,1], p.fetch('rotation_deg',0).degrees)
+      mm = lambda { |pt| pt.to_a.map { |v| v.to_mm.round(3) } }
+      level = p['origin'][2] - p['rise_mm']
+      expected = p['stair_profiles']['Flight'].flat_map do |ring|
+        ring.take(n*2).flat_map do |x,y,z|
+          [z, level].map { |h| mm.call(rot * Geom::Point3d.new(x.mm, y.mm, h.mm)) }
+        end
+      end
+      actual = group.entities.grep(Sketchup::Edge).flat_map { |e| [e.start, e.end] }.uniq.map { |v| mm.call(v.position) }
+      raise 'Every tread corner and the original flat base must match' unless actual.sort == expected.uniq.sort
+    end
+    if part['pieces'].any? { |piece| ['window_bay', 'stair_flight', 'folded_flight', 'glazed_door'].include?(piece['kind']) }
       axes = group.transformation
       x, y, z = [axes.xaxis, axes.yaxis, axes.zaxis]
       unless [x, y, z].all? { |axis| (axis.length - 1.0).abs < 1e-6 } && x.cross(y).dot(z) > 1.0 - 1e-6
@@ -459,7 +489,7 @@ parts.each do |part|
       face = ent.add_face(edges)
       face.reverse! if face.normal.z < 0
       face.pushpull(piece['height'].mm)
-    when 'stair_flight', 'stair_guard'
+    when 'stair_flight', 'folded_flight', 'stair_guard'
       material_groups = piece.fetch('stair_profiles').map do |label, rings|
         solid = ent.add_group
         solid.name = label
@@ -533,7 +563,7 @@ def tool_specs(writing=True, planning=False):
     specs = [
         {"name":"sketchup_save_plan","description":"Save the plain-language modeling plan in this project's fixed plan card, for the user's visible approval. Describe observations, estimates, coordinates, semantic parts and KEEP constraints. Does not approve or build anything. No filename or code accepted.","inputSchema":{"type":"object","properties":{"text":{"type":"string","minLength":40,"maxLength":16000}},"required":["text"],"additionalProperties":False}},
         {"name":"sketchup_model_state","description":"Read actual bound SU document identity and current owned root/revision. Always inspect before construction.","inputSchema":{"type":"object","properties":{},"additionalProperties":False}},
-        {"name":"sketchup_inspect_part","description":"Read actual dimensions and hierarchy. Empty path reads the owned root. For long assemblies pass next_offset as offset on the same path and revision until null. For one window use its exact nested path (e.g. ['FrontEast','piece_0']) and window_bay:true without offset for native hole loops, depth, measured grid centers and instance count. For one glazed_door piece use door_set:true alone to check frame, overlight, leaf, glass, pulls and world jamb positions. For straight stairs open on both sides set path to flight only (without landing), stair_rails to 1..4 separate guard paths. Checks both sides along the uphill direction using actual treads, in owned root axes, X/Y aligned flights only.","inputSchema":{"type":"object","properties":{"path":{"type":"array","items":{"type":"string"},"maxItems":8},"window_bay":{"type":"boolean"},"door_set":{"type":"boolean"},"stair_rails":{"type":"array","minItems":1,"maxItems":4,"items":{"type":"array","minItems":1,"maxItems":8,"items":{"type":"string"}}},"offset":{"type":"integer","minimum":0,"maximum":1000000}},"required":["path"],"additionalProperties":False}},
+        {"name":"sketchup_inspect_part","description":"Read actual dimensions and hierarchy. Empty path reads the owned root. For long assemblies pass next_offset as offset on the same path and revision until null. For one window use its exact nested path (e.g. ['FrontEast','piece_0']) and window_bay:true without offset for native hole loops, depth, measured grid centers and instance count. For one glazed_door piece use door_set:true alone to check frame, overlight, leaf, glass, pulls and world jamb positions. For one X/Y straight flight (without landing), pass stair_rails with 1..4 exact paths to rails, solid parapets or flanking walls. Checks each uphill edge and paired horizontal underside faces. RECHECK is diagnostic only. Verify actual edge exposure before proposing a guard.","inputSchema":{"type":"object","properties":{"path":{"type":"array","items":{"type":"string"},"maxItems":8},"window_bay":{"type":"boolean"},"door_set":{"type":"boolean"},"stair_rails":{"type":"array","minItems":1,"maxItems":4,"items":{"type":"array","minItems":1,"maxItems":8,"items":{"type":"string"}}},"offset":{"type":"integer","minimum":0,"maximum":1000000}},"required":["path"],"additionalProperties":False}},
         {"name":"sketchup_view","description":"Capture real native view pixels. Omit focus_path for whole-building review. Optional exact owned focus_path frames one actual assembly, without hiding neighbors. A detail never counts as a whole view.","inputSchema":{"type":"object","properties":{"view":{"type":"string","enum":["front","oblique","roof"]},"focus_path":{"type":"array","items":{"type":"string"},"minItems":1,"maxItems":8}},"required":["view"],"additionalProperties":False}},
     ]
     if writing:
@@ -561,6 +591,10 @@ def tool_specs(writing=True, planning=False):
             "flight_thickness_mm, landing_depth_mm and landing_thickness_mm (at least rise + 1 mm for vertical bearing contact). "
             "Makes editable Flight and UpperLanding closed solids. The landing's front forms the last riser at (risers-1)*going_mm from origin. "
             "Does not cut a slab opening, build rails, or certify headroom. Use one piece per approved straight flight. "
+            "folded_flight makes one dedicated stepped underside flight without landing or guards. origin at first tread "
+            "top, +X uphill, width_mm along +Y. treads 2..31, rise_mm, going_mm, flight_thickness_mm (vertical depth "
+            "at least rise + 5), base_z_mm (first underside between first top minus depth and first top minus rise). "
+            "Only for a visibly stepped underside. Keep existing landings separate and check the last tread height. "
             "stair_guard makes ONE straight sloping rail. origin[3] is cap centerline in plan at first nosing, Z on first TREAD top. "
             "Use +X uphill, rotation_deg, treads 2..31 excluding landing, going_mm, rise_mm, height_mm above nosing, cap_mm, post_mm, posts_per_tread 1..4. "
             "Measure first. Keep the full cap on the edge. Use a distinct approved part to add a missing side, never replace a correct rail. "
@@ -641,15 +675,20 @@ class SUHarnessTools:
                         measured_bays.pop(tuple(arguments["path"]), None)
                     else:
                         raise ValueError("Inspect an exact window path.")
+                if "stair_rails" in arguments:
+                    # A failed refresh must not disappear behind a successful landing check.
+                    check = {"kind":"stair_edges", "status":"RECHECK", "path":list(arguments["path"]),
+                             "rail_paths":arguments["stair_rails"], "root_pid":state.get("root_pid"),
+                             "revision":state.get("revision"), "reason":"No verified stair readback. Recheck this exact flight."}
+                    quality.setdefault("stair_checks", []).append(check)
                 result = executor.inspect_owned({**arguments, "script_id": SCRIPT_ID, "limit": 100})
                 if "stair_rails" in arguments and result.get("success") is not False and result.get("contentItems"):
                     snapshot = json.loads(result["contentItems"][0]["text"])
                     if snapshot.get("path") != arguments["path"] or snapshot.get("revision") != state.get("revision"):
                         raise ValueError("Stair path or revision changed. Refresh model identity.")
-                    check = {**stair_edges.measure(snapshot.pop("stair_samples", {})), "path": snapshot["path"],
-                             "rail_paths": arguments["stair_rails"], "root_pid":state.get("root_pid"),
-                             "revision":snapshot["revision"]}
-                    quality.setdefault("stair_checks", []).append(check)
+                    measured = stair_edges.measure(snapshot.pop("stair_samples", {}))
+                    check.pop("reason")
+                    check.update(measured)
                     result["contentItems"][0]["text"] = json.dumps({**snapshot, "native_quality":check}, ensure_ascii=False)
                 if arguments.get("door_set") and result.get("success") is not False and result.get("contentItems"):
                     snapshot = json.loads(result["contentItems"][0]["text"])
