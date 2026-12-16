@@ -1,0 +1,82 @@
+{
+  "tests": {
+    "tests": "288",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "2",
+    "time": "112.361"
+  },
+  "skips": [
+    "path_scope_guard_test.rb",
+    "absent_path_creation_test.rb"
+  ],
+  "scope": "SDK on local fixtures, no model inference. No standalone Ruby interpreter. Native SketchUp executed the real graph and exact scope guards.",
+  "webview": {
+    "hidden_test": true,
+    "webview_loaded": true,
+    "verified_resources": true,
+    "paths": {
+      "/": 200,
+      "/static/studio.js": 200,
+      "/api/status": 200,
+      "/api/projects": 200
+    },
+    "seconds": 2.91,
+    "profile_on_E": true
+  },
+  "transport": {
+    "boot1": {
+      "app": "ready",
+      "personal_desktop": true,
+      "installed_commit": "local-d979188a9541",
+      "native_agent_available": false,
+      "credential_storage": "windows-dpapi",
+      "credential_restore_error": false,
+      "sketchup_configured": true,
+      "runtime": "local"
+    },
+    "boot2": {
+      "app": "ready",
+      "personal_desktop": true,
+      "installed_commit": "local-d979188a9541",
+      "native_agent_available": false,
+      "credential_storage": "windows-dpapi",
+      "credential_restore_error": false,
+      "sketchup_configured": true,
+      "runtime": "local"
+    },
+    "no_provider_keys": true,
+    "inference_called": false,
+    "tool_names": [
+      "sketchup_apply_parts",
+      "sketchup_inspect_part",
+      "sketchup_measure_level_joint",
+      "sketchup_model_state",
+      "sketchup_view"
+    ],
+    "prompt_features": {
+      "folded_flight": true,
+      "level_base": true,
+      "stair_rails": true,
+      "stair_guard": true,
+      "上行方向": true,
+      "glazed_door": true,
+      "door_set": true,
+      "resize_window": true,
+      "linked_targets": true,
+      "mullions": true,
+      "stair_flight": true,
+      "窗内另有分格": true,
+      "只改一扇矩形窗": true,
+      "逐扇施工会拆散组件": true
+    },
+    "sketchup_inspect_part.stair_rails": true,
+    "sketchup_view.focus_path": true,
+    "sketchup_inspect_part.door_set": true,
+    "sketchup_inspect_part.offset": true,
+    "schema_checked": true,
+    "panel_run": true,
+    "full_official_sdk_loopback": true
+  },
+  "source_snapshot": "d979188a95411361a935d0f7e8458884483bd7c0aa6ce3b16b199fd697a07a13"
+}

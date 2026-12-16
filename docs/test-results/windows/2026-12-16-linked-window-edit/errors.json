@@ -1,0 +1,54 @@
+[
+  {
+    "stage": "baseline",
+    "failure": "resize_window needs only kind, target, final width_mm and anchor.",
+    "observed": "No linked command in the original host. Three single edits reach the widths, but three definitions survive native reopen.",
+    "after": "One typed transaction keeps the original shared definition for all three."
+  },
+  {
+    "stage": "guard negative controls",
+    "expected": [
+      {
+        "targets": [
+          "piece_0",
+          "piece_0_1"
+        ],
+        "result": "Require the complete measured set of distinct linked windows. Preserve other bays."
+      },
+      {
+        "targets": [
+          "piece_0",
+          "piece_0_2",
+          "piece_0_2"
+        ],
+        "result": "List each linked window exactly once."
+      }
+    ],
+    "native": "Shared definition occurrence lacks exact approval: FrontWall/piece_0_2",
+    "changed": false
+  },
+  {
+    "stage": "assembly",
+    "failure": "Paired end piers occupy the same 250 x 250 x 3300 mm volume in r3, A6, B4 and B5. No write to the protected wing or to the base.",
+    "result": "FAIL"
+  },
+  {
+    "stage": "preview",
+    "observation": "Downloaded geometry is correct for the edit. The client preview is oblique from above and does not expose all front openings clearly. Camera usability not passed."
+  },
+  {
+    "stage": "offline regression",
+    "skipped": 2,
+    "reason": "Standalone Ruby executable unavailable. Native guards tested separately in SketchUp 2024."
+  },
+  {
+    "stage": "unmeasured",
+    "status": "NOT_RUN",
+    "reason": "No new reference, independent tester, paid model, complete building, crash interruption or commercial qualification."
+  },
+  {
+    "stage": "local review page",
+    "failure": "First automated image wait relied on evaluation blocked by the offline page policy.",
+    "after": "Kept policy unchanged. Browser image decode and all nine comparisons at each of two widths passed."
+  }
+]

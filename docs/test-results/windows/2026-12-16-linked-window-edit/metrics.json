@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "elapsed_ms": null,
+  "tool_call_count": null,
+  "failed_tool_calls": 2,
+  "committed_writes": 5,
+  "full_root_rebuilds": 0,
+  "targeted_corrections": 5,
+  "count_scope": "Three original single edits, one replacement linked edit and one independent exception. Two deliberately invalid tool requests blocked. One old compiler rejection and one read-only native negative check counted separately. Total RPC time not instrumented.",
+  "input_tokens": null,
+  "output_tokens": null,
+  "token_source": "No external inference in this run. Prior unknown usage remains unknown.",
+  "external_inference_calls": 0,
+  "incremental_inference_cost_cny": 0,
+  "geometry_metrics": {
+    "front_shared_definitions_before": 3,
+    "front_shared_definitions_after": 1,
+    "exception_widths_mm": [
+      2600,
+      1800,
+      2600
+    ],
+    "wing_mm": [
+      2200,
+      2200
+    ],
+    "corner_conflict_m3": 0.20625
+  },
+  "claims": {
+    "controls": "A6 vs B4 identical task",
+    "levels": {
+      "A6": {
+        "earned": 20,
+        "unseen": 70
+      },
+      "B4": {
+        "earned": 25,
+        "unseen": 70
+      },
+      "B5": {
+        "earned": 30,
+        "unseen": 65
+      }
+    }
+  }
+}

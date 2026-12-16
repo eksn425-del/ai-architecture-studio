@@ -1,0 +1,555 @@
+{
+  "assessment": "Self-audit of a controlled five-bay fixture. Partial scores cannot estimate whole-building performance. Only A6 vs B4 has the same task and coverage.",
+  "scores": {
+    "A6": {
+      "result": {
+        "verdict": "FAIL",
+        "demonstrated": 20,
+        "unseen": 70,
+        "categories": {
+          "model": {
+            "earned": 5,
+            "weight": 60,
+            "unseen": 45
+          },
+          "stability": {
+            "earned": 10,
+            "weight": 20,
+            "unseen": 10
+          },
+          "delivery": {
+            "earned": 5,
+            "weight": 10,
+            "unseen": 5
+          },
+          "novice": {
+            "earned": 0,
+            "weight": 10,
+            "unseen": 10
+          }
+        },
+        "points": {
+          "massing": null,
+          "openings": null,
+          "entry_circulation": null,
+          "terrace_roof": null,
+          "material_detail": null,
+          "opening_geometry": 5,
+          "assembly_contacts": 0,
+          "circulation_seam": null,
+          "editable_hierarchy": 0,
+          "local_edit": 5,
+          "keep": 5,
+          "interruption_recovery": null,
+          "no_duplicate_commit": null,
+          "native_reopen": 5,
+          "actual_download": null,
+          "first_setup": null,
+          "unaided_iteration": null
+        },
+        "failed": [
+          "assembly_contacts",
+          "editable_hierarchy"
+        ],
+        "untested": [
+          "massing",
+          "openings",
+          "entry_circulation",
+          "terrace_roof",
+          "material_detail",
+          "circulation_seam",
+          "interruption_recovery",
+          "no_duplicate_commit",
+          "actual_download",
+          "first_setup",
+          "unaided_iteration"
+        ],
+        "blockers": [
+          "calibration_only",
+          "needs_independent_review",
+          "not_unaided",
+          "missing_blind_review",
+          "missing_client_trace",
+          "missing_provider_receipt",
+          "failed_checks",
+          "unknown_checks",
+          "below_target"
+        ],
+        "ranked_gaps": [
+          "editable_hierarchy",
+          "assembly_contacts"
+        ]
+      },
+      "criteria": {
+        "massing": {
+          "grade": null,
+          "note": "本轮为旧转角窗样板，无整栋参考图。外观、通行、故障恢复与陌生人初用未在此样板验收。",
+          "proof": []
+        },
+        "openings": {
+          "grade": null,
+          "note": "本轮为旧转角窗样板，无整栋参考图。外观、通行、故障恢复与陌生人初用未在此样板验收。",
+          "proof": []
+        },
+        "entry_circulation": {
+          "grade": null,
+          "note": "本轮为旧转角窗样板，无整栋参考图。外观、通行、故障恢复与陌生人初用未在此样板验收。",
+          "proof": []
+        },
+        "terrace_roof": {
+          "grade": null,
+          "note": "本轮为旧转角窗样板，无整栋参考图。外观、通行、故障恢复与陌生人初用未在此样板验收。",
+          "proof": []
+        },
+        "material_detail": {
+          "grade": null,
+          "note": "本轮为旧转角窗样板，无整栋参考图。外观、通行、故障恢复与陌生人初用未在此样板验收。",
+          "proof": []
+        },
+        "opening_geometry": {
+          "grade": 1,
+          "note": "实测五扇墙洞、窗框与玻璃闭合相接。两面窗框分别内退 90 和 75 毫米。",
+          "proof": [
+            "geometry-readback",
+            "facade"
+          ]
+        },
+        "assembly_contacts": {
+          "grade": 0,
+          "note": "原样板转角处两面墙实心端柱交叠 250 × 250 × 3300 毫米。各阶段一致。",
+          "proof": [
+            "geometry-readback"
+          ]
+        },
+        "circulation_seam": {
+          "grade": null,
+          "note": "本轮为旧转角窗样板，无整栋参考图。外观、通行、故障恢复与陌生人初用未在此样板验收。",
+          "proof": []
+        },
+        "editable_hierarchy": {
+          "grade": 0,
+          "note": "三扇等宽窗分成三个定义，联动编辑失败。",
+          "proof": [
+            "geometry-readback",
+            "write-verifications"
+          ]
+        },
+        "local_edit": {
+          "grade": 1,
+          "note": "洞宽和居中位置实际命中。联动能力按可编辑层级单独计分。",
+          "proof": [
+            "geometry-readback",
+            "facade"
+          ]
+        },
+        "keep": {
+          "grade": 1,
+          "note": "精确路径保护通过。五个实例的标识与定位、侧墙、平台和显示状态不变。",
+          "proof": [
+            "keep-results",
+            "write-verifications"
+          ]
+        },
+        "interruption_recovery": {
+          "grade": null,
+          "note": "本轮为旧转角窗样板，无整栋参考图。外观、通行、故障恢复与陌生人初用未在此样板验收。",
+          "proof": []
+        },
+        "no_duplicate_commit": {
+          "grade": null,
+          "note": "本轮为旧转角窗样板，无整栋参考图。外观、通行、故障恢复与陌生人初用未在此样板验收。",
+          "proof": []
+        },
+        "native_reopen": {
+          "grade": 1,
+          "note": "保存后检查点的另名文件原生重开，根、文档、层级和显示复核通过。",
+          "proof": [
+            "native-reopen",
+            "skp"
+          ]
+        },
+        "actual_download": {
+          "grade": null,
+          "note": "只重开检查点，未从页面下载本分支的这一中间版本。",
+          "proof": []
+        },
+        "first_setup": {
+          "grade": null,
+          "note": "本轮为旧转角窗样板，无整栋参考图。外观、通行、故障恢复与陌生人初用未在此样板验收。",
+          "proof": []
+        },
+        "unaided_iteration": {
+          "grade": null,
+          "note": "本轮为旧转角窗样板，无整栋参考图。外观、通行、故障恢复与陌生人初用未在此样板验收。",
+          "proof": []
+        }
+      }
+    },
+    "B4": {
+      "result": {
+        "verdict": "FAIL",
+        "demonstrated": 25,
+        "unseen": 70,
+        "categories": {
+          "model": {
+            "earned": 10,
+            "weight": 60,
+            "unseen": 45
+          },
+          "stability": {
+            "earned": 10,
+            "weight": 20,
+            "unseen": 10
+          },
+          "delivery": {
+            "earned": 5,
+            "weight": 10,
+            "unseen": 5
+          },
+          "novice": {
+            "earned": 0,
+            "weight": 10,
+            "unseen": 10
+          }
+        },
+        "points": {
+          "massing": null,
+          "openings": null,
+          "entry_circulation": null,
+          "terrace_roof": null,
+          "material_detail": null,
+          "opening_geometry": 5,
+          "assembly_contacts": 0,
+          "circulation_seam": null,
+          "editable_hierarchy": 5,
+          "local_edit": 5,
+          "keep": 5,
+          "interruption_recovery": null,
+          "no_duplicate_commit": null,
+          "native_reopen": 5,
+          "actual_download": null,
+          "first_setup": null,
+          "unaided_iteration": null
+        },
+        "failed": [
+          "assembly_contacts"
+        ],
+        "untested": [
+          "massing",
+          "openings",
+          "entry_circulation",
+          "terrace_roof",
+          "material_detail",
+          "circulation_seam",
+          "interruption_recovery",
+          "no_duplicate_commit",
+          "actual_download",
+          "first_setup",
+          "unaided_iteration"
+        ],
+        "blockers": [
+          "calibration_only",
+          "needs_independent_review",
+          "not_unaided",
+          "missing_blind_review",
+          "missing_client_trace",
+          "missing_provider_receipt",
+          "failed_checks",
+          "unknown_checks",
+          "below_target"
+        ],
+        "ranked_gaps": [
+          "assembly_contacts"
+        ]
+      },
+      "criteria": {
+        "massing": {
+          "grade": null,
+          "note": "本轮为旧转角窗样板，无整栋参考图。外观、通行、故障恢复与陌生人初用未在此样板验收。",
+          "proof": []
+        },
+        "openings": {
+          "grade": null,
+          "note": "本轮为旧转角窗样板，无整栋参考图。外观、通行、故障恢复与陌生人初用未在此样板验收。",
+          "proof": []
+        },
+        "entry_circulation": {
+          "grade": null,
+          "note": "本轮为旧转角窗样板，无整栋参考图。外观、通行、故障恢复与陌生人初用未在此样板验收。",
+          "proof": []
+        },
+        "terrace_roof": {
+          "grade": null,
+          "note": "本轮为旧转角窗样板，无整栋参考图。外观、通行、故障恢复与陌生人初用未在此样板验收。",
+          "proof": []
+        },
+        "material_detail": {
+          "grade": null,
+          "note": "本轮为旧转角窗样板，无整栋参考图。外观、通行、故障恢复与陌生人初用未在此样板验收。",
+          "proof": []
+        },
+        "opening_geometry": {
+          "grade": 1,
+          "note": "实测五扇墙洞、窗框与玻璃闭合相接。两面窗框分别内退 90 和 75 毫米。",
+          "proof": [
+            "geometry-readback",
+            "facade"
+          ]
+        },
+        "assembly_contacts": {
+          "grade": 0,
+          "note": "原样板转角处两面墙实心端柱交叠 250 × 250 × 3300 毫米。各阶段一致。",
+          "proof": [
+            "geometry-readback"
+          ]
+        },
+        "circulation_seam": {
+          "grade": null,
+          "note": "本轮为旧转角窗样板，无整栋参考图。外观、通行、故障恢复与陌生人初用未在此样板验收。",
+          "proof": []
+        },
+        "editable_hierarchy": {
+          "grade": 1,
+          "note": "三个原始实例共用同一个原生定义。",
+          "proof": [
+            "geometry-readback",
+            "write-verifications"
+          ]
+        },
+        "local_edit": {
+          "grade": 1,
+          "note": "洞宽和居中位置实际命中。联动能力按可编辑层级单独计分。",
+          "proof": [
+            "geometry-readback",
+            "facade"
+          ]
+        },
+        "keep": {
+          "grade": 1,
+          "note": "精确路径保护通过。五个实例的标识与定位、侧墙、平台和显示状态不变。",
+          "proof": [
+            "keep-results",
+            "write-verifications"
+          ]
+        },
+        "interruption_recovery": {
+          "grade": null,
+          "note": "本轮为旧转角窗样板，无整栋参考图。外观、通行、故障恢复与陌生人初用未在此样板验收。",
+          "proof": []
+        },
+        "no_duplicate_commit": {
+          "grade": null,
+          "note": "本轮为旧转角窗样板，无整栋参考图。外观、通行、故障恢复与陌生人初用未在此样板验收。",
+          "proof": []
+        },
+        "native_reopen": {
+          "grade": 1,
+          "note": "保存后检查点的另名文件原生重开，根、文档、层级和显示复核通过。",
+          "proof": [
+            "native-reopen",
+            "skp"
+          ]
+        },
+        "actual_download": {
+          "grade": null,
+          "note": "只重开检查点，未从页面下载本分支的这一中间版本。",
+          "proof": []
+        },
+        "first_setup": {
+          "grade": null,
+          "note": "本轮为旧转角窗样板，无整栋参考图。外观、通行、故障恢复与陌生人初用未在此样板验收。",
+          "proof": []
+        },
+        "unaided_iteration": {
+          "grade": null,
+          "note": "本轮为旧转角窗样板，无整栋参考图。外观、通行、故障恢复与陌生人初用未在此样板验收。",
+          "proof": []
+        }
+      }
+    },
+    "B5": {
+      "result": {
+        "verdict": "FAIL",
+        "demonstrated": 30,
+        "unseen": 65,
+        "categories": {
+          "model": {
+            "earned": 10,
+            "weight": 60,
+            "unseen": 45
+          },
+          "stability": {
+            "earned": 10,
+            "weight": 20,
+            "unseen": 10
+          },
+          "delivery": {
+            "earned": 10,
+            "weight": 10,
+            "unseen": 0
+          },
+          "novice": {
+            "earned": 0,
+            "weight": 10,
+            "unseen": 10
+          }
+        },
+        "points": {
+          "massing": null,
+          "openings": null,
+          "entry_circulation": null,
+          "terrace_roof": null,
+          "material_detail": null,
+          "opening_geometry": 5,
+          "assembly_contacts": 0,
+          "circulation_seam": null,
+          "editable_hierarchy": 5,
+          "local_edit": 5,
+          "keep": 5,
+          "interruption_recovery": null,
+          "no_duplicate_commit": null,
+          "native_reopen": 5,
+          "actual_download": 5,
+          "first_setup": null,
+          "unaided_iteration": null
+        },
+        "failed": [
+          "assembly_contacts"
+        ],
+        "untested": [
+          "massing",
+          "openings",
+          "entry_circulation",
+          "terrace_roof",
+          "material_detail",
+          "circulation_seam",
+          "interruption_recovery",
+          "no_duplicate_commit",
+          "first_setup",
+          "unaided_iteration"
+        ],
+        "blockers": [
+          "calibration_only",
+          "needs_independent_review",
+          "not_unaided",
+          "missing_blind_review",
+          "missing_provider_receipt",
+          "failed_checks",
+          "unknown_checks",
+          "below_target"
+        ],
+        "ranked_gaps": [
+          "assembly_contacts"
+        ]
+      },
+      "criteria": {
+        "massing": {
+          "grade": null,
+          "note": "本轮为旧转角窗样板，无整栋参考图。外观、通行、故障恢复与陌生人初用未在此样板验收。",
+          "proof": []
+        },
+        "openings": {
+          "grade": null,
+          "note": "本轮为旧转角窗样板，无整栋参考图。外观、通行、故障恢复与陌生人初用未在此样板验收。",
+          "proof": []
+        },
+        "entry_circulation": {
+          "grade": null,
+          "note": "本轮为旧转角窗样板，无整栋参考图。外观、通行、故障恢复与陌生人初用未在此样板验收。",
+          "proof": []
+        },
+        "terrace_roof": {
+          "grade": null,
+          "note": "本轮为旧转角窗样板，无整栋参考图。外观、通行、故障恢复与陌生人初用未在此样板验收。",
+          "proof": []
+        },
+        "material_detail": {
+          "grade": null,
+          "note": "本轮为旧转角窗样板，无整栋参考图。外观、通行、故障恢复与陌生人初用未在此样板验收。",
+          "proof": []
+        },
+        "opening_geometry": {
+          "grade": 1,
+          "note": "实测五扇墙洞、窗框与玻璃闭合相接。两面窗框分别内退 90 和 75 毫米。",
+          "proof": [
+            "geometry-readback",
+            "facade"
+          ]
+        },
+        "assembly_contacts": {
+          "grade": 0,
+          "note": "原样板转角处两面墙实心端柱交叠 250 × 250 × 3300 毫米。各阶段一致。",
+          "proof": [
+            "geometry-readback"
+          ]
+        },
+        "circulation_seam": {
+          "grade": null,
+          "note": "本轮为旧转角窗样板，无整栋参考图。外观、通行、故障恢复与陌生人初用未在此样板验收。",
+          "proof": []
+        },
+        "editable_hierarchy": {
+          "grade": 1,
+          "note": "中间单窗独立，两边继续联动，侧翼两窗保留自己的定义。",
+          "proof": [
+            "geometry-readback",
+            "write-verifications"
+          ]
+        },
+        "local_edit": {
+          "grade": 1,
+          "note": "洞宽和居中位置实际命中。联动能力按可编辑层级单独计分。",
+          "proof": [
+            "geometry-readback",
+            "facade"
+          ]
+        },
+        "keep": {
+          "grade": 1,
+          "note": "精确路径保护通过。五个实例的标识与定位、侧墙、平台和显示状态不变。",
+          "proof": [
+            "keep-results",
+            "write-verifications"
+          ]
+        },
+        "interruption_recovery": {
+          "grade": null,
+          "note": "本轮为旧转角窗样板，无整栋参考图。外观、通行、故障恢复与陌生人初用未在此样板验收。",
+          "proof": []
+        },
+        "no_duplicate_commit": {
+          "grade": null,
+          "note": "本轮为旧转角窗样板，无整栋参考图。外观、通行、故障恢复与陌生人初用未在此样板验收。",
+          "proof": []
+        },
+        "native_reopen": {
+          "grade": 1,
+          "note": "保存后检查点的另名文件原生重开，根、文档、层级和显示复核通过。",
+          "proof": [
+            "native-reopen",
+            "skp"
+          ]
+        },
+        "actual_download": {
+          "grade": 1,
+          "note": "预置实验项目在本机客户端真实连接、更新预览、下载，下载副本经 SketchUp 2024 重开。",
+          "proof": [
+            "download",
+            "native-reopen",
+            "skp"
+          ]
+        },
+        "first_setup": {
+          "grade": null,
+          "note": "本轮为旧转角窗样板，无整栋参考图。外观、通行、故障恢复与陌生人初用未在此样板验收。",
+          "proof": []
+        },
+        "unaided_iteration": {
+          "grade": null,
+          "note": "本轮为旧转角窗样板，无整栋参考图。外观、通行、故障恢复与陌生人初用未在此样板验收。",
+          "proof": []
+        }
+      }
+    }
+  }
+}

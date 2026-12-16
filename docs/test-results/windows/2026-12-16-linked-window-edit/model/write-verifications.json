@@ -1,0 +1,636 @@
+{
+  "predeclared": {
+    "scope": "Isolated local QA only. Non-provider. No customer file. Predeclared measurements.",
+    "source": "6d403d703ba702865c01e3b069b0ab10e1be67a5f3aeb64b88e144553faafe3c",
+    "root": 19,
+    "project": "window-bay-native",
+    "revision": 3,
+    "only": "FrontWall",
+    "front": [
+      "piece_0",
+      "piece_0_1",
+      "piece_0_2"
+    ],
+    "keep": "WingWall (rotated 90 degrees, 75 mm inset), base, tags, transforms, all IDs of five bay instances",
+    "baseline": "Current host, explicitly edit 3 front widths individually on copy A, from 2200 to 2600 mm centered. Verify linkage. Stop if any uncertainty.",
+    "replacement": "On independent copy B, require exactly 3 confirmed linked front instances and no other occurrence. Set final width 2600 mm with one transaction. Then single center width 1800 mm. Outer pair retains one definition. Other two stay 2200 mm. Compare same native camera.",
+    "checks": "same 3300 high bay, 1650 high opening, unchanged sills and local anchors; native wall/recess/glass; download and native reopen; no new photo likeness grade."
+  },
+  "stages": {
+    "A4": {
+      "params": {
+        "parts": [
+          {
+            "name": "FrontWall",
+            "pieces": [
+              {
+                "kind": "resize_window",
+                "width_mm": 2600,
+                "anchor": "center",
+                "target": "piece_0"
+              }
+            ]
+          }
+        ]
+      },
+      "scope": {
+        "status": "passed",
+        "guard": "deep_exact_paths_v2",
+        "allowed_paths": [
+          [
+            "FrontWall",
+            "piece_0"
+          ]
+        ],
+        "required_deep_keep_paths": [],
+        "allowed_top_level": [
+          "FrontWall"
+        ],
+        "protected_deep_geometry_and_loose_entities": true
+      },
+      "verified": true,
+      "source": "post_commit_owned_root_readback",
+      "checks": [
+        {
+          "check": "transaction_status",
+          "expected": "committed",
+          "actual": "committed"
+        },
+        {
+          "check": "root_persistent_id",
+          "expected": 19,
+          "actual": 19
+        },
+        {
+          "check": "revision",
+          "expected": 4,
+          "actual": 4
+        },
+        {
+          "check": "objects_total",
+          "expected": 3,
+          "actual": 3
+        },
+        {
+          "check": "bounds_mm",
+          "expected": {
+            "min": [
+              200.0,
+              100.0,
+              0.0
+            ],
+            "max": [
+              10200.0,
+              6500.0,
+              3600.0
+            ],
+            "size": [
+              10000.0,
+              6400.0,
+              3600.0
+            ]
+          },
+          "actual": {
+            "min": [
+              200.0,
+              100.0,
+              0.0
+            ],
+            "max": [
+              10200.0,
+              6500.0,
+              3600.0
+            ],
+            "size": [
+              10000.0,
+              6400.0,
+              3600.0
+            ]
+          }
+        }
+      ],
+      "additional_keep": {
+        "armed": false,
+        "passed": null,
+        "paths": []
+      },
+      "checkpoint_sha256": "dcefd4cae7e9f97da346ac759cf5a523b99f92a12e3e152e8087421194c9d120",
+      "source_sha256": "72f3f50c60a6739c49f9818de60b7371ef9934a5a9059a70964758f544869c1d"
+    },
+    "A5": {
+      "params": {
+        "parts": [
+          {
+            "name": "FrontWall",
+            "pieces": [
+              {
+                "kind": "resize_window",
+                "width_mm": 2600,
+                "anchor": "center",
+                "target": "piece_0_1"
+              }
+            ]
+          }
+        ]
+      },
+      "scope": {
+        "status": "passed",
+        "guard": "deep_exact_paths_v2",
+        "allowed_paths": [
+          [
+            "FrontWall",
+            "piece_0_1"
+          ]
+        ],
+        "required_deep_keep_paths": [],
+        "allowed_top_level": [
+          "FrontWall"
+        ],
+        "protected_deep_geometry_and_loose_entities": true
+      },
+      "verified": true,
+      "source": "post_commit_owned_root_readback",
+      "checks": [
+        {
+          "check": "transaction_status",
+          "expected": "committed",
+          "actual": "committed"
+        },
+        {
+          "check": "root_persistent_id",
+          "expected": 19,
+          "actual": 19
+        },
+        {
+          "check": "revision",
+          "expected": 5,
+          "actual": 5
+        },
+        {
+          "check": "objects_total",
+          "expected": 3,
+          "actual": 3
+        },
+        {
+          "check": "bounds_mm",
+          "expected": {
+            "min": [
+              200.0,
+              100.0,
+              0.0
+            ],
+            "max": [
+              10200.0,
+              6500.0,
+              3600.0
+            ],
+            "size": [
+              10000.0,
+              6400.0,
+              3600.0
+            ]
+          },
+          "actual": {
+            "min": [
+              200.0,
+              100.0,
+              0.0
+            ],
+            "max": [
+              10200.0,
+              6500.0,
+              3600.0
+            ],
+            "size": [
+              10000.0,
+              6400.0,
+              3600.0
+            ]
+          }
+        }
+      ],
+      "additional_keep": {
+        "armed": false,
+        "passed": null,
+        "paths": []
+      },
+      "checkpoint_sha256": "0ede9fc24f1dc480f48c979bd69cfc32203d098f593cf931a95afaff181a793d",
+      "source_sha256": "857a6316511bea9eaf9c68d0b2b04874ce930b141b63ae0776a0cbd9557cdf1a"
+    },
+    "A6": {
+      "params": {
+        "parts": [
+          {
+            "name": "FrontWall",
+            "pieces": [
+              {
+                "kind": "resize_window",
+                "width_mm": 2600,
+                "anchor": "center",
+                "target": "piece_0_2"
+              }
+            ]
+          }
+        ]
+      },
+      "scope": {
+        "status": "passed",
+        "guard": "deep_exact_paths_v2",
+        "allowed_paths": [
+          [
+            "FrontWall",
+            "piece_0_2"
+          ]
+        ],
+        "required_deep_keep_paths": [],
+        "allowed_top_level": [
+          "FrontWall"
+        ],
+        "protected_deep_geometry_and_loose_entities": true
+      },
+      "verified": true,
+      "source": "post_commit_owned_root_readback",
+      "checks": [
+        {
+          "check": "transaction_status",
+          "expected": "committed",
+          "actual": "committed"
+        },
+        {
+          "check": "root_persistent_id",
+          "expected": 19,
+          "actual": 19
+        },
+        {
+          "check": "revision",
+          "expected": 6,
+          "actual": 6
+        },
+        {
+          "check": "objects_total",
+          "expected": 3,
+          "actual": 3
+        },
+        {
+          "check": "bounds_mm",
+          "expected": {
+            "min": [
+              200.0,
+              100.0,
+              0.0
+            ],
+            "max": [
+              10200.0,
+              6500.0,
+              3600.0
+            ],
+            "size": [
+              10000.0,
+              6400.0,
+              3600.0
+            ]
+          },
+          "actual": {
+            "min": [
+              200.0,
+              100.0,
+              0.0
+            ],
+            "max": [
+              10200.0,
+              6500.0,
+              3600.0
+            ],
+            "size": [
+              10000.0,
+              6400.0,
+              3600.0
+            ]
+          }
+        }
+      ],
+      "additional_keep": {
+        "armed": false,
+        "passed": null,
+        "paths": []
+      },
+      "checkpoint_sha256": "c7a6fae0288843d8c9ac5a624cf93febee65d10d93c2bd80c491d4f925335453",
+      "source_sha256": "05cabdc02d373395fa601d3d8d04a71f6118fef9e74d93a273d2a24df79c7938"
+    },
+    "B4": {
+      "params": {
+        "parts": [
+          {
+            "name": "FrontWall",
+            "pieces": [
+              {
+                "kind": "resize_window",
+                "width_mm": 2600,
+                "anchor": "center",
+                "target": "piece_0",
+                "linked_targets": [
+                  "piece_0_1",
+                  "piece_0_2"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "scope": {
+        "status": "passed",
+        "guard": "deep_exact_paths_graph_v1",
+        "allowed_paths": [
+          [
+            "FrontWall",
+            "piece_0"
+          ],
+          [
+            "FrontWall",
+            "piece_0_1"
+          ],
+          [
+            "FrontWall",
+            "piece_0_2"
+          ]
+        ],
+        "allowed_creation_paths": [],
+        "allowed_top_level": [
+          "FrontWall"
+        ],
+        "required_deep_keep_paths": [],
+        "protected_deep_geometry_and_loose_entities": true,
+        "shared_definition_proofs": [
+          {
+            "contract": "all_document_definition_occurrences_v1",
+            "target_definition": "WindowBay_FrontWall_piece_0",
+            "occurrences": [
+              {
+                "root_pid": 19,
+                "path": [
+                  "FrontWall",
+                  "piece_0"
+                ],
+                "pid": 751,
+                "locked": false
+              },
+              {
+                "root_pid": 19,
+                "path": [
+                  "FrontWall",
+                  "piece_0_1"
+                ],
+                "pid": 752,
+                "locked": false
+              },
+              {
+                "root_pid": 19,
+                "path": [
+                  "FrontWall",
+                  "piece_0_2"
+                ],
+                "pid": 753,
+                "locked": false
+              }
+            ]
+          }
+        ]
+      },
+      "verified": true,
+      "source": "post_commit_owned_root_readback",
+      "checks": [
+        {
+          "check": "transaction_status",
+          "expected": "committed",
+          "actual": "committed"
+        },
+        {
+          "check": "root_persistent_id",
+          "expected": 19,
+          "actual": 19
+        },
+        {
+          "check": "revision",
+          "expected": 4,
+          "actual": 4
+        },
+        {
+          "check": "objects_total",
+          "expected": 3,
+          "actual": 3
+        },
+        {
+          "check": "bounds_mm",
+          "expected": {
+            "min": [
+              200.0,
+              100.0,
+              0.0
+            ],
+            "max": [
+              10200.0,
+              6500.0,
+              3600.0
+            ],
+            "size": [
+              10000.0,
+              6400.0,
+              3600.0
+            ]
+          },
+          "actual": {
+            "min": [
+              200.0,
+              100.0,
+              0.0
+            ],
+            "max": [
+              10200.0,
+              6500.0,
+              3600.0
+            ],
+            "size": [
+              10000.0,
+              6400.0,
+              3600.0
+            ]
+          }
+        }
+      ],
+      "additional_keep": {
+        "armed": false,
+        "passed": null,
+        "paths": []
+      },
+      "checkpoint_sha256": "5f270f32f54eda55da4b0adc5768ebb43bd357fc1e5e5da94ef9f54133850172",
+      "source_sha256": "0e52a0369b5d2f3c472ee94a7d19b83f336a9930e2726273c54899dffa00a636"
+    },
+    "B5": {
+      "params": {
+        "parts": [
+          {
+            "name": "FrontWall",
+            "pieces": [
+              {
+                "kind": "resize_window",
+                "width_mm": 1800,
+                "anchor": "center",
+                "target": "piece_0_1"
+              }
+            ]
+          }
+        ]
+      },
+      "scope": {
+        "status": "passed",
+        "guard": "deep_exact_paths_v2",
+        "allowed_paths": [
+          [
+            "FrontWall",
+            "piece_0_1"
+          ]
+        ],
+        "required_deep_keep_paths": [],
+        "allowed_top_level": [
+          "FrontWall"
+        ],
+        "protected_deep_geometry_and_loose_entities": true
+      },
+      "verified": true,
+      "source": "post_commit_owned_root_readback",
+      "checks": [
+        {
+          "check": "transaction_status",
+          "expected": "committed",
+          "actual": "committed"
+        },
+        {
+          "check": "root_persistent_id",
+          "expected": 19,
+          "actual": 19
+        },
+        {
+          "check": "revision",
+          "expected": 5,
+          "actual": 5
+        },
+        {
+          "check": "objects_total",
+          "expected": 3,
+          "actual": 3
+        },
+        {
+          "check": "bounds_mm",
+          "expected": {
+            "min": [
+              200.0,
+              100.0,
+              0.0
+            ],
+            "max": [
+              10200.0,
+              6500.0,
+              3600.0
+            ],
+            "size": [
+              10000.0,
+              6400.0,
+              3600.0
+            ]
+          },
+          "actual": {
+            "min": [
+              200.0,
+              100.0,
+              0.0
+            ],
+            "max": [
+              10200.0,
+              6500.0,
+              3600.0
+            ],
+            "size": [
+              10000.0,
+              6400.0,
+              3600.0
+            ]
+          }
+        }
+      ],
+      "additional_keep": {
+        "armed": false,
+        "passed": null,
+        "paths": []
+      },
+      "checkpoint_sha256": "89d912add7d557f9ff77648c8acdf564d021d6771d3da6ec6f57b694af01f768",
+      "source_sha256": "63de3233cb5a7a2cf6575dd52014d1101edde066f8db9de5460eccd1750da3d9"
+    }
+  },
+  "rejections": [
+    {
+      "targets": [
+        "piece_0",
+        "piece_0_1"
+      ],
+      "result": "Require the complete measured set of distinct linked windows. Preserve other bays."
+    },
+    {
+      "targets": [
+        "piece_0",
+        "piece_0_2",
+        "piece_0_2"
+      ],
+      "result": "List each linked window exactly once."
+    }
+  ],
+  "native_document_check": {
+    "incomplete": "Shared definition occurrence lacks exact approval: FrontWall/piece_0_2",
+    "complete": {
+      "status": "passed",
+      "guard": "deep_exact_paths_graph_v1",
+      "allowed_paths": [
+        [
+          "FrontWall",
+          "piece_0"
+        ],
+        [
+          "FrontWall",
+          "piece_0_2"
+        ]
+      ],
+      "allowed_creation_paths": [],
+      "allowed_top_level": [
+        "FrontWall"
+      ],
+      "required_deep_keep_paths": [],
+      "protected_deep_geometry_and_loose_entities": true,
+      "shared_definition_proofs": [
+        {
+          "contract": "all_document_definition_occurrences_v1",
+          "target_definition": "WindowBay_FrontWall_piece_0",
+          "occurrences": [
+            {
+              "root_pid": 19,
+              "path": [
+                "FrontWall",
+                "piece_0"
+              ],
+              "pid": 751,
+              "locked": false
+            },
+            {
+              "root_pid": 19,
+              "path": [
+                "FrontWall",
+                "piece_0_2"
+              ],
+              "pid": 753,
+              "locked": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "Deep exact scope and post-save fingerprints. No extra KEEP list. Document check on downloaded copy is read-only."
+}

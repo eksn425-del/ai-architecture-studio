@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "test_id": "2026-12-16-linked-window-edit",
+  "status": "PARTIAL",
+  "base_commit": "c769e1519091a9dd3a37a32a54b6faef2a4d314a",
+  "candidate_commit": "1d63b0e58b39cdbe00d74d8fbed6e7c881ce81f3",
+  "geometry_committed": true,
+  "source_case": "Native r3 from 2026-11-14-oss-window-bay, SHA256 6d403d703ba702865c01e3b069b0ab10e1be67a5f3aeb64b88e144553faafe3c. No image inference or user asset.",
+  "model": {
+    "actual": "NOT_RUN (engineer-chosen widths, local SDK fixtures only)",
+    "runtime": "K Studio SUHarnessTools / ProjectRuby / paired SketchUp connector",
+    "reasoning_effort": null
+  },
+  "root_pid": 19,
+  "revision": 5,
+  "environment": {
+    "os": "Windows",
+    "sketchup": "24.0.484",
+    "profile": "isolated development copy",
+    "new_install": false
+  },
+  "qa": {
+    "scoped_write": "PASS",
+    "linked_changes": "PASS",
+    "single_exception": "PASS",
+    "corner_wall_contact": "FAIL",
+    "visual_match": "NOT_RUN",
+    "novice": "NOT_RUN",
+    "download_and_reopen": "PASS",
+    "overall_quality_gate": "FAIL"
+  }
+}
