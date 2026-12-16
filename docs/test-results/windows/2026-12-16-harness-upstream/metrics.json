@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "elapsed_ms": null,
+  "tool_call_count": null,
+  "failed_tool_calls": null,
+  "committed_writes": 1,
+  "full_root_rebuilds": 0,
+  "targeted_corrections": 1,
+  "count_scope": "One typed return wall write. Full RPC count and elapsed time were not instrumented. In the separate bridge fixtures each SDK made one successful SU read with two loopback responses.",
+  "geometry_metrics": {
+    "wall_overlap_mm3_before": 206250000,
+    "wall_overlap_mm3_after": 0,
+    "contact_mm2": 825000,
+    "aligned_windows": 5,
+    "unchanged_frame_and_glass_extents": 5
+  },
+  "input_tokens": null,
+  "output_tokens": null,
+  "token_source": "No external provider request. Simulated usage not counted; earlier unknown usage untouched.",
+  "external_inference_calls": 0,
+  "incremental_inference_cost_cny": 0
+}

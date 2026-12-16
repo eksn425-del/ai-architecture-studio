@@ -1,0 +1,315 @@
+{
+  "sdk_and_separate_su_readback": {
+    "bridge02": {
+      "source": "synthetic loopback chat completion + official DSH SDK + live SketchUp 2024 read-only diagnostic",
+      "node_manifest": "0.2.1-rc.5",
+      "requests": 2,
+      "calls": [
+        {
+          "kind": "window_joint",
+          "paths": [
+            [
+              "FrontWall",
+              "piece_0_2"
+            ],
+            [
+              "WingWall",
+              "piece_0"
+            ]
+          ],
+          "status": "ALIGNED",
+          "root_pid": 19,
+          "revision": 4,
+          "relation": "butt_contact",
+          "wall_overlap_mm3": 0,
+          "contact_mm2": 825000.0
+        }
+      ],
+      "unchanged": true,
+      "writer_exposed": false,
+      "provider_inference": false,
+      "registry": [
+        "create_goal",
+        "get_goal",
+        "interrupt_agent",
+        "list_agents",
+        "send_message",
+        "sketchup_inspect_part",
+        "sketchup_model_state",
+        "sketchup_view",
+        "skill",
+        "subagent",
+        "subagent_fork",
+        "todo_write",
+        "update_goal",
+        "web_fetch",
+        "web_search"
+      ],
+      "wire": [
+        "create_goal",
+        "get_goal",
+        "interrupt_agent",
+        "list_agents",
+        "send_message",
+        "sketchup_inspect_part",
+        "sketchup_model_state",
+        "sketchup_view",
+        "skill",
+        "subagent",
+        "subagent_fork",
+        "todo_write",
+        "update_goal",
+        "web_fetch",
+        "web_search"
+      ]
+    },
+    "bridge03b": {
+      "source": "synthetic loopback chat completion + official DSH SDK + live SketchUp 2024 read-only diagnostic",
+      "node_manifest": "0.3.0-rc.2",
+      "requests": 2,
+      "calls": [
+        {
+          "kind": "window_joint",
+          "paths": [
+            [
+              "FrontWall",
+              "piece_0_2"
+            ],
+            [
+              "WingWall",
+              "piece_0"
+            ]
+          ],
+          "status": "ALIGNED",
+          "root_pid": 19,
+          "revision": 4,
+          "relation": "butt_contact",
+          "wall_overlap_mm3": 0,
+          "contact_mm2": 825000.0
+        }
+      ],
+      "unchanged": true,
+      "writer_exposed": false,
+      "provider_inference": false,
+      "registry": [
+        "create_goal",
+        "get_goal",
+        "list_agents",
+        "send_message",
+        "sketchup_inspect_part",
+        "sketchup_model_state",
+        "sketchup_view",
+        "skill",
+        "subagent",
+        "subagent_fork",
+        "todo_write",
+        "update_goal",
+        "wait_agent",
+        "web_fetch",
+        "web_search"
+      ],
+      "wire": [
+        "create_goal",
+        "get_goal",
+        "list_agents",
+        "send_message",
+        "sketchup_inspect_part",
+        "sketchup_model_state",
+        "sketchup_view",
+        "skill",
+        "subagent",
+        "subagent_fork",
+        "todo_write",
+        "update_goal",
+        "wait_agent",
+        "web_fetch"
+      ]
+    }
+  },
+  "source_app_loopback": {
+    "transport-baseline": {
+      "boot1": {
+        "app": "ready",
+        "personal_desktop": true,
+        "installed_commit": "local-a7349e77fb5a",
+        "native_agent_available": false,
+        "credential_storage": "windows-dpapi",
+        "credential_restore_error": false,
+        "sketchup_configured": true,
+        "runtime": "local"
+      },
+      "boot2": {
+        "app": "ready",
+        "personal_desktop": true,
+        "installed_commit": "local-a7349e77fb5a",
+        "native_agent_available": false,
+        "credential_storage": "windows-dpapi",
+        "credential_restore_error": false,
+        "sketchup_configured": true,
+        "runtime": "local"
+      },
+      "no_provider_keys": true,
+      "inference_called": false,
+      "node_package": "0.2.1-rc.5",
+      "joint_prompt_and_contract": true,
+      "tool_names": [
+        "sketchup_apply_parts",
+        "sketchup_inspect_part",
+        "sketchup_measure_level_joint",
+        "sketchup_model_state",
+        "sketchup_view"
+      ],
+      "prompt_features": {
+        "folded_flight": true,
+        "level_base": true,
+        "stair_rails": true,
+        "stair_guard": true,
+        "上行方向": true,
+        "glazed_door": true,
+        "door_set": true,
+        "resize_window": true,
+        "linked_targets": true,
+        "mullions": true,
+        "stair_flight": true,
+        "窗内另有分格": true,
+        "只改一扇矩形窗": true,
+        "逐扇施工会拆散组件": true
+      },
+      "sketchup_inspect_part.joint_with": true,
+      "sketchup_inspect_part.stair_rails": true,
+      "sketchup_view.focus_path": true,
+      "sketchup_inspect_part.door_set": true,
+      "sketchup_inspect_part.offset": true,
+      "schema_checked": true,
+      "panel_run": true,
+      "full_official_sdk_loopback": true
+    },
+    "transport-rc": {
+      "boot1": {
+        "app": "ready",
+        "personal_desktop": true,
+        "installed_commit": "local-a7349e77fb5a",
+        "native_agent_available": false,
+        "credential_storage": "windows-dpapi",
+        "credential_restore_error": false,
+        "sketchup_configured": true,
+        "runtime": "local"
+      },
+      "boot2": {
+        "app": "ready",
+        "personal_desktop": true,
+        "installed_commit": "local-a7349e77fb5a",
+        "native_agent_available": false,
+        "credential_storage": "windows-dpapi",
+        "credential_restore_error": false,
+        "sketchup_configured": true,
+        "runtime": "local"
+      },
+      "no_provider_keys": true,
+      "inference_called": false,
+      "node_package": "0.3.0-rc.2",
+      "joint_prompt_and_contract": true,
+      "tool_names": [
+        "sketchup_apply_parts",
+        "sketchup_inspect_part",
+        "sketchup_measure_level_joint",
+        "sketchup_model_state",
+        "sketchup_view"
+      ],
+      "prompt_features": {
+        "folded_flight": true,
+        "level_base": true,
+        "stair_rails": true,
+        "stair_guard": true,
+        "上行方向": true,
+        "glazed_door": true,
+        "door_set": true,
+        "resize_window": true,
+        "linked_targets": true,
+        "mullions": true,
+        "stair_flight": true,
+        "窗内另有分格": true,
+        "只改一扇矩形窗": true,
+        "逐扇施工会拆散组件": true
+      },
+      "sketchup_inspect_part.joint_with": true,
+      "sketchup_inspect_part.stair_rails": true,
+      "sketchup_view.focus_path": true,
+      "sketchup_inspect_part.door_set": true,
+      "sketchup_inspect_part.offset": true,
+      "schema_checked": true,
+      "panel_run": true,
+      "full_official_sdk_loopback": true
+    }
+  },
+  "webview_checks": [
+    {
+      "rc": false,
+      "hidden_test": true,
+      "webview_loaded": true,
+      "verified_resources": true,
+      "paths": {
+        "/": 200,
+        "/static/studio.js": 200,
+        "/api/status": 200,
+        "/api/projects": 200
+      },
+      "seconds": 2.31,
+      "profile_on_E": true
+    },
+    {
+      "rc": true,
+      "hidden_test": true,
+      "webview_loaded": true,
+      "verified_resources": true,
+      "paths": {
+        "/": 200,
+        "/static/studio.js": 200,
+        "/api/status": 200,
+        "/api/projects": 200
+      },
+      "seconds": 2.12,
+      "profile_on_E": true
+    },
+    {
+      "rc": false,
+      "hidden_test": true,
+      "webview_loaded": true,
+      "verified_resources": true,
+      "paths": {
+        "/": 200,
+        "/static/studio.js": 200,
+        "/api/projects": 200,
+        "/api/status": 200
+      },
+      "seconds": 2.09,
+      "profile_on_E": true
+    },
+    {
+      "rc": true,
+      "hidden_test": true,
+      "webview_loaded": true,
+      "verified_resources": true,
+      "paths": {
+        "/": 200,
+        "/static/studio.js": 200,
+        "/api/projects": 200,
+        "/api/status": 200
+      },
+      "seconds": 2.03,
+      "profile_on_E": true
+    }
+  ],
+  "startup_timing_scope": "WebView only. Does not include runtime hash checks or Python startup.",
+  "candidate_source_sha256": "a7349e77fb5a7c0223fac8eab412d57ffe0c6589d587e7553b2fbfb753af2a4d",
+  "node_locks": "packaging/harness-lab/package-lock.json",
+  "node_rc_sha512": "BJ0uIr5IzKTt3ngON6wwzl1SNTTmU4PMFmPO3lpaxOGgfk7Mrk765Xie+Wptmm7lK9wWVs004+iVaTmuPkAM/A==",
+  "astra_wire_fixture": {
+    "local_only": true,
+    "high": true,
+    "synthetic_png": true,
+    "responses": true,
+    "real_openai_inference": false,
+    "real_bai_inference": false
+  }
+}

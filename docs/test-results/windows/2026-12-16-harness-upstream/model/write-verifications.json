@@ -1,0 +1,362 @@
+{
+  "verification": {
+    "schema_version": 1,
+    "verified": true,
+    "source": "post_commit_owned_root_readback",
+    "checks": [
+      {
+        "check": "transaction_status",
+        "expected": "committed",
+        "actual": "committed"
+      },
+      {
+        "check": "root_persistent_id",
+        "expected": 19,
+        "actual": 19
+      },
+      {
+        "check": "revision",
+        "expected": 4,
+        "actual": 4
+      },
+      {
+        "check": "objects_total",
+        "expected": 3,
+        "actual": 3
+      },
+      {
+        "check": "bounds_mm",
+        "expected": {
+          "min": [
+            200.0,
+            100.0,
+            0.0
+          ],
+          "max": [
+            10200.0,
+            6500.0,
+            3600.0
+          ],
+          "size": [
+            10000.0,
+            6400.0,
+            3600.0
+          ]
+        },
+        "actual": {
+          "min": [
+            200.0,
+            100.0,
+            0.0
+          ],
+          "max": [
+            10200.0,
+            6500.0,
+            3600.0
+          ],
+          "size": [
+            10000.0,
+            6400.0,
+            3600.0
+          ]
+        }
+      }
+    ],
+    "direct_part_readback": [
+      {
+        "name": "FrontWall",
+        "bounds_mm": {
+          "min": [
+            200.0,
+            100.0,
+            300.0
+          ],
+          "max": [
+            9800.0,
+            350.0,
+            3600.0
+          ],
+          "size": [
+            9600.0,
+            250.0,
+            3300.0
+          ]
+        }
+      },
+      {
+        "name": "Landing",
+        "bounds_mm": {
+          "min": [
+            200.0,
+            100.0,
+            0.0
+          ],
+          "max": [
+            10200.0,
+            1400.0,
+            300.0
+          ],
+          "size": [
+            10000.0,
+            1300.0,
+            300.0
+          ]
+        }
+      },
+      {
+        "name": "WingWall",
+        "bounds_mm": {
+          "min": [
+            9550.0,
+            350.0,
+            300.0
+          ],
+          "max": [
+            9800.0,
+            6500.0,
+            3600.0
+          ],
+          "size": [
+            250.0,
+            6150.0,
+            3300.0
+          ]
+        }
+      }
+    ]
+  },
+  "allowed": {
+    "status": "passed",
+    "guard": "deep_exact_paths_v2",
+    "allowed_paths": [
+      [
+        "WingWall"
+      ]
+    ],
+    "required_deep_keep_paths": [],
+    "allowed_top_level": [
+      "WingWall"
+    ],
+    "protected_deep_geometry_and_loose_entities": true
+  },
+  "keep_guard": {
+    "armed": false,
+    "passed": null,
+    "paths": []
+  },
+  "direct_groups_before": {
+    "FrontWall": {
+      "pid": 21,
+      "geometry_material_sha256": "b5a08e1cdf6b7d21745e7e8f0e5ffbb13e92c86477f51e0fc14f948a2a29d368",
+      "local_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Landing": {
+      "pid": 160,
+      "geometry_material_sha256": "684897c7214aaabe3309695b1ade6fb63c28747f866e9788e83fd31df49ae86c",
+      "local_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "WingWall": {
+      "pid": 339,
+      "geometry_material_sha256": "6ac3ccdd431b935ab26735547ce12f88ff11c2fec46dbc0e41f52ed855a84678",
+      "local_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    }
+  },
+  "direct_groups_after": {
+    "FrontWall": {
+      "pid": 21,
+      "geometry_material_sha256": "b5a08e1cdf6b7d21745e7e8f0e5ffbb13e92c86477f51e0fc14f948a2a29d368",
+      "local_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "Landing": {
+      "pid": 160,
+      "geometry_material_sha256": "684897c7214aaabe3309695b1ade6fb63c28747f866e9788e83fd31df49ae86c",
+      "local_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    },
+    "WingWall": {
+      "pid": 339,
+      "geometry_material_sha256": "d1c28d20e6d18be159cf8e307a071fabc5d01afabeb01bdd3341065e03088442",
+      "local_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden": false,
+      "tag": {
+        "name": "Layer0",
+        "visible": true
+      }
+    }
+  },
+  "request": {
+    "parts": [
+      {
+        "name": "WingWall",
+        "pieces": [
+          {
+            "kind": "window_bay",
+            "origin": [
+              9800,
+              100,
+              300
+            ],
+            "size": [
+              3200,
+              250,
+              3300
+            ],
+            "opening": [
+              500,
+              800,
+              2200,
+              1650
+            ],
+            "frame_width_mm": 60,
+            "frame_depth_mm": 95,
+            "glass_thickness_mm": 12,
+            "recess_mm": 75,
+            "color": [
+              179,
+              126,
+              98
+            ],
+            "rotation_deg": 90,
+            "repeat": 2,
+            "step": [
+              0,
+              3200,
+              0
+            ],
+            "return_start_mm": 250.0
+          }
+        ]
+      }
+    ]
+  },
+  "negative_control": {
+    "error": "Overlapping window walls FrontWall[0] occurrence 2 and WingWall[0] occurrence 0. Bring the return to the near face. Keep openings fixed. Diagnostic: {'status': 'MISALIGNED', 'wall_overlap_mm3': 206250000.0, 'relation': 'overlap', 'proposed_return_only': {'trim_end': 'start', 'trim_mm': 250, 'shift_local_x_mm': 250, 'new_width_mm': 2950, 'new_opening_offset_mm': 250}}"
+  },
+  "written_by": "K Studio controlled typed tool. The geometry request was set by an engineer."
+}

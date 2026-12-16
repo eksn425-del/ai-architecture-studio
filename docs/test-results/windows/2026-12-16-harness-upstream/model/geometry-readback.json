@@ -1,0 +1,1714 @@
+{
+  "precision": "Stock orthogonal walls; host bounds to 0.1 mm, aperture loops to 0.01 mm. World comparison also uses actual native face triangles.",
+  "control": {
+    "rev": 3,
+    "skp_sha256": "6d403d703ba702865c01e3b069b0ab10e1be67a5f3aeb64b88e144553faafe3c",
+    "version": "24.0.484",
+    "before": {
+      "root_geometry_material_sha256": "e7349840ae4b5291d1d51d9d8f75ff9c0f907f413b9d102831a0bfccd2dfcceb",
+      "document_geometry_material_sha256": "1dcc33180c860c52d3449dcb308ddb8cf19eb8b1c1022c339d79329badbdfc63",
+      "presentation_sha256": "e13f785fa5ad8de3781caad71345c09c0bb98cb54219201a05617856e7ad6b60"
+    },
+    "after": {
+      "root_geometry_material_sha256": "e7349840ae4b5291d1d51d9d8f75ff9c0f907f413b9d102831a0bfccd2dfcceb",
+      "document_geometry_material_sha256": "1dcc33180c860c52d3449dcb308ddb8cf19eb8b1c1022c339d79329badbdfc63",
+      "presentation_sha256": "e13f785fa5ad8de3781caad71345c09c0bb98cb54219201a05617856e7ad6b60"
+    },
+    "single": [
+      {
+        "status": "ALIGNED",
+        "panes": 1,
+        "mullions": [],
+        "transoms": [],
+        "opening_width_mm": 2200.0,
+        "frame_in_wall_mm": 90.0,
+        "glass_in_frame_mm": 41.5,
+        "path": [
+          "FrontWall",
+          "piece_0_2"
+        ],
+        "root_pid": 19,
+        "revision": 3
+      },
+      {
+        "status": "ALIGNED",
+        "panes": 1,
+        "mullions": [],
+        "transoms": [],
+        "opening_width_mm": 2200.0,
+        "frame_in_wall_mm": 75.0,
+        "glass_in_frame_mm": 41.5,
+        "path": [
+          "WingWall",
+          "piece_0"
+        ],
+        "root_pid": 19,
+        "revision": 3
+      }
+    ],
+    "joint": {
+      "kind": "window_joint",
+      "paths": [
+        [
+          "FrontWall",
+          "piece_0_2"
+        ],
+        [
+          "WingWall",
+          "piece_0"
+        ]
+      ],
+      "status": "MISALIGNED",
+      "root_pid": 19,
+      "revision": 3,
+      "wall_overlap_mm3": 206250000.0,
+      "relation": "overlap",
+      "proposed_return_only": {
+        "trim_end": "start",
+        "trim_mm": 250.0,
+        "shift_local_x_mm": 250.0,
+        "new_width_mm": 2950.0,
+        "new_opening_offset_mm": 250.0
+      },
+      "shared_return": true
+    },
+    "quality": "FAIL",
+    "separation_control": {
+      "kind": "window_joint",
+      "paths": [
+        [
+          "FrontWall",
+          "piece_0"
+        ],
+        [
+          "WingWall",
+          "piece_0"
+        ]
+      ],
+      "status": "MISALIGNED",
+      "root_pid": 19,
+      "revision": 3,
+      "relation": "gap",
+      "gap_mm": 6150.0
+    },
+    "unresolved_after_other_probe": 2
+  },
+  "before": {
+    "joint": {
+      "kind": "window_joint",
+      "paths": [
+        [
+          "FrontWall",
+          "piece_0_2"
+        ],
+        [
+          "WingWall",
+          "piece_0"
+        ]
+      ],
+      "status": "MISALIGNED",
+      "root_pid": 19,
+      "revision": 3,
+      "wall_overlap_mm3": 206250000.0,
+      "relation": "overlap",
+      "proposed_return_only": {
+        "trim_end": "start",
+        "trim_mm": 250.0,
+        "shift_local_x_mm": 250.0,
+        "new_width_mm": 2950.0,
+        "new_opening_offset_mm": 250.0
+      },
+      "shared_return": true
+    },
+    "bays": [
+      {
+        "path": [
+          "FrontWall",
+          "piece_0"
+        ],
+        "pid": 751,
+        "definition_pid": 618,
+        "members": 3,
+        "check": {
+          "status": "ALIGNED",
+          "panes": 1,
+          "mullions": [],
+          "transoms": [],
+          "opening_width_mm": 2200.0,
+          "frame_in_wall_mm": 90.0,
+          "glass_in_frame_mm": 41.5,
+          "path": [
+            "FrontWall",
+            "piece_0"
+          ],
+          "root_pid": 19,
+          "revision": 3
+        },
+        "origin_world_mm": [
+          200.0,
+          100.0,
+          300.0
+        ],
+        "axes": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "wall_loops": [
+          {
+            "min_mm": [
+              500.0,
+              0.0,
+              800.0
+            ],
+            "max_mm": [
+              2700.0,
+              0.0,
+              2450.0
+            ]
+          },
+          {
+            "min_mm": [
+              500.0,
+              250.0,
+              800.0
+            ],
+            "max_mm": [
+              2700.0,
+              250.0,
+              2450.0
+            ]
+          }
+        ]
+      },
+      {
+        "path": [
+          "FrontWall",
+          "piece_0_1"
+        ],
+        "pid": 752,
+        "definition_pid": 618,
+        "members": 3,
+        "check": {
+          "status": "ALIGNED",
+          "panes": 1,
+          "mullions": [],
+          "transoms": [],
+          "opening_width_mm": 2200.0,
+          "frame_in_wall_mm": 90.0,
+          "glass_in_frame_mm": 41.5,
+          "path": [
+            "FrontWall",
+            "piece_0_1"
+          ],
+          "root_pid": 19,
+          "revision": 3
+        },
+        "origin_world_mm": [
+          3400.0,
+          100.0,
+          300.0
+        ],
+        "axes": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "wall_loops": [
+          {
+            "min_mm": [
+              500.0,
+              0.0,
+              800.0
+            ],
+            "max_mm": [
+              2700.0,
+              0.0,
+              2450.0
+            ]
+          },
+          {
+            "min_mm": [
+              500.0,
+              250.0,
+              800.0
+            ],
+            "max_mm": [
+              2700.0,
+              250.0,
+              2450.0
+            ]
+          }
+        ]
+      },
+      {
+        "path": [
+          "FrontWall",
+          "piece_0_2"
+        ],
+        "pid": 753,
+        "definition_pid": 618,
+        "members": 3,
+        "check": {
+          "status": "ALIGNED",
+          "panes": 1,
+          "mullions": [],
+          "transoms": [],
+          "opening_width_mm": 2200.0,
+          "frame_in_wall_mm": 90.0,
+          "glass_in_frame_mm": 41.5,
+          "path": [
+            "FrontWall",
+            "piece_0_2"
+          ],
+          "root_pid": 19,
+          "revision": 3
+        },
+        "origin_world_mm": [
+          6600.0,
+          100.0,
+          300.0
+        ],
+        "axes": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "wall_loops": [
+          {
+            "min_mm": [
+              500.0,
+              0.0,
+              800.0
+            ],
+            "max_mm": [
+              2700.0,
+              0.0,
+              2450.0
+            ]
+          },
+          {
+            "min_mm": [
+              500.0,
+              250.0,
+              800.0
+            ],
+            "max_mm": [
+              2700.0,
+              250.0,
+              2450.0
+            ]
+          }
+        ]
+      },
+      {
+        "path": [
+          "WingWall",
+          "piece_0"
+        ],
+        "pid": 887,
+        "definition_pid": 754,
+        "members": 2,
+        "check": {
+          "status": "ALIGNED",
+          "panes": 1,
+          "mullions": [],
+          "transoms": [],
+          "opening_width_mm": 2200.0,
+          "frame_in_wall_mm": 75.0,
+          "glass_in_frame_mm": 41.5,
+          "path": [
+            "WingWall",
+            "piece_0"
+          ],
+          "root_pid": 19,
+          "revision": 3
+        },
+        "origin_world_mm": [
+          9800.0,
+          100.0,
+          300.0
+        ],
+        "axes": [
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "wall_loops": [
+          {
+            "min_mm": [
+              500.0,
+              0.0,
+              800.0
+            ],
+            "max_mm": [
+              2700.0,
+              0.0,
+              2450.0
+            ]
+          },
+          {
+            "min_mm": [
+              500.0,
+              250.0,
+              800.0
+            ],
+            "max_mm": [
+              2700.0,
+              250.0,
+              2450.0
+            ]
+          }
+        ]
+      },
+      {
+        "path": [
+          "WingWall",
+          "piece_0_1"
+        ],
+        "pid": 888,
+        "definition_pid": 754,
+        "members": 2,
+        "check": {
+          "status": "ALIGNED",
+          "panes": 1,
+          "mullions": [],
+          "transoms": [],
+          "opening_width_mm": 2200.0,
+          "frame_in_wall_mm": 75.0,
+          "glass_in_frame_mm": 41.5,
+          "path": [
+            "WingWall",
+            "piece_0_1"
+          ],
+          "root_pid": 19,
+          "revision": 3
+        },
+        "origin_world_mm": [
+          9800.0,
+          3300.0,
+          300.0
+        ],
+        "axes": [
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "wall_loops": [
+          {
+            "min_mm": [
+              500.0,
+              0.0,
+              800.0
+            ],
+            "max_mm": [
+              2700.0,
+              0.0,
+              2450.0
+            ]
+          },
+          {
+            "min_mm": [
+              500.0,
+              250.0,
+              800.0
+            ],
+            "max_mm": [
+              2700.0,
+              250.0,
+              2450.0
+            ]
+          }
+        ]
+      }
+    ],
+    "faces": [
+      {
+        "path": [
+          "FrontWall",
+          "piece_0",
+          "Frame"
+        ],
+        "min_mm": [
+          700.0,
+          190.0,
+          1100.0
+        ],
+        "max_mm": [
+          2900.0,
+          285.0,
+          2750.0
+        ],
+        "nfaces": 10,
+        "unique_rgba": [
+          [
+            52,
+            57,
+            61,
+            1.0
+          ]
+        ],
+        "world_triangles_sha256": "15c9f5feabae330a37bc137117f7246a5c9e0eacbf62efe272858104b1cad836"
+      },
+      {
+        "path": [
+          "FrontWall",
+          "piece_0",
+          "Glass"
+        ],
+        "min_mm": [
+          760.0,
+          231.5,
+          1160.0
+        ],
+        "max_mm": [
+          2840.0,
+          243.5,
+          2690.0
+        ],
+        "nfaces": 6,
+        "unique_rgba": [
+          [
+            146,
+            182,
+            195,
+            0.45
+          ]
+        ],
+        "world_triangles_sha256": "2ed6cfff0089d0c42e0798bf3a088b8dd18db60fb11ba0af1ac4430ef288fe47"
+      },
+      {
+        "path": [
+          "FrontWall",
+          "piece_0",
+          "Wall"
+        ],
+        "min_mm": [
+          200.0,
+          100.0,
+          300.0
+        ],
+        "max_mm": [
+          3400.0,
+          350.0,
+          3600.0
+        ],
+        "nfaces": 10,
+        "unique_rgba": [
+          [
+            179,
+            126,
+            98,
+            1.0
+          ]
+        ],
+        "world_triangles_sha256": "96e16a65d569f621fa880863c3c4a6a6dcee07040680f2e8c4911e6665b969a1"
+      },
+      {
+        "path": [
+          "FrontWall",
+          "piece_0_1",
+          "Frame"
+        ],
+        "min_mm": [
+          3900.0,
+          190.0,
+          1100.0
+        ],
+        "max_mm": [
+          6100.0,
+          285.0,
+          2750.0
+        ],
+        "nfaces": 10,
+        "unique_rgba": [
+          [
+            52,
+            57,
+            61,
+            1.0
+          ]
+        ],
+        "world_triangles_sha256": "b2ceb6e90bda0bd4c767f8c2efbf14990414c85d4f330b06804c3da0466090e2"
+      },
+      {
+        "path": [
+          "FrontWall",
+          "piece_0_1",
+          "Glass"
+        ],
+        "min_mm": [
+          3960.0,
+          231.5,
+          1160.0
+        ],
+        "max_mm": [
+          6040.0,
+          243.5,
+          2690.0
+        ],
+        "nfaces": 6,
+        "unique_rgba": [
+          [
+            146,
+            182,
+            195,
+            0.45
+          ]
+        ],
+        "world_triangles_sha256": "e6c7980054429bdfbbf015d6e763c828941d972102206a128ac0237b366d73fe"
+      },
+      {
+        "path": [
+          "FrontWall",
+          "piece_0_1",
+          "Wall"
+        ],
+        "min_mm": [
+          3400.0,
+          100.0,
+          300.0
+        ],
+        "max_mm": [
+          6600.0,
+          350.0,
+          3600.0
+        ],
+        "nfaces": 10,
+        "unique_rgba": [
+          [
+            179,
+            126,
+            98,
+            1.0
+          ]
+        ],
+        "world_triangles_sha256": "e7e287add10997db5ffbfe021352520c9c723ca961093a2c23a93d3827543b98"
+      },
+      {
+        "path": [
+          "FrontWall",
+          "piece_0_2",
+          "Frame"
+        ],
+        "min_mm": [
+          7100.0,
+          190.0,
+          1100.0
+        ],
+        "max_mm": [
+          9300.0,
+          285.0,
+          2750.0
+        ],
+        "nfaces": 10,
+        "unique_rgba": [
+          [
+            52,
+            57,
+            61,
+            1.0
+          ]
+        ],
+        "world_triangles_sha256": "98b3d65a86a2a85dda8881113090c57fa7757970bd87d6fafe6973f9c2a30c4c"
+      },
+      {
+        "path": [
+          "FrontWall",
+          "piece_0_2",
+          "Glass"
+        ],
+        "min_mm": [
+          7160.0,
+          231.5,
+          1160.0
+        ],
+        "max_mm": [
+          9240.0,
+          243.5,
+          2690.0
+        ],
+        "nfaces": 6,
+        "unique_rgba": [
+          [
+            146,
+            182,
+            195,
+            0.45
+          ]
+        ],
+        "world_triangles_sha256": "7a1de48f9e6823c3be0c3c478e082fbe78921e1251f43de011f0086a00ee1b05"
+      },
+      {
+        "path": [
+          "FrontWall",
+          "piece_0_2",
+          "Wall"
+        ],
+        "min_mm": [
+          6600.0,
+          100.0,
+          300.0
+        ],
+        "max_mm": [
+          9800.0,
+          350.0,
+          3600.0
+        ],
+        "nfaces": 10,
+        "unique_rgba": [
+          [
+            179,
+            126,
+            98,
+            1.0
+          ]
+        ],
+        "world_triangles_sha256": "e26608fa12b5982fc12d6ca9a88a6a62658e736640dd8cee409a366c413d7d01"
+      },
+      {
+        "path": [
+          "WingWall",
+          "piece_0",
+          "Frame"
+        ],
+        "min_mm": [
+          9630.0,
+          600.0,
+          1100.0
+        ],
+        "max_mm": [
+          9725.0,
+          2800.0,
+          2750.0
+        ],
+        "nfaces": 10,
+        "unique_rgba": [
+          [
+            52,
+            57,
+            61,
+            1.0
+          ]
+        ],
+        "world_triangles_sha256": "a24152d8fa3d51184807a3b442c359c4e59a6b355b39c7e47b84f23495952519"
+      },
+      {
+        "path": [
+          "WingWall",
+          "piece_0",
+          "Glass"
+        ],
+        "min_mm": [
+          9671.5,
+          660.0,
+          1160.0
+        ],
+        "max_mm": [
+          9683.5,
+          2740.0,
+          2690.0
+        ],
+        "nfaces": 6,
+        "unique_rgba": [
+          [
+            146,
+            182,
+            195,
+            0.45
+          ]
+        ],
+        "world_triangles_sha256": "7aae2c0f3e95080ab03955e545e828d3ad0fc2fb22139e3b554f18c3a10e45fa"
+      },
+      {
+        "path": [
+          "WingWall",
+          "piece_0",
+          "Wall"
+        ],
+        "min_mm": [
+          9550.0,
+          100.0,
+          300.0
+        ],
+        "max_mm": [
+          9800.0,
+          3300.0,
+          3600.0
+        ],
+        "nfaces": 10,
+        "unique_rgba": [
+          [
+            179,
+            126,
+            98,
+            1.0
+          ]
+        ],
+        "world_triangles_sha256": "f29241979798b66501fc097424a537bd3a84a6aba7611c9a956656fbae2c379d"
+      },
+      {
+        "path": [
+          "WingWall",
+          "piece_0_1",
+          "Frame"
+        ],
+        "min_mm": [
+          9630.0,
+          3800.0,
+          1100.0
+        ],
+        "max_mm": [
+          9725.0,
+          6000.0,
+          2750.0
+        ],
+        "nfaces": 10,
+        "unique_rgba": [
+          [
+            52,
+            57,
+            61,
+            1.0
+          ]
+        ],
+        "world_triangles_sha256": "805f5628af5331bb8934e90e7c945b2769aecb05c49b8a769c48470f84ee6444"
+      },
+      {
+        "path": [
+          "WingWall",
+          "piece_0_1",
+          "Glass"
+        ],
+        "min_mm": [
+          9671.5,
+          3860.0,
+          1160.0
+        ],
+        "max_mm": [
+          9683.5,
+          5940.0,
+          2690.0
+        ],
+        "nfaces": 6,
+        "unique_rgba": [
+          [
+            146,
+            182,
+            195,
+            0.45
+          ]
+        ],
+        "world_triangles_sha256": "d3ae865b6a9fa31683f9cf91aa4b6335307584add6072bd2d419b6e751df6749"
+      },
+      {
+        "path": [
+          "WingWall",
+          "piece_0_1",
+          "Wall"
+        ],
+        "min_mm": [
+          9550.0,
+          3300.0,
+          300.0
+        ],
+        "max_mm": [
+          9800.0,
+          6500.0,
+          3600.0
+        ],
+        "nfaces": 10,
+        "unique_rgba": [
+          [
+            179,
+            126,
+            98,
+            1.0
+          ]
+        ],
+        "world_triangles_sha256": "1c938c70934c25c01ddaf0ffbccb560c8b55bd0429f50b073e0c7c122a605f5b"
+      }
+    ]
+  },
+  "after": {
+    "joint": {
+      "kind": "window_joint",
+      "paths": [
+        [
+          "FrontWall",
+          "piece_0_2"
+        ],
+        [
+          "WingWall",
+          "piece_0"
+        ]
+      ],
+      "status": "ALIGNED",
+      "root_pid": 19,
+      "revision": 4,
+      "relation": "butt_contact",
+      "wall_overlap_mm3": 0,
+      "contact_mm2": 825000.0
+    },
+    "bays": [
+      {
+        "path": [
+          "FrontWall",
+          "piece_0"
+        ],
+        "pid": 751,
+        "definition_pid": 618,
+        "members": 3,
+        "check": {
+          "status": "ALIGNED",
+          "panes": 1,
+          "mullions": [],
+          "transoms": [],
+          "opening_width_mm": 2200.0,
+          "frame_in_wall_mm": 90.0,
+          "glass_in_frame_mm": 41.5,
+          "path": [
+            "FrontWall",
+            "piece_0"
+          ],
+          "root_pid": 19,
+          "revision": 4
+        },
+        "origin_world_mm": [
+          200.0,
+          100.0,
+          300.0
+        ],
+        "axes": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "wall_loops": [
+          {
+            "min_mm": [
+              500.0,
+              0.0,
+              800.0
+            ],
+            "max_mm": [
+              2700.0,
+              0.0,
+              2450.0
+            ]
+          },
+          {
+            "min_mm": [
+              500.0,
+              250.0,
+              800.0
+            ],
+            "max_mm": [
+              2700.0,
+              250.0,
+              2450.0
+            ]
+          }
+        ]
+      },
+      {
+        "path": [
+          "FrontWall",
+          "piece_0_1"
+        ],
+        "pid": 752,
+        "definition_pid": 618,
+        "members": 3,
+        "check": {
+          "status": "ALIGNED",
+          "panes": 1,
+          "mullions": [],
+          "transoms": [],
+          "opening_width_mm": 2200.0,
+          "frame_in_wall_mm": 90.0,
+          "glass_in_frame_mm": 41.5,
+          "path": [
+            "FrontWall",
+            "piece_0_1"
+          ],
+          "root_pid": 19,
+          "revision": 4
+        },
+        "origin_world_mm": [
+          3400.0,
+          100.0,
+          300.0
+        ],
+        "axes": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "wall_loops": [
+          {
+            "min_mm": [
+              500.0,
+              0.0,
+              800.0
+            ],
+            "max_mm": [
+              2700.0,
+              0.0,
+              2450.0
+            ]
+          },
+          {
+            "min_mm": [
+              500.0,
+              250.0,
+              800.0
+            ],
+            "max_mm": [
+              2700.0,
+              250.0,
+              2450.0
+            ]
+          }
+        ]
+      },
+      {
+        "path": [
+          "FrontWall",
+          "piece_0_2"
+        ],
+        "pid": 753,
+        "definition_pid": 618,
+        "members": 3,
+        "check": {
+          "status": "ALIGNED",
+          "panes": 1,
+          "mullions": [],
+          "transoms": [],
+          "opening_width_mm": 2200.0,
+          "frame_in_wall_mm": 90.0,
+          "glass_in_frame_mm": 41.5,
+          "path": [
+            "FrontWall",
+            "piece_0_2"
+          ],
+          "root_pid": 19,
+          "revision": 4
+        },
+        "origin_world_mm": [
+          6600.0,
+          100.0,
+          300.0
+        ],
+        "axes": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "wall_loops": [
+          {
+            "min_mm": [
+              500.0,
+              0.0,
+              800.0
+            ],
+            "max_mm": [
+              2700.0,
+              0.0,
+              2450.0
+            ]
+          },
+          {
+            "min_mm": [
+              500.0,
+              250.0,
+              800.0
+            ],
+            "max_mm": [
+              2700.0,
+              250.0,
+              2450.0
+            ]
+          }
+        ]
+      },
+      {
+        "path": [
+          "WingWall",
+          "piece_0"
+        ],
+        "pid": 1022,
+        "definition_pid": 889,
+        "members": 2,
+        "check": {
+          "status": "ALIGNED",
+          "panes": 1,
+          "mullions": [],
+          "transoms": [],
+          "opening_width_mm": 2200.0,
+          "frame_in_wall_mm": 75.0,
+          "glass_in_frame_mm": 41.5,
+          "path": [
+            "WingWall",
+            "piece_0"
+          ],
+          "root_pid": 19,
+          "revision": 4
+        },
+        "origin_world_mm": [
+          9800.0,
+          350.0,
+          300.0
+        ],
+        "axes": [
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "wall_loops": [
+          {
+            "min_mm": [
+              250.0,
+              0.0,
+              800.0
+            ],
+            "max_mm": [
+              2450.0,
+              0.0,
+              2450.0
+            ]
+          },
+          {
+            "min_mm": [
+              250.0,
+              250.0,
+              800.0
+            ],
+            "max_mm": [
+              2450.0,
+              250.0,
+              2450.0
+            ]
+          }
+        ]
+      },
+      {
+        "path": [
+          "WingWall",
+          "piece_0_1"
+        ],
+        "pid": 1023,
+        "definition_pid": 889,
+        "members": 2,
+        "check": {
+          "status": "ALIGNED",
+          "panes": 1,
+          "mullions": [],
+          "transoms": [],
+          "opening_width_mm": 2200.0,
+          "frame_in_wall_mm": 75.0,
+          "glass_in_frame_mm": 41.5,
+          "path": [
+            "WingWall",
+            "piece_0_1"
+          ],
+          "root_pid": 19,
+          "revision": 4
+        },
+        "origin_world_mm": [
+          9800.0,
+          3550.0,
+          300.0
+        ],
+        "axes": [
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "wall_loops": [
+          {
+            "min_mm": [
+              250.0,
+              0.0,
+              800.0
+            ],
+            "max_mm": [
+              2450.0,
+              0.0,
+              2450.0
+            ]
+          },
+          {
+            "min_mm": [
+              250.0,
+              250.0,
+              800.0
+            ],
+            "max_mm": [
+              2450.0,
+              250.0,
+              2450.0
+            ]
+          }
+        ]
+      }
+    ],
+    "faces": [
+      {
+        "path": [
+          "FrontWall",
+          "piece_0",
+          "Frame"
+        ],
+        "min_mm": [
+          700.0,
+          190.0,
+          1100.0
+        ],
+        "max_mm": [
+          2900.0,
+          285.0,
+          2750.0
+        ],
+        "nfaces": 10,
+        "unique_rgba": [
+          [
+            52,
+            57,
+            61,
+            1.0
+          ]
+        ],
+        "world_triangles_sha256": "15c9f5feabae330a37bc137117f7246a5c9e0eacbf62efe272858104b1cad836"
+      },
+      {
+        "path": [
+          "FrontWall",
+          "piece_0",
+          "Glass"
+        ],
+        "min_mm": [
+          760.0,
+          231.5,
+          1160.0
+        ],
+        "max_mm": [
+          2840.0,
+          243.5,
+          2690.0
+        ],
+        "nfaces": 6,
+        "unique_rgba": [
+          [
+            146,
+            182,
+            195,
+            0.45
+          ]
+        ],
+        "world_triangles_sha256": "2ed6cfff0089d0c42e0798bf3a088b8dd18db60fb11ba0af1ac4430ef288fe47"
+      },
+      {
+        "path": [
+          "FrontWall",
+          "piece_0",
+          "Wall"
+        ],
+        "min_mm": [
+          200.0,
+          100.0,
+          300.0
+        ],
+        "max_mm": [
+          3400.0,
+          350.0,
+          3600.0
+        ],
+        "nfaces": 10,
+        "unique_rgba": [
+          [
+            179,
+            126,
+            98,
+            1.0
+          ]
+        ],
+        "world_triangles_sha256": "96e16a65d569f621fa880863c3c4a6a6dcee07040680f2e8c4911e6665b969a1"
+      },
+      {
+        "path": [
+          "FrontWall",
+          "piece_0_1",
+          "Frame"
+        ],
+        "min_mm": [
+          3900.0,
+          190.0,
+          1100.0
+        ],
+        "max_mm": [
+          6100.0,
+          285.0,
+          2750.0
+        ],
+        "nfaces": 10,
+        "unique_rgba": [
+          [
+            52,
+            57,
+            61,
+            1.0
+          ]
+        ],
+        "world_triangles_sha256": "b2ceb6e90bda0bd4c767f8c2efbf14990414c85d4f330b06804c3da0466090e2"
+      },
+      {
+        "path": [
+          "FrontWall",
+          "piece_0_1",
+          "Glass"
+        ],
+        "min_mm": [
+          3960.0,
+          231.5,
+          1160.0
+        ],
+        "max_mm": [
+          6040.0,
+          243.5,
+          2690.0
+        ],
+        "nfaces": 6,
+        "unique_rgba": [
+          [
+            146,
+            182,
+            195,
+            0.45
+          ]
+        ],
+        "world_triangles_sha256": "e6c7980054429bdfbbf015d6e763c828941d972102206a128ac0237b366d73fe"
+      },
+      {
+        "path": [
+          "FrontWall",
+          "piece_0_1",
+          "Wall"
+        ],
+        "min_mm": [
+          3400.0,
+          100.0,
+          300.0
+        ],
+        "max_mm": [
+          6600.0,
+          350.0,
+          3600.0
+        ],
+        "nfaces": 10,
+        "unique_rgba": [
+          [
+            179,
+            126,
+            98,
+            1.0
+          ]
+        ],
+        "world_triangles_sha256": "e7e287add10997db5ffbfe021352520c9c723ca961093a2c23a93d3827543b98"
+      },
+      {
+        "path": [
+          "FrontWall",
+          "piece_0_2",
+          "Frame"
+        ],
+        "min_mm": [
+          7100.0,
+          190.0,
+          1100.0
+        ],
+        "max_mm": [
+          9300.0,
+          285.0,
+          2750.0
+        ],
+        "nfaces": 10,
+        "unique_rgba": [
+          [
+            52,
+            57,
+            61,
+            1.0
+          ]
+        ],
+        "world_triangles_sha256": "98b3d65a86a2a85dda8881113090c57fa7757970bd87d6fafe6973f9c2a30c4c"
+      },
+      {
+        "path": [
+          "FrontWall",
+          "piece_0_2",
+          "Glass"
+        ],
+        "min_mm": [
+          7160.0,
+          231.5,
+          1160.0
+        ],
+        "max_mm": [
+          9240.0,
+          243.5,
+          2690.0
+        ],
+        "nfaces": 6,
+        "unique_rgba": [
+          [
+            146,
+            182,
+            195,
+            0.45
+          ]
+        ],
+        "world_triangles_sha256": "7a1de48f9e6823c3be0c3c478e082fbe78921e1251f43de011f0086a00ee1b05"
+      },
+      {
+        "path": [
+          "FrontWall",
+          "piece_0_2",
+          "Wall"
+        ],
+        "min_mm": [
+          6600.0,
+          100.0,
+          300.0
+        ],
+        "max_mm": [
+          9800.0,
+          350.0,
+          3600.0
+        ],
+        "nfaces": 10,
+        "unique_rgba": [
+          [
+            179,
+            126,
+            98,
+            1.0
+          ]
+        ],
+        "world_triangles_sha256": "e26608fa12b5982fc12d6ca9a88a6a62658e736640dd8cee409a366c413d7d01"
+      },
+      {
+        "path": [
+          "WingWall",
+          "piece_0",
+          "Frame"
+        ],
+        "min_mm": [
+          9630.0,
+          600.0,
+          1100.0
+        ],
+        "max_mm": [
+          9725.0,
+          2800.0,
+          2750.0
+        ],
+        "nfaces": 10,
+        "unique_rgba": [
+          [
+            52,
+            57,
+            61,
+            1.0
+          ]
+        ],
+        "world_triangles_sha256": "a24152d8fa3d51184807a3b442c359c4e59a6b355b39c7e47b84f23495952519"
+      },
+      {
+        "path": [
+          "WingWall",
+          "piece_0",
+          "Glass"
+        ],
+        "min_mm": [
+          9671.5,
+          660.0,
+          1160.0
+        ],
+        "max_mm": [
+          9683.5,
+          2740.0,
+          2690.0
+        ],
+        "nfaces": 6,
+        "unique_rgba": [
+          [
+            146,
+            182,
+            195,
+            0.45
+          ]
+        ],
+        "world_triangles_sha256": "7aae2c0f3e95080ab03955e545e828d3ad0fc2fb22139e3b554f18c3a10e45fa"
+      },
+      {
+        "path": [
+          "WingWall",
+          "piece_0",
+          "Wall"
+        ],
+        "min_mm": [
+          9550.0,
+          350.0,
+          300.0
+        ],
+        "max_mm": [
+          9800.0,
+          3300.0,
+          3600.0
+        ],
+        "nfaces": 10,
+        "unique_rgba": [
+          [
+            179,
+            126,
+            98,
+            1.0
+          ]
+        ],
+        "world_triangles_sha256": "dee908229ef74795da68dfb1177c044b31921649c7f87df8b24b165f91c57816"
+      },
+      {
+        "path": [
+          "WingWall",
+          "piece_0_1",
+          "Frame"
+        ],
+        "min_mm": [
+          9630.0,
+          3800.0,
+          1100.0
+        ],
+        "max_mm": [
+          9725.0,
+          6000.0,
+          2750.0
+        ],
+        "nfaces": 10,
+        "unique_rgba": [
+          [
+            52,
+            57,
+            61,
+            1.0
+          ]
+        ],
+        "world_triangles_sha256": "805f5628af5331bb8934e90e7c945b2769aecb05c49b8a769c48470f84ee6444"
+      },
+      {
+        "path": [
+          "WingWall",
+          "piece_0_1",
+          "Glass"
+        ],
+        "min_mm": [
+          9671.5,
+          3860.0,
+          1160.0
+        ],
+        "max_mm": [
+          9683.5,
+          5940.0,
+          2690.0
+        ],
+        "nfaces": 6,
+        "unique_rgba": [
+          [
+            146,
+            182,
+            195,
+            0.45
+          ]
+        ],
+        "world_triangles_sha256": "d3ae865b6a9fa31683f9cf91aa4b6335307584add6072bd2d419b6e751df6749"
+      },
+      {
+        "path": [
+          "WingWall",
+          "piece_0_1",
+          "Wall"
+        ],
+        "min_mm": [
+          9550.0,
+          3550.0,
+          300.0
+        ],
+        "max_mm": [
+          9800.0,
+          6500.0,
+          3600.0
+        ],
+        "nfaces": 10,
+        "unique_rgba": [
+          [
+            179,
+            126,
+            98,
+            1.0
+          ]
+        ],
+        "world_triangles_sha256": "9c1c78c40cdcd4ef929063b97a77e059d7b73c3906abdf2aa5ca33c44d0cf728"
+      },
+      {
+        "path": [
+          "WingWall",
+          "piece_1"
+        ],
+        "min_mm": [
+          9550.0,
+          3300.0,
+          300.0
+        ],
+        "max_mm": [
+          9800.0,
+          3550.0,
+          3600.0
+        ],
+        "nfaces": 6,
+        "unique_rgba": [
+          [
+            179,
+            126,
+            98,
+            1.0
+          ]
+        ],
+        "world_triangles_sha256": "aed42f2ee86b66e6e014149d2170737d664b9b3e56c2e17be0f60cd7dd8a5972"
+      }
+    ]
+  },
+  "frame_glass_extents_and_rgba_equal": true,
+  "wing_material_names_identical": false,
+  "share_count_preserved": true,
+  "wing_ids_preserved": false,
+  "note": "New return assembly in dedicated QA copy only. Same pitch. Jamb infill uses matching color but has its own material name and visible edge."
+}

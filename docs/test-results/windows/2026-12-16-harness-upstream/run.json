@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "test_id": "2026-12-16-harness-upstream",
+  "status": "PARTIAL",
+  "base_commit": "522943d33a3d4d241d6a871dbb9d8e19cb9ec4f2",
+  "candidate_commit": "cdcf291dd19d52b20ba96df219bce0f53a6a6d99",
+  "geometry_committed": true,
+  "source_case": "Independent QA specimen derived from 2026-11-14-oss-window-bay r3 6d403d703ba702865c01e3b069b0ab10e1be67a5f3aeb64b88e144553faafe3c. Prescribed tool input, no uploaded user image.",
+  "model": {
+    "actual": "NOT_RUN (no paid inference; deterministic transport fixtures)",
+    "runtime": "K Studio typed host / ProjectRuby / paired SU2024. Both official SDKs separately checked the downloaded file, read only.",
+    "reasoning_effort": null
+  },
+  "root_pid": 19,
+  "revision": 4,
+  "environment": {
+    "os": "Windows x64",
+    "sketchup": "24.0.484",
+    "client": "Local K Studio ASGI in isolated Edge for delivery, two hidden WebView2 boot checks per runtime",
+    "node": "24.22.3",
+    "npm_dsh": [
+      "0.2.1-rc.5",
+      "0.3.0-rc.2"
+    ],
+    "sdk": [
+      "0.2.1rc2",
+      "0.3.0rc2"
+    ]
+  },
+  "qa": {
+    "geometry": "PASS for measured stock corner",
+    "client_download_and_reopen": "PASS",
+    "visual": "PARTIAL",
+    "real_vision_model": "NOT_RUN",
+    "independent_reviewer": false,
+    "commercial_release": false,
+    "owner_install_changed": false
+  }
+}

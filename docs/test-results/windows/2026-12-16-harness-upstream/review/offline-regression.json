@@ -1,0 +1,1068 @@
+{
+  "stablematrix": {
+    "passed": 45,
+    "fixture_seconds": 232.347,
+    "tests": [
+      {
+        "suite": "tests.test_official_dsh_local",
+        "name": "test_official_loop_retries_request_not_tool_and_resumes[False-openai-completions-False]"
+      },
+      {
+        "suite": "tests.test_official_dsh_local",
+        "name": "test_official_loop_retries_request_not_tool_and_resumes[False-openai-responses-False]"
+      },
+      {
+        "suite": "tests.test_official_dsh_local",
+        "name": "test_official_loop_retries_request_not_tool_and_resumes[False-openai-responses-True]"
+      },
+      {
+        "suite": "tests.test_official_dsh_local",
+        "name": "test_official_loop_retries_request_not_tool_and_resumes[True-openai-completions-False]"
+      },
+      {
+        "suite": "tests.test_official_dsh_local",
+        "name": "test_official_loop_retries_request_not_tool_and_resumes[True-openai-responses-False]"
+      },
+      {
+        "suite": "tests.test_official_dsh_local",
+        "name": "test_official_loop_retries_request_not_tool_and_resumes[True-openai-responses-True]"
+      },
+      {
+        "suite": "tests.test_official_dsh_local",
+        "name": "test_official_stream_drop_preserves_completed_tool_and_rejects_partial[False-openai-completions]"
+      },
+      {
+        "suite": "tests.test_official_dsh_local",
+        "name": "test_official_stream_drop_preserves_completed_tool_and_rejects_partial[False-openai-responses]"
+      },
+      {
+        "suite": "tests.test_official_dsh_local",
+        "name": "test_official_stream_drop_preserves_completed_tool_and_rejects_partial[True-openai-completions]"
+      },
+      {
+        "suite": "tests.test_official_dsh_local",
+        "name": "test_official_stream_drop_preserves_completed_tool_and_rejects_partial[True-openai-responses]"
+      },
+      {
+        "suite": "tests.test_official_dsh_budget_auxiliary",
+        "name": "test_official_auxiliary_calls_share_finite_budget[subagents]"
+      },
+      {
+        "suite": "tests.test_official_dsh_budget_auxiliary",
+        "name": "test_official_auxiliary_calls_share_finite_budget[compaction]"
+      },
+      {
+        "suite": "tests.test_official_dsh_budget_auxiliary",
+        "name": "test_official_auxiliary_calls_share_finite_budget[retry]"
+      },
+      {
+        "suite": "tests.test_official_dsh_budget_auxiliary",
+        "name": "test_official_auxiliary_calls_share_finite_budget[cancel]"
+      },
+      {
+        "suite": "tests.test_r2_execution_boundary",
+        "name": "test_unconfined_process_reaches_synthetic_credentials_and_repo"
+      },
+      {
+        "suite": "tests.test_r2_execution_boundary",
+        "name": "test_proxy_persists_ruby_and_rejects_traversal"
+      },
+      {
+        "suite": "tests.test_r2_execution_boundary",
+        "name": "test_real_link_escape_read_write_and_root_rejected"
+      },
+      {
+        "suite": "tests.test_r2_execution_boundary",
+        "name": "test_production_mcp_cannot_start_and_zero_retry_is_carried"
+      },
+      {
+        "suite": "tests.test_r2_execution_boundary",
+        "name": "test_full_production_official_inventory"
+      },
+      {
+        "suite": "tests.test_r2_execution_boundary",
+        "name": "test_official_zero_retries_makes_one_http_request[openai-completions]"
+      },
+      {
+        "suite": "tests.test_r2_execution_boundary",
+        "name": "test_official_zero_retries_makes_one_http_request[openai-responses]"
+      },
+      {
+        "suite": "tests.test_dsh_native_stop",
+        "name": "test_native_uncertainty_stops_before_another_provider_request[sketchup_run_workspace_ruby]"
+      },
+      {
+        "suite": "tests.test_dsh_native_stop",
+        "name": "test_native_uncertainty_stops_before_another_provider_request[sketchup_apply_parts]"
+      },
+      {
+        "suite": "tests.test_dsh_refusal_diagnostics",
+        "name": "test_host_refusal_does_not_echo_unknown_exception_or_request_path"
+      },
+      {
+        "suite": "tests.test_dsh_refusal_diagnostics",
+        "name": "test_real_loopback_returns_safe_refusal_code_and_records_it"
+      },
+      {
+        "suite": "tests.test_dsh_refusal_diagnostics",
+        "name": "test_official_transport_failure_reports_reconciliation_without_provider_retry[openai-completions]"
+      },
+      {
+        "suite": "tests.test_dsh_refusal_diagnostics",
+        "name": "test_official_transport_failure_reports_reconciliation_without_provider_retry[openai-responses]"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_acknowledgement_preserves_unknown_and_original_ceilings"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_two_retry_limit_survives_restart_and_unknowns_are_not_erased"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_network_policy_never_releases_other_unknowns[None]"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_network_policy_never_releases_other_unknowns[AUTHENTICATION]"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_network_policy_never_releases_other_unknowns[QUOTA]"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_network_policy_never_releases_other_unknowns[SERVER]"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_network_policy_never_releases_other_unknowns[RATE_LIMIT]"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_pending_and_parallel_calls_cannot_multiply_retries"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_foreign_unapproved_or_expanded_recovery_rejected[batch_id]"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_foreign_unapproved_or_expanded_recovery_rejected[configuration_sha256]"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_foreign_unapproved_or_expanded_recovery_rejected[authorization]"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_foreign_unapproved_or_expanded_recovery_rejected[max_consecutive_retries]"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_recovery_decision_cannot_be_silently_rewritten"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_additive_specific_operator_acknowledgement_keeps_originals_and_retry_limit"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_actual_official_sdk_recovers_or_stops_after_two_retries[1-openai-completions]"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_actual_official_sdk_recovers_or_stops_after_two_retries[1-openai-responses]"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_actual_official_sdk_recovers_or_stops_after_two_retries[3-openai-completions]"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_actual_official_sdk_recovers_or_stops_after_two_retries[3-openai-responses]"
+      }
+    ]
+  },
+  "rcmatrix": {
+    "passed": 45,
+    "fixture_seconds": 244.401,
+    "tests": [
+      {
+        "suite": "tests.test_official_dsh_local",
+        "name": "test_official_loop_retries_request_not_tool_and_resumes[False-openai-completions-False]"
+      },
+      {
+        "suite": "tests.test_official_dsh_local",
+        "name": "test_official_loop_retries_request_not_tool_and_resumes[False-openai-responses-False]"
+      },
+      {
+        "suite": "tests.test_official_dsh_local",
+        "name": "test_official_loop_retries_request_not_tool_and_resumes[False-openai-responses-True]"
+      },
+      {
+        "suite": "tests.test_official_dsh_local",
+        "name": "test_official_loop_retries_request_not_tool_and_resumes[True-openai-completions-False]"
+      },
+      {
+        "suite": "tests.test_official_dsh_local",
+        "name": "test_official_loop_retries_request_not_tool_and_resumes[True-openai-responses-False]"
+      },
+      {
+        "suite": "tests.test_official_dsh_local",
+        "name": "test_official_loop_retries_request_not_tool_and_resumes[True-openai-responses-True]"
+      },
+      {
+        "suite": "tests.test_official_dsh_local",
+        "name": "test_official_stream_drop_preserves_completed_tool_and_rejects_partial[False-openai-completions]"
+      },
+      {
+        "suite": "tests.test_official_dsh_local",
+        "name": "test_official_stream_drop_preserves_completed_tool_and_rejects_partial[False-openai-responses]"
+      },
+      {
+        "suite": "tests.test_official_dsh_local",
+        "name": "test_official_stream_drop_preserves_completed_tool_and_rejects_partial[True-openai-completions]"
+      },
+      {
+        "suite": "tests.test_official_dsh_local",
+        "name": "test_official_stream_drop_preserves_completed_tool_and_rejects_partial[True-openai-responses]"
+      },
+      {
+        "suite": "tests.test_official_dsh_budget_auxiliary",
+        "name": "test_official_auxiliary_calls_share_finite_budget[subagents]"
+      },
+      {
+        "suite": "tests.test_official_dsh_budget_auxiliary",
+        "name": "test_official_auxiliary_calls_share_finite_budget[compaction]"
+      },
+      {
+        "suite": "tests.test_official_dsh_budget_auxiliary",
+        "name": "test_official_auxiliary_calls_share_finite_budget[retry]"
+      },
+      {
+        "suite": "tests.test_official_dsh_budget_auxiliary",
+        "name": "test_official_auxiliary_calls_share_finite_budget[cancel]"
+      },
+      {
+        "suite": "tests.test_r2_execution_boundary",
+        "name": "test_unconfined_process_reaches_synthetic_credentials_and_repo"
+      },
+      {
+        "suite": "tests.test_r2_execution_boundary",
+        "name": "test_proxy_persists_ruby_and_rejects_traversal"
+      },
+      {
+        "suite": "tests.test_r2_execution_boundary",
+        "name": "test_real_link_escape_read_write_and_root_rejected"
+      },
+      {
+        "suite": "tests.test_r2_execution_boundary",
+        "name": "test_production_mcp_cannot_start_and_zero_retry_is_carried"
+      },
+      {
+        "suite": "tests.test_r2_execution_boundary",
+        "name": "test_full_production_official_inventory"
+      },
+      {
+        "suite": "tests.test_r2_execution_boundary",
+        "name": "test_official_zero_retries_makes_one_http_request[openai-completions]"
+      },
+      {
+        "suite": "tests.test_r2_execution_boundary",
+        "name": "test_official_zero_retries_makes_one_http_request[openai-responses]"
+      },
+      {
+        "suite": "tests.test_dsh_native_stop",
+        "name": "test_native_uncertainty_stops_before_another_provider_request[sketchup_run_workspace_ruby]"
+      },
+      {
+        "suite": "tests.test_dsh_native_stop",
+        "name": "test_native_uncertainty_stops_before_another_provider_request[sketchup_apply_parts]"
+      },
+      {
+        "suite": "tests.test_dsh_refusal_diagnostics",
+        "name": "test_host_refusal_does_not_echo_unknown_exception_or_request_path"
+      },
+      {
+        "suite": "tests.test_dsh_refusal_diagnostics",
+        "name": "test_real_loopback_returns_safe_refusal_code_and_records_it"
+      },
+      {
+        "suite": "tests.test_dsh_refusal_diagnostics",
+        "name": "test_official_transport_failure_reports_reconciliation_without_provider_retry[openai-completions]"
+      },
+      {
+        "suite": "tests.test_dsh_refusal_diagnostics",
+        "name": "test_official_transport_failure_reports_reconciliation_without_provider_retry[openai-responses]"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_acknowledgement_preserves_unknown_and_original_ceilings"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_two_retry_limit_survives_restart_and_unknowns_are_not_erased"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_network_policy_never_releases_other_unknowns[None]"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_network_policy_never_releases_other_unknowns[AUTHENTICATION]"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_network_policy_never_releases_other_unknowns[QUOTA]"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_network_policy_never_releases_other_unknowns[SERVER]"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_network_policy_never_releases_other_unknowns[RATE_LIMIT]"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_pending_and_parallel_calls_cannot_multiply_retries"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_foreign_unapproved_or_expanded_recovery_rejected[batch_id]"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_foreign_unapproved_or_expanded_recovery_rejected[configuration_sha256]"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_foreign_unapproved_or_expanded_recovery_rejected[authorization]"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_foreign_unapproved_or_expanded_recovery_rejected[max_consecutive_retries]"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_recovery_decision_cannot_be_silently_rewritten"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_additive_specific_operator_acknowledgement_keeps_originals_and_retry_limit"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_actual_official_sdk_recovers_or_stops_after_two_retries[1-openai-completions]"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_actual_official_sdk_recovers_or_stops_after_two_retries[1-openai-responses]"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_actual_official_sdk_recovers_or_stops_after_two_retries[3-openai-completions]"
+      },
+      {
+        "suite": "tests.test_dsh_network_recovery",
+        "name": "test_actual_official_sdk_recovers_or_stops_after_two_retries[3-openai-responses]"
+      }
+    ]
+  },
+  "logic3": {
+    "passed": 169,
+    "fixture_seconds": 7.574,
+    "tests": [
+      {
+        "suite": "tests.test_window_joint",
+        "name": "test_new_root_rejects_corner_before_writer_and_expands_explicit_stock_setback"
+      },
+      {
+        "suite": "tests.test_window_joint",
+        "name": "test_reject_uncertain_trims[changes0]"
+      },
+      {
+        "suite": "tests.test_window_joint",
+        "name": "test_reject_uncertain_trims[changes1]"
+      },
+      {
+        "suite": "tests.test_window_joint",
+        "name": "test_reject_uncertain_trims[changes2]"
+      },
+      {
+        "suite": "tests.test_window_joint",
+        "name": "test_reject_uncertain_trims[changes3]"
+      },
+      {
+        "suite": "tests.test_window_joint",
+        "name": "test_reject_uncertain_trims[changes4]"
+      },
+      {
+        "suite": "tests.test_window_joint",
+        "name": "test_reject_uncertain_trims[changes5]"
+      },
+      {
+        "suite": "tests.test_window_joint",
+        "name": "test_reject_uncertain_trims[changes6]"
+      },
+      {
+        "suite": "tests.test_window_joint",
+        "name": "test_reject_uncertain_trims[changes7]"
+      },
+      {
+        "suite": "tests.test_window_joint",
+        "name": "test_geometry_contact_opening_and_false_positive_envelope"
+      },
+      {
+        "suite": "tests.test_window_joint",
+        "name": "test_pair_required_and_failed_check_survives_successful_single_bay"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_linked_series_uses_one_delta_and_keeps_explicit_paths"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_linked_series_rejects_incomplete_or_unrelated_windows[partial]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_linked_series_rejects_incomplete_or_unrelated_windows[external]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_linked_series_rejects_incomplete_or_unrelated_windows[wrong_definition]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_linked_series_rejects_incomplete_or_unrelated_windows[wrong_path]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_linked_series_rejects_incomplete_or_unrelated_windows[wrong_pid]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_linked_series_rejects_incomplete_or_unrelated_windows[locked]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_linked_series_rejects_incomplete_or_unrelated_windows[stale]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_linked_series_rejects_incomplete_or_unrelated_windows[rotated]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_linked_series_rejects_incomplete_or_unrelated_windows[no_pose]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_linked_series_rejects_incomplete_or_unrelated_windows[missing_glass]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_linked_series_rejects_incomplete_or_unrelated_windows[unconfirmed]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_linked_targets_cannot_be_inferred_or_broadened[other0]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_linked_targets_cannot_be_inferred_or_broadened[None]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_linked_targets_cannot_be_inferred_or_broadened[True]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_linked_targets_cannot_be_inferred_or_broadened[all]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_linked_targets_cannot_be_inferred_or_broadened[other4]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_linked_targets_cannot_be_inferred_or_broadened[other5]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_linked_targets_cannot_be_inferred_or_broadened[other6]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_linked_targets_cannot_be_inferred_or_broadened[other7]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_linked_targets_cannot_be_inferred_or_broadened[other8]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_only_typed_opt_in_requests_a_shared_precommit_proof"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_single_planner_cannot_silently_drop_linked_members"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_readback_measures_caps_not_just_bounding_dimensions"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_scope_projects_along_bay_x_and_never_clears_part[left-moves0]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_scope_projects_along_bay_x_and_never_clears_part[center-moves1]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_scope_projects_along_bay_x_and_never_clears_part[right-moves2]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_divided_window_follows_measured_center_ratio_without_stretching_bar"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_nonstock_divided_window_is_never_silently_rebuilt[cap]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_nonstock_divided_window_is_never_silently_rebuilt[missing]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_nonstock_divided_window_is_never_silently_rebuilt[flipped]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_nonstock_divided_window_is_never_silently_rebuilt[rear]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_nonstock_divided_window_is_never_silently_rebuilt[custom]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_nonstock_divided_window_is_never_silently_rebuilt[mirrored]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_unsafe_or_noop_request[changes0]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_unsafe_or_noop_request[changes1]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_unsafe_or_noop_request[changes2]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_unsafe_or_noop_request[changes3]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_unsafe_or_noop_request[changes4]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_unsafe_or_noop_request[changes5]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_unsafe_or_noop_request[changes6]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_unsafe_or_noop_request[changes7]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_unsafe_or_noop_request[changes8]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_unsafe_or_noop_request[changes9]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_stale_or_custom_bays_must_not_fall_back_to_whole_part[hole]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_stale_or_custom_bays_must_not_fall_back_to_whole_part[definition]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_stale_or_custom_bays_must_not_fall_back_to_whole_part[scaled]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_stale_or_custom_bays_must_not_fall_back_to_whole_part[locked]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_stale_or_custom_bays_must_not_fall_back_to_whole_part[stale]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_stale_or_custom_bays_must_not_fall_back_to_whole_part[unknown]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_stale_or_custom_bays_must_not_fall_back_to_whole_part[path]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_stale_or_custom_bays_must_not_fall_back_to_whole_part[shared_request]"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_narrow_dispatch_requires_live_read_and_never_reuses_it"
+      },
+      {
+        "suite": "tests.test_window_edit",
+        "name": "test_public_piece_schema_exposes_input_and_excludes_compiled_fields"
+      },
+      {
+        "suite": "tests.test_r2_runtime",
+        "name": "test_astra_scopes_official_capabilities_to_acknowledged_responses"
+      },
+      {
+        "suite": "tests.test_r2_runtime",
+        "name": "test_effective_config_profile_and_no_claimed_reporting[provider-default-None-openai-completions-compatible]"
+      },
+      {
+        "suite": "tests.test_r2_runtime",
+        "name": "test_effective_config_profile_and_no_claimed_reporting[provider-default-None-openai-responses-codex-responses]"
+      },
+      {
+        "suite": "tests.test_r2_runtime",
+        "name": "test_effective_config_profile_and_no_claimed_reporting[low-low-openai-completions-compatible]"
+      },
+      {
+        "suite": "tests.test_r2_runtime",
+        "name": "test_effective_config_profile_and_no_claimed_reporting[low-low-openai-responses-codex-responses]"
+      },
+      {
+        "suite": "tests.test_r2_runtime",
+        "name": "test_effective_config_profile_and_no_claimed_reporting[high-high-openai-completions-compatible]"
+      },
+      {
+        "suite": "tests.test_r2_runtime",
+        "name": "test_effective_config_profile_and_no_claimed_reporting[high-high-openai-responses-codex-responses]"
+      },
+      {
+        "suite": "tests.test_r2_runtime",
+        "name": "test_unknown_capabilities_and_changed_destination_do_not_inherit_pass"
+      },
+      {
+        "suite": "tests.test_r2_runtime",
+        "name": "test_images_preserve_pixels_and_originals[PNG-.png-image/png]"
+      },
+      {
+        "suite": "tests.test_r2_runtime",
+        "name": "test_images_preserve_pixels_and_originals[JPEG-.jpg-image/jpeg]"
+      },
+      {
+        "suite": "tests.test_r2_runtime",
+        "name": "test_images_preserve_pixels_and_originals[WEBP-.webp-image/webp]"
+      },
+      {
+        "suite": "tests.test_r2_runtime",
+        "name": "test_images_preserve_pixels_and_originals[GIF-.gif-image/png]"
+      },
+      {
+        "suite": "tests.test_r2_runtime",
+        "name": "test_image_disguise_damage_bomb_orientation_and_first_frame"
+      },
+      {
+        "suite": "tests.test_r2_runtime",
+        "name": "test_spatial_facts_survive_restart_but_cannot_be_erased_by_facade_edit"
+      },
+      {
+        "suite": "tests.test_r2_runtime",
+        "name": "test_bounded_history_archives_old_messages_without_fabricated_summary"
+      },
+      {
+        "suite": "tests.test_r2_runtime",
+        "name": "test_ablation_keeps_tools_memory_config_permissions_identical[False]"
+      },
+      {
+        "suite": "tests.test_r2_runtime",
+        "name": "test_ablation_keeps_tools_memory_config_permissions_identical[True]"
+      },
+      {
+        "suite": "tests.test_r2_runtime",
+        "name": "test_sdk_initialization_uses_effective_default_and_output"
+      },
+      {
+        "suite": "tests.test_r2_runtime",
+        "name": "test_benchmark_registration_is_finite_immutable_and_rejects_unfair_conditions"
+      },
+      {
+        "suite": "tests.test_r2_runtime",
+        "name": "test_missing_sdk_setup_keeps_connection_status_usable"
+      },
+      {
+        "suite": "tests.test_r2_runtime",
+        "name": "test_upload_order_and_roles_preserve_site_before_reference"
+      },
+      {
+        "suite": "tests.test_r2_runtime",
+        "name": "test_changing_provider_discards_stale_capability_declaration"
+      },
+      {
+        "suite": "tests.test_deepseek_studio",
+        "name": "test_desktop_routes_saved_key_to_official_dsh_without_codex"
+      },
+      {
+        "suite": "tests.test_deepseek_studio",
+        "name": "test_typed_full_architecture_prompts_for_measured_features_only"
+      },
+      {
+        "suite": "tests.test_deepseek_studio",
+        "name": "test_old_geometry_is_not_silently_rebuilt"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_reject_nonfinite_or_code_dimensions[nan]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_reject_nonfinite_or_code_dimensions[inf]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_reject_nonfinite_or_code_dimensions[True]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_reject_nonfinite_or_code_dimensions[100]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_reject_nonfinite_or_code_dimensions[100001]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_only_typed_data_no_code_or_host_paths"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_opaque_fascia_inside_slab_rejected_but_face_contact_allowed"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_panel_run_fills_actual_envelope_with_shared_native_definitions[x]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_panel_run_fills_actual_envelope_with_shared_native_definitions[y]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_panel_run_fills_actual_envelope_with_shared_native_definitions[z]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_panel_run_bad_spec_stops_before_write[bad0]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_panel_run_bad_spec_stops_before_write[bad1]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_panel_run_bad_spec_stops_before_write[bad2]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_panel_run_bad_spec_stops_before_write[bad3]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_panel_run_bad_spec_stops_before_write[bad4]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_panel_run_bad_spec_stops_before_write[bad5]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_panel_run_bad_spec_stops_before_write[bad6]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_panel_run_bad_spec_stops_before_write[bad7]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_compiler_reuses_guarded_executor_and_keeps_part_identity"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_identical_names_and_resource_bounds_rejected"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_supported_facade_polygon_and_cylinder"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_noncoplanar_polygon_is_blocked_and_box_uses_closed_faces"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_curve_sampling_is_bounded_closed_planar_and_preserves_input"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_curves_reject_invalid_geometry_before_native_execution[gap]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_curves_reject_invalid_geometry_before_native_execution[nonplanar]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_curves_reject_invalid_geometry_before_native_execution[oversize]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_curves_reject_invalid_geometry_before_native_execution[code]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_curves_reject_invalid_geometry_before_native_execution[smooth]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_window_bay_routes_one_verified_definition_to_the_guarded_writer"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_window_bay_measurement_is_an_optional_owned_inspection"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_window_bay_rejects_bad_construction_before_sketchup[change0]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_window_bay_rejects_bad_construction_before_sketchup[change1]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_window_bay_rejects_bad_construction_before_sketchup[change2]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_window_bay_rejects_bad_construction_before_sketchup[change3]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_window_bay_rejects_bad_construction_before_sketchup[change4]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_window_bay_rejects_bad_construction_before_sketchup[change5]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_window_bay_rejects_bad_construction_before_sketchup[change6]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_window_bay_rejects_bad_construction_before_sketchup[change7]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_window_bay_rejects_bad_construction_before_sketchup[change8]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_window_bay_rejects_bad_construction_before_sketchup[change9]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_window_bay_rejects_bad_construction_before_sketchup[change10]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_window_bay_rejects_bad_construction_before_sketchup[change11]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_window_bay_rejects_bad_construction_before_sketchup[change12]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_window_bay_definition_limit_matches_native_method_ledger"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_frame_grid_preserves_offsets_real_bar_widths_and_glass_area"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_bad_grids_fail_before_a_write[bad0]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_bad_grids_fail_before_a_write[bad1]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_bad_grids_fail_before_a_write[bad2]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_bad_grids_fail_before_a_write[bad3]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_bad_grids_fail_before_a_write[bad4]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_bad_grids_fail_before_a_write[bad5]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_bad_grids_fail_before_a_write[bad6]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_bad_grids_fail_before_a_write[bad7]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_bad_grids_fail_before_a_write[bad8]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_bad_grids_fail_before_a_write[bad9]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_straight_flight_and_landing_use_one_level_and_full_width_bearing_face"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_straight_flight_rejects_invalid_or_untrusted_geometry[change0]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_straight_flight_rejects_invalid_or_untrusted_geometry[change1]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_straight_flight_rejects_invalid_or_untrusted_geometry[change2]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_straight_flight_rejects_invalid_or_untrusted_geometry[change3]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_straight_flight_rejects_invalid_or_untrusted_geometry[change4]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_straight_flight_rejects_invalid_or_untrusted_geometry[change5]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_straight_flight_rejects_invalid_or_untrusted_geometry[change6]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_straight_flight_rejects_invalid_or_untrusted_geometry[change7]"
+      },
+      {
+        "suite": "tests.test_su_harness_tools",
+        "name": "test_straight_flight_rejects_invalid_or_untrusted_geometry[change8]"
+      },
+      {
+        "suite": "tests.test_dsh_architecture_surface",
+        "name": "test_native_writer_cannot_escape_approved_root_or_edit_scope"
+      },
+      {
+        "suite": "tests.test_dsh_architecture_surface",
+        "name": "test_construction_receipt_requires_new_confirmed_native_revision"
+      },
+      {
+        "suite": "tests.test_dsh_architecture_surface",
+        "name": "test_typed_construction_uses_the_same_committed_progress_ledger"
+      },
+      {
+        "suite": "tests.test_personal_connections",
+        "name": "test_explicit_astra_profile_and_bai_survive_restart_as_separate_routes"
+      },
+      {
+        "suite": "tests.test_personal_connections",
+        "name": "test_fresh_desktop_ignores_legacy_and_inherited_keys"
+      },
+      {
+        "suite": "tests.test_personal_connections",
+        "name": "test_multiple_connections_restore_after_app_restart_and_keep_keys_private"
+      },
+      {
+        "suite": "tests.test_personal_connections",
+        "name": "test_endpoint_change_requires_new_key_and_atomic_save_failure_keeps_route"
+      },
+      {
+        "suite": "tests.test_personal_connections",
+        "name": "test_disconnect_and_delete_never_restore_other_key"
+      },
+      {
+        "suite": "tests.test_personal_connections",
+        "name": "test_lock_and_origin_protect_configuration"
+      },
+      {
+        "suite": "tests.test_personal_connections",
+        "name": "test_responses_connection_persists_explicit_transport_without_login"
+      },
+      {
+        "suite": "tests.test_personal_connections",
+        "name": "test_corrupt_vault_is_preserved_and_fails_closed"
+      },
+      {
+        "suite": "tests.test_personal_connections",
+        "name": "test_standalone_has_no_legacy_account_dispatch"
+      },
+      {
+        "suite": "tests.test_dsh_full_profile",
+        "name": "test_full_profile_keeps_official_capabilities_and_compaction"
+      },
+      {
+        "suite": "tests.test_dsh_full_profile",
+        "name": "test_mcp_and_skill_are_added_without_replacing_native_tools"
+      }
+    ]
+  },
+  "node": {
+    "passed": 7,
+    "cases": [
+      "✔ official plugin keeps host provenance in system section without adding tools",
+      "✔ only trusted development starts with native file tools and observes later MCP generations",
+      "✔ full plugin cancels actual official Agent payload and blocks child model commits",
+      "✔ error presentation only accepts fixed safe codes, never arbitrary body text",
+      "✔ real loopback refusal reaches model middleware with useful safe reason before dispatch",
+      "✔ SDK plugin growth does not grant additional tools or native writers",
+      "✔ inspect the registry actually exposed by each SDK generation"
+    ]
+  }
+}

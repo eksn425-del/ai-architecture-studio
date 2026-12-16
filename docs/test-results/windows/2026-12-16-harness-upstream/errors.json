@@ -1,0 +1,62 @@
+[
+  {
+    "stage": "upstream/first",
+    "status": "FAIL",
+    "detail": "Original adapter called removed ctx.tools.schemas. New registry reader tested on both generations."
+  },
+  {
+    "stage": "upstream/second",
+    "status": "FAIL",
+    "detail": "New plugin tools present in protected inventory. Disabled unneeded plugins and kept explicit registry rejection."
+  },
+  {
+    "stage": "windows-standalone",
+    "status": "FAIL",
+    "detail": "Missing koffi.node on the local Windows runtime-bin. Retained failed route. Used explicitly pinned official Node CLI in the lab."
+  },
+  {
+    "stage": "npm",
+    "status": "RECOVERED",
+    "detail": "Stale preferred-offline metadata did not list the RC. Refreshed official npm metadata and matched the package integrity."
+  },
+  {
+    "stage": "preflight",
+    "status": "EXPECTED_REJECTION",
+    "detail": "Two overlapping perpendicular repeated bays were refused before writing. Only the measured, adjusted return was submitted to the native writer."
+  },
+  {
+    "stage": "test-harness",
+    "status": "RECOVERED",
+    "detail": "First diagnostic requested modified state without the expanded identity. Helper import shadowed a variable. First test collection referenced two absent files. Corrected these in the isolated QA driver before retesting."
+  },
+  {
+    "stage": "regressions",
+    "status": "RECOVERED",
+    "detail": "The full restriction list and a development-only MCP test needed explicit policy handling. Production inventory still rejects arbitrary tools."
+  },
+  {
+    "stage": "browser1",
+    "status": "RECOVERED",
+    "detail": "The QA selector retained an old expected file name. Refused to connect. Corrected the name and kept the exact process and document checks."
+  },
+  {
+    "stage": "read-after-download",
+    "status": "RECOVERED",
+    "detail": "The bound working file and saved copy had different GUIDs. Verified the checkpoint and downloaded GUID matched before and after both SDK reads."
+  },
+  {
+    "stage": "local-report",
+    "status": "RECOVERED",
+    "detail": "Local report initially compared a list path with a tuple. Local file download links also timed out. Fixed the path comparison and verified both embedded downloads by SHA256. No SKP included in Git."
+  },
+  {
+    "stage": "visual",
+    "status": "PARTIAL",
+    "detail": "One additional narrow joint line between side windows. Interior infill uses a distinct material name with the same measured RGBA."
+  },
+  {
+    "stage": "runtime-projection",
+    "status": "PARTIAL",
+    "detail": "In RC local fixture web_search appeared in the registry, not on the wire. Neither web service nor paid inference was exercised."
+  }
+]
