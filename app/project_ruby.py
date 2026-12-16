@@ -214,7 +214,8 @@ class ProjectRubyExecutor:
                                 keep_expectations: list[dict[str, Any]] | None = None,
                                 source_sha256: str = "",
                                 allowed_mutation_names: list[str] | None = None,
-                                allowed_mutation_paths: list[list[str]] | None = None) -> str:
+                                allowed_mutation_paths: list[list[str]] | None = None,
+                                linked_windows: bool = False) -> str:
         helper_path = Path(__file__).resolve().parent / "vendor" / "sketchup_architect" / "scripts" / "model_session.rb"
         # Optional CPAL-1.0 ADAI method library is verified and loaded only in
         # explicitly opted-in local sessions. The official Managed MCP never
@@ -262,14 +263,18 @@ class ProjectRubyExecutor:
             "  end",
             *(
                 ["  edit_scope_before = KStudioPathScopeGuard.capture(root, JSON.parse(" +
-                 self._ruby_string(json.dumps(allowed_mutation_paths, ensure_ascii=False)) + "))"]
+                 self._ruby_string(json.dumps(allowed_mutation_paths, ensure_ascii=False)) +
+                 ("), linked_windows: true)" if linked_windows else "))")]
                 if update_mode == "edit" and allowed_mutation_paths else
                 ["  edit_scope_before = KStudioEditScopeGuard.fingerprints(root)"]
                 if update_mode == "edit" and allowed_mutation_names else []
             ),
             "  oss_method_events = []",
             "  resize_window_bay = lambda do |spec|",
-            "    raise 'A single approved window path is required' unless [spec.fetch('path')] == JSON.parse(" +
+            "    window_paths = [spec.fetch('path')] + spec.fetch('linked', []).map { |entry| entry.fetch('path') }",
+            "    raise 'Linked window proof required' unless (window_paths.length > 1) == " +
+            ("true" if linked_windows else "false"),
+            "    raise 'Exact approved window paths required' unless window_paths == JSON.parse(" +
             self._ruby_string(json.dumps(allowed_mutation_paths or [], ensure_ascii=False)) + ")",
             "    KStudioWindowBay.resize_width(root, spec)",
             "  end",
@@ -516,7 +521,7 @@ class ProjectRubyExecutor:
         return {"success": True, "read_only": True, "root_pid": root_pid, "revision": revision,
                 **arguments, **measurement}
 
-    def run(self, arguments: dict[str, Any]) -> dict[str, Any]:
+    def run(self, arguments: dict[str, Any], *, linked_windows: bool = False) -> dict[str, Any]:
         if (self.project_dir / 'runtime/native-recovery/pending.json').exists():
             raise MCPCallError('Checkpoint recovery is unfinished. Complete recovery before any geometry write; no source was executed.')
         if any(state.get("durability_status") == "unconfirmed" for state in self.ruby_state.values()):
@@ -617,6 +622,12 @@ class ProjectRubyExecutor:
                     raise ValueError(f"allowed_mutation_paths[{index}] is invalid.")
                 allowed_mutation_names.append(parts[0])
             allowed_mutation_names = list(dict.fromkeys(allowed_mutation_names))
+        # This switch is internal to the typed window planner. A raw tool
+        # argument cannot grant a shared-definition edit.
+        if linked_windows and (not mutation_paths or len(mutation_paths) < 2 or len(allowed_mutation_names) != 1
+                               or any(len(p) != 2 for p in mutation_paths)
+                               or not ruby_source.startswith("resize_window_bay.call(JSON.parse(")):
+            raise ValueError("Linked windows require exact measured leaves under one approved part.")
         source_hash = hashlib.sha256(ruby_source.encode("utf-8")).hexdigest()
         new_revision = revision + 1
         previous_source = script_path.read_text(encoding="utf-8") if script_path.is_file() else None
@@ -641,6 +652,7 @@ class ProjectRubyExecutor:
             source_sha256=source_hash,
             allowed_mutation_names=allowed_mutation_names,
             allowed_mutation_paths=mutation_paths,
+            linked_windows=linked_windows,
         )
         transport_path.write_text(transport_script, encoding="utf-8", newline="\n")
 
@@ -830,6 +842,13 @@ class ProjectRubyExecutor:
                     edit_scope_receipt.get("allowed_paths") != mutation_paths or
                     edit_scope_receipt.get("guard") not in {"deep_exact_paths_v2", "deep_exact_paths_graph_v1"}):
                 raise MCPCallError("SketchUp edit scope guard did not confirm unchanged unrelated geometry.")
+            if linked_windows:
+                proofs = edit_scope_receipt.get("shared_definition_proofs", [])
+                if (edit_scope_receipt["guard"] != "deep_exact_paths_graph_v1" or len(proofs) != 1
+                        or proofs[0].get("contract") != "all_document_definition_occurrences_v1"
+                        or sorted(row["path"] for row in proofs[0]["occurrences"]) != sorted(mutation_paths)
+                        or any(row["root_pid"] != root_pid or row["locked"] for row in proofs[0]["occurrences"])):
+                    raise MCPCallError("Shared window occurrence proof missing or inconsistent. Reconcile before retry.")
         method_ledger = owned_readback.get("oss_method_ledger")
         if (not isinstance(method_ledger, dict)
                 or method_ledger.get("schema_version") != 1

@@ -144,6 +144,35 @@ module KStudioWindowBay
     vertices
   end
 
+  # All physical paths are proved separately by the host's graph guard.
+  # Compare each inspected placement as well, including any unused definition
+  # references which are outside the active document hierarchy.
+  def linked_placements(root, part, bay, spec)
+    entries = spec.fetch('linked')
+    before = spec.fetch('before')
+    members = [bay]
+    entries.each do |entry|
+      path = entry.fetch('path')
+      raise 'Linked windows must be siblings' unless path.length == 2 && path.first == part.name
+      sibling = KStudioProfessionalHelpers.named_owned_group(root, path)
+      unless sibling.is_a?(Sketchup::ComponentInstance) && !sibling.locked? &&
+             sibling.definition == bay.definition && sibling.persistent_id == entry.fetch('pid')
+        raise 'Linked window changed or locked. Inspect the full set again.'
+      end
+      world = root.transformation * part.transformation * sibling.transformation
+      current = JSON.parse(JSON.generate(inspect_bay(sibling, world)))
+      unless current == before.merge('origin_world_mm' => entry.fetch('origin_world_mm'))
+        raise 'Linked window moved or changed since inspection'
+      end
+      members << sibling
+    end
+    ids = members.map(&:persistent_id).sort
+    unless ids.uniq == ids && ids == bay.definition.instances.map(&:persistent_id).sort
+      raise 'Not all linked occurrences were confirmed'
+    end
+    members.map { |item| [item, item.transformation.to_a] }
+  end
+
   def resize_width(root, spec)
     path = spec.fetch('path')
     part = KStudioProfessionalHelpers.named_owned_group(root, path.take(1), true)
@@ -169,10 +198,14 @@ module KStudioWindowBay
     jambs = [[frame['min'][0], shifts[0]], [frame['max'][0], shifts[1]]]
     glazing = spec.fetch('pane_shifts_mm')
     changes = {'Wall' => jambs, 'Frame' => jambs + glazing, 'Glass' => glazing}
-    # Detach only the selected instance and its nested groups. The host path
-    # guard separately compares every other instance, material and ancestor.
-    bay.make_unique
-    raise 'Could not isolate the requested window' unless bay.definition.instances.length == 1
+    placements = []
+    if spec.key?('linked')
+      placements = linked_placements(root, part, bay, spec)
+    else
+      # A single exception must first stop sharing the outer definition.
+      bay.make_unique
+      raise 'Could not isolate the requested window' unless bay.definition.instances.length == 1
+    end
     bay.definition.entities.grep(Sketchup::Group).each do |group|
       raise 'Locked bay child' if group.locked?
       group.make_unique
@@ -193,6 +226,13 @@ module KStudioWindowBay
       group.definition.entities.transform_by_vectors(moves.keys, moves.values)
     end
     after = JSON.parse(JSON.generate(inspect_bay(bay, world)))
+    unless placements.empty?
+      unless bay.definition.persistent_id == before['definition_pid'] &&
+             bay.definition.instances.length == placements.size &&
+             placements.all? { |item, pose| item.valid? && item.definition == bay.definition && item.transformation.to_a == pose }
+        raise 'Linked window placement or definition changed during edit'
+      end
+    end
     unless bay.transformation.to_a == old_pose && bay.persistent_id == spec['pid'] &&
            (after['parts']['Frame']['bounds_mm']['size'][0] - spec['width_mm']).abs < 0.11
       raise 'Window position or width did not verify'

@@ -31,6 +31,119 @@ def request(piece=PIECE):
     return {"parts": [{"name": PATH[0], "pieces": [piece]}]}
 
 
+def series():
+    rows = []
+    names = [PATH[1], "piece_0_1", "piece_0_2"]
+    for i, name in enumerate(names):
+        row = divided()
+        row.update(path=[PATH[0], name], persistent_id=800 + i)
+        row["window_bay"].update(origin_world_mm=[0, i*3700, 0], definition_instances=len(names))
+        rows.append(row)
+    return dict(PIECE, linked_targets=names[1:]), rows
+
+
+def test_linked_series_uses_one_delta_and_keeps_explicit_paths(tmp_path, monkeypatch):
+    piece, rows = series()
+    source = su.compile_parts(request(piece), inspection=rows, state=STATE)
+    assert validate_project_ruby_source(su.SCRIPT_ID, source) == source
+    assert source.count("resize_window_bay.call") == 1 and "clear_owned_contents" not in source
+    calls = []
+    def observe(args):
+        row = next(r for r in rows if r["path"] == args["path"])
+        return {"contentItems": [{"text": json.dumps(row)}]}
+    executor = SimpleNamespace(verify_active_model=lambda: {}, ruby_state={su.SCRIPT_ID: dict(STATE)},
+                               inspect_owned=observe,
+                               run=lambda params, **kw: calls.append((params, kw)) or {"success": True})
+    class FakeExecutor(su.ProjectRubyExecutor):
+        def __new__(cls, *args, **kwargs):
+            return executor
+    monkeypatch.setattr(su, "ProjectRubyExecutor", FakeExecutor)
+    surf = su.SUHarnessTools(tmp_path, None).prepare(project_dir=tmp_path, mcp_enabled=True,
+        model_path=tmp_path/"test.skp", model_guid="bound", stage_scoped=True, allowed_parts={PATH[0]})
+    for row in rows:
+        with pytest.raises(ValueError):
+            surf.dispatch("sketchup_apply_parts", request(piece))
+        surf.dispatch("sketchup_inspect_part", {"path": row["path"], "window_bay": True})
+    with pytest.raises(ValueError, match="Preserve the parent"):
+        surf.dispatch("sketchup_apply_parts", request(dict(kind="box", origin=[0,0,0], size=[300,300,300])))
+    assert not calls
+    surf.dispatch("sketchup_apply_parts", request(piece))
+    assert len(calls) == 1 and calls[0][1] == {"linked_windows": True}
+    assert calls[0][0]["allowed_mutation_paths"] == [r["path"] for r in rows]
+    assert calls[0][0]["ruby_source"] == source
+    with pytest.raises(ValueError):
+        surf.dispatch("sketchup_apply_parts", request(piece))
+
+
+@pytest.mark.parametrize("change", ["partial", "external", "wrong_definition", "wrong_path", "wrong_pid",
+                                    "locked", "stale", "rotated", "no_pose", "missing_glass", "unconfirmed"])
+def test_linked_series_rejects_incomplete_or_unrelated_windows(change):
+    piece, rows = series()
+    last = rows[-1]
+    bay = last["window_bay"]
+    state = dict(STATE)
+    if change == "partial":
+        rows.pop()
+        piece["linked_targets"].pop()
+    elif change == "external":
+        bay["definition_instances"] += 1
+    elif change == "wrong_definition":
+        bay["definition_pid"] += 1
+    elif change == "wrong_path":
+        last["path"][0] = "WingWall"
+    elif change == "wrong_pid":
+        last["persistent_id"] = rows[0]["persistent_id"]
+    elif change == "locked":
+        last["locked"] = True
+    elif change == "stale":
+        last["revision"] -= 1
+    elif change == "rotated":
+        bay["axes_in_world"] = [[1,0,0],[0,1,0],[0,0,1]]
+    elif change == "no_pose":
+        del bay["origin_world_mm"]
+    elif change == "missing_glass":
+        del bay["parts"]["Glass"]["pane_caps"]
+    else:
+        state["durability_status"] = "unconfirmed"
+    with pytest.raises(ValueError):
+        su.compile_parts(request(piece), inspection=rows, state=state)
+
+
+@pytest.mark.parametrize("other", [[], None, True, "all", [PATH[1]], ["piece_0","piece_0"],
+                                   ["*"], [["piece_0"]], ["piece_0"]*48])
+def test_linked_targets_cannot_be_inferred_or_broadened(other):
+    with pytest.raises(ValueError):
+        su.validate_parts(request(dict(PIECE, linked_targets=other)))
+
+
+def test_only_typed_opt_in_requests_a_shared_precommit_proof(tmp_path, monkeypatch):
+    from app import project_ruby
+    monkeypatch.setattr(project_ruby, "geometry_helper", lambda *_: None)
+    ex = object.__new__(su.ProjectRubyExecutor)
+    ex.project_id, ex.expected_model_guid = "window-test", "verified"
+    ex.expected_model_path = tmp_path / "blank-disposable.skp"
+    _, rows = series()
+    args = (tmp_path / "resize.rb", tmp_path / "receipt.json", 12, 19)
+    params = dict(update_mode="edit", allowed_mutation_names=[PATH[0]],
+                  allowed_mutation_paths=[r["path"] for r in rows])
+    raw = ex._build_transport_script(*args, **params)
+    assert "linked_windows: true" not in raw
+    assert "(window_paths.length > 1) == false" in raw
+    linked = ex._build_transport_script(*args, linked_windows=True, **params)
+    assert "(window_paths.length > 1) == true" in linked
+    assert linked.index("linked_windows: true") < linked.index("eval(source, binding")
+    assert linked.index("eval(source, binding") < linked.index("KStudioPathScopeGuard.verify!")
+    assert all(r["path"][-1] in linked for r in rows)
+
+
+def test_single_planner_cannot_silently_drop_linked_members():
+    piece, rows = series()
+    with pytest.raises(ValueError):
+        plan_resize(PATH, piece, rows[0], STATE)
+    with pytest.raises(ValueError):
+        su.compile_parts(request(piece), inspection=rows[0], state=STATE)
+
+
 def test_readback_measures_caps_not_just_bounding_dimensions():
     scan = measured()
     assert su.measure_bay(scan)['status'] == 'UNMEASURED'

@@ -19,7 +19,7 @@ from .agent_tools import AgentToolContext
 from . import entry_door, stair_edges
 from .level_joint import SPEC as LEVEL_JOINT_SPEC, TOOL as LEVEL_JOINT_TOOL
 from .project_ruby import ProjectRubyExecutor
-from .window_edit import check_resize, plan_resize, measure_bay
+from .window_edit import check_resize, plan_window_edit, measure_bay
 from .architecture_review import check_frame, fit_camera
 
 NAMES = frozenset({"sketchup_model_state", "sketchup_apply_parts", "sketchup_inspect_part", "sketchup_view", "sketchup_save_plan", LEVEL_JOINT_TOOL})
@@ -222,6 +222,7 @@ def piece_schema():
                   alpha={"type": "number"}, glass_alpha={"type": "number"}, glass_thickness_mm={"type": "number"},
                   color=rgb, frame_color=rgb, glass_color=rgb, rotation_deg={"type": "number"},
                   smooth={"type": "boolean"}, target={"type": "string"},
+                  linked_targets={"type": "array", "minItems": 1, "maxItems": 47, "items": {"type": "string"}},
                   anchor={"type": "string", "enum": ["left", "center", "right"]})
     return {"type": "object", "properties": fields, "required": ["kind"], "additionalProperties": False}
 
@@ -294,7 +295,7 @@ def validate_parts(arguments):
                 raise ValueError(f"{name}.pieces[{index}] needs one documented kind: " + ", ".join(PIECE_FIELDS))
             if kind == "resize_window":
                 if len(parts) != 1 or len(pieces) != 1:
-                    raise ValueError("Resize exactly one window per operation. No other parts or pieces.")
+                    raise ValueError("Submit one window edit per operation. No other parts or pieces.")
                 check_resize(piece)
                 continue
             optional={"kind", "color", "alpha", "repeat", "step", "rotation_deg", "smooth"}
@@ -393,7 +394,7 @@ def compile_parts(arguments, *, inspection=None, state=None):
 def _compile_validated(parts, inspection, state):
     piece = parts[0]["pieces"][0]
     if piece["kind"] == "resize_window":
-        spec = plan_resize([parts[0]["name"], piece["target"]], piece, inspection, state or {})
+        spec = plan_window_edit(parts[0]["name"], piece, inspection, state or {})
         literal = ProjectRubyExecutor._ruby_string(json.dumps(spec, ensure_ascii=True, allow_nan=False))
         return "resize_window_bay.call(JSON.parse(" + literal + "))\n"
     literal = ProjectRubyExecutor._ruby_string(json.dumps(parts, ensure_ascii=True, allow_nan=False))
@@ -604,6 +605,8 @@ def tool_specs(writing=True, planning=False):
             "Normal pieces replace a whole part. For just one existing window width, NEVER replace its part. "
             "First sketchup_inspect_part(path=[part,target],window_bay=true), then submit only one piece "
             "kind=resize_window, target=exact child name, width_mm=final wall opening width, anchor=left/center/right fixed in local X. "
+            "Only for a requested linked change, inspect every occurrence of one definition in this part, "
+            "then add linked_targets=[all other exact child names]. Never guess or detach the series one by one. "
             "No other keys or pieces. If unsafe stop, do not widen the scope. "
             "Keep terraces, roof, slabs and entrance separate. Max three successful writes per part per task. "
             "Returns actual commit, KEEP and checkpoint evidence. No code accepted."
@@ -726,22 +729,30 @@ class SUHarnessTools:
                             local_only.add(p["name"])
                 checked = validate_parts(data)
                 first = checked[0]["pieces"][0]
-                target = None
+                targets = []
+                inspection = None
                 if first["kind"] == "resize_window":
-                    target = [checked[0]["name"], first["target"]]
-                    if not allowed_parts or target[0] not in allowed_parts:
+                    parent = checked[0]["name"]
+                    if not allowed_parts or parent not in allowed_parts:
                         raise ValueError("Window edit requires an explicitly approved part.")
+                    targets = [[parent, child] for child in check_resize(first)]
+                    snapshots = []
+                    for path in targets:
+                        measured_root, row = measured_bays.get(tuple(path), (None, None))
+                        if measured_root != state.get("root_pid") or not row:
+                            raise ValueError("Inspect this exact unlocked bay at the current revision with window_bay=true first.")
+                        snapshots.append(row)
+                    inspection = snapshots if len(targets) > 1 else snapshots[0]
                 elif any(p["name"] in local_only for p in checked):
-                    raise ValueError("Single-window edit in progress. Preserve the parent and its other windows.")
-                measured_root, inspection = measured_bays.get(tuple(target), (None, None)) if target else (None, None)
-                source = _compile_validated(checked, inspection if measured_root == state.get("root_pid") else None, state)
+                    raise ValueError("Window edit in progress. Preserve the parent and its other windows.")
+                source = _compile_validated(checked, inspection, state)
                 if any(writes.get(p['name'],0)>=3 for p in arguments['parts']):
                     raise ValueError('Correction limit reached for this part. Preserve the current model, inspect once and report remaining mismatches; no further cosmetic rewriting this task.')
                 params = {"script_id":SCRIPT_ID,"ruby_source":source,"update_mode":"edit" if state.get("root_pid") else "replace"}
                 if state.get("root_pid"):
-                    params["allowed_mutation_paths"] = [target] if target else [[p["name"]] for p in arguments["parts"]]
+                    params["allowed_mutation_paths"] = targets or [[p["name"]] for p in arguments["parts"]]
                 measured_bays.clear()
-                result = executor.run(params)
+                result = executor.run(params, linked_windows=True) if len(targets) > 1 else executor.run(params)
                 if result.get('success') is not False:
                     for part in arguments['parts']:writes[part['name']]=writes.get(part['name'],0)+1
                     quality['writes'].append({'parts':[p['name'] for p in arguments['parts']],

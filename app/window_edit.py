@@ -1,17 +1,24 @@
-"""Derive a bounded window edit from a current native inspection, not model-supplied geometry."""
+"""Derive an exact single or linked window edit from live native inspections."""
 import math
 import re
 
 
 def check_resize(piece):
-    if set(piece) != {"kind", "target", "width_mm", "anchor"}:
-        raise ValueError("resize_window needs only kind, target, final width_mm and anchor.")
-    if not isinstance(piece["target"], str) or not re.fullmatch(r"piece_[0-9]{1,3}(?:_[0-9]{1,2})?", piece["target"]):
+    if set(piece) - {"linked_targets"} != {"kind", "target", "width_mm", "anchor"}:
+        raise ValueError("resize_window needs kind, target, final width_mm, anchor and optionally linked_targets.")
+    linked = piece.get("linked_targets", [])
+    if "linked_targets" in piece and (not isinstance(linked, list) or not 1 <= len(linked) <= 47):
+        raise ValueError("Include 1..47 other exact child names for a linked edit, or omit linked_targets.")
+    targets = [piece["target"], *linked]
+    if any(not isinstance(t, str) or not re.fullmatch(r"piece_[0-9]{1,3}(?:_[0-9]{1,2})?", t) for t in targets):
         raise ValueError("Use the exact observed window_bay child name, e.g. piece_0_2.")
+    if len(targets) != len(set(targets)):
+        raise ValueError("List each linked window exactly once.")
     if type(piece["width_mm"]) not in (float, int) or not 1 <= piece["width_mm"] <= 100000:
         raise ValueError("width_mm must be the final wall opening width in mm.")
     if piece["anchor"] not in ("left", "center", "right"):
         raise ValueError("Choose one fixed local anchor: left, center, right.")
+    return targets
 
 
 def _box(row):
@@ -123,6 +130,8 @@ def _pane_shifts(columns, left, change):
 
 def plan_resize(path, piece, inspection, state):
     check_resize(piece)
+    if "linked_targets" in piece or path[-1] != piece["target"]:
+        raise ValueError("Single-window plan requires the exact observed target.")
     try:
         if (not isinstance(inspection, dict) or inspection.get("path") != path
                 or not state.get("root_pid") or type(state.get("revision")) is not int
@@ -161,3 +170,35 @@ def plan_resize(path, piece, inspection, state):
     return {"path": path, "pid": inspection["persistent_id"], "before": bay,
             "pane_shifts_mm": _pane_shifts(columns, left, change),
             "shift_mm": [left, right], "width_mm": piece["width_mm"]}
+
+
+def plan_window_edit(parent, piece, inspection, state):
+    """A linked edit names every occurrence. Never infer membership from similar geometry."""
+    targets = check_resize(piece)
+    if len(targets) == 1:
+        return plan_resize([parent, targets[0]], piece, inspection, state)
+    if not isinstance(inspection, list) or len(inspection) != len(targets):
+        raise ValueError("Inspect every linked window at the current revision before a linked edit.")
+    single = {k: v for k, v in piece.items() if k != "linked_targets"}
+    result = None
+    seen = set()
+    for name, row in zip(targets, inspection):
+        plan = plan_resize([parent, name], dict(single, target=name), row, state)
+        bay = plan["before"]
+        origin = bay.get("origin_world_mm")
+        if (not isinstance(origin, list) or len(origin) != 3 or
+                any(type(v) not in (int, float) or not math.isfinite(v) for v in origin)
+                or type(bay.get("definition_instances")) is not int
+                or bay["definition_instances"] != len(targets) or plan["pid"] in seen
+                or measure_bay(row)["status"] != "ALIGNED"):
+            raise ValueError("Require the complete measured set of distinct linked windows. Preserve other bays.")
+        seen.add(plan["pid"])
+        if result is None:
+            result = dict(plan, linked=[])
+        else:
+            # Same native definition and local frame. Pass only the pose difference
+            # to the native guard so a large grid need not duplicate every pane.
+            if bay != dict(result["before"], origin_world_mm=origin):
+                raise ValueError("All linked windows must share one definition, orientation and pane layout.")
+            result["linked"].append({"path": plan["path"], "pid": plan["pid"], "origin_world_mm": origin})
+    return result

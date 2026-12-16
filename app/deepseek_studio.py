@@ -61,6 +61,8 @@ For continued construction or local changes use edit with exact allowed_mutation
                         'Do not infer wall clearance or door swing from a frame check. '
                         'For only one window width, read the edit skill. Resolve the exact bay in world space using '
                         'sketchup_inspect_part with window_bay=true, then use resize_window alone on that child. '
+                        'For an explicitly requested linked width, inspect each sibling and use one resize_window '
+                        'with linked_targets naming all other occurrences of the same definition. Never split the series. '
                         'Never substitute a replacement of its parent. The typed host sets the mutation paths. '
                         'Reinspect the anchor, adjacent bays and KEEP after the change. If a receipt is uncertain, '
                         'reconcile the current revision before any further writes.')

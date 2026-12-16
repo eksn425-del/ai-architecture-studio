@@ -95,7 +95,7 @@ module KStudioPathScopeGuard
     end
   end
 
-  def capture(root, paths, phase: :before)
+  def capture(root, paths, phase: :before, linked_windows: false)
     paths!(paths)
     model = root.model
     # Optional HOST-owned per-project authorization. A Builder declaration must
@@ -106,6 +106,11 @@ module KStudioPathScopeGuard
     if File.file?(policy_file)
       policy = JSON.parse(File.read(policy_file, encoding: 'UTF-8'))
       validate_authorization!(policy, paths, model.path, root.persistent_id)
+      if linked_windows
+        raise 'Active host policy does not allow this linked set' unless
+          policy['scope_contract'] == KStudioPathScopeGraphGuard::CONTRACT &&
+          (paths - policy.fetch('shared_definition_edit_paths', [])).empty?
+      end
       if policy['scope_contract'] == 'deep_exact_paths_graph_v1'
         return KStudioPathScopeGraphGuard.capture(root, paths, policy, phase: phase)
       end
@@ -116,6 +121,15 @@ module KStudioPathScopeGuard
         protected_node(KStudioProfessionalHelpers.inspect_named_owned_group(root, path, 0, 1, true))
       end
     elsif phase == :before
+      if linked_windows
+        # The typed host supplies all measured leaves. No policy file is
+        # persisted or widened. Prove the whole document before and after.
+        policy = {'status' => 'active', 'model_path' => model.path, 'root_pid' => root.persistent_id,
+                  'allowed_paths' => paths, 'shared_definition_edit_paths' => paths,
+                  'scope_contract' => KStudioPathScopeGraphGuard::CONTRACT}
+        snapshot = KStudioPathScopeGraphGuard.capture(root, paths, policy, phase: phase)
+        return snapshot.merge(transaction_linked_policy: policy)
+      end
       # No narrower HOST policy is active. The already-approved writer turn
       # declares exact mutation paths; HOST readback verifies absent leaves and
       # binds a transaction-local creation policy to this model and root. Reuse
@@ -173,12 +187,13 @@ module KStudioPathScopeGuard
   end
 
   def verify!(root, before, paths)
-    if before[:transaction_creation_policy]
+    key = before[:transaction_linked_policy] ? :transaction_linked_policy : :transaction_creation_policy
+    if before[key]
       policy_file = File.join(File.dirname(File.dirname(File.dirname(root.model.path))), 'runtime', 'active_edit_scope.json')
-      raise 'Host edit policy changed during creation' if File.file?(policy_file)
-      policy = before[:transaction_creation_policy]
+      raise 'Host edit policy changed during the transaction' if File.file?(policy_file)
+      policy = before[key]
       after = KStudioPathScopeGraphGuard.capture(root, paths, policy, phase: :after)
-      after[:transaction_creation_policy] = policy
+      after[key] = policy
       return compare!(before, after, paths)
     end
     compare!(before, capture(root, paths, phase: :after), paths)
