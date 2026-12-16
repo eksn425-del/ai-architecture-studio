@@ -10,6 +10,8 @@ import hashlib
 import json
 
 EFFORTS = ('provider-default', 'low', 'high')
+ASTRA_ENDPOINT = 'https://api.openai.com/v1'
+ASTRA_MODEL = 'gpt-6.3-astra'
 
 
 @dataclass(frozen=True)
@@ -36,15 +38,17 @@ class EffectiveConfiguration:
         return None if self.requested_effort == 'provider-default' else self.requested_effort
 
     def evidence(self):
+        official_astra = (self.endpoint, self.model, self.protocol) == (ASTRA_ENDPOINT, ASTRA_MODEL, 'openai-responses')
         return {'requested': {'model': self.model, 'protocol': self.protocol,
                              'reasoning_effort': self.requested_effort},
                 'effective': {**asdict(self), 'sdk_reasoning_effort': self.sdk_effort,
                               'wire_reasoning_effort': None if self.sdk_effort == 'off' else self.sdk_effort},
                 'reported': {'model': None, 'reasoning_effort': None, 'context_window': None},
                 'supported_efforts': list(EFFORTS),
-                'provider': 'bai' if self.endpoint=='https://api.b.ai/v1' else 'deepseek' if self.endpoint.rstrip('/')=='https://api.deepseek.com' else 'user-configured',
-                'accepted_runtime_version':'0.2.1-rc.5 (offline wire only)',
-                'capability_evidence':{'provider_declaration':None,'user_declaration':self.capability_source=='user_declared_unverified',
+                'provider': 'openai' if official_astra else 'bai' if self.endpoint=='https://api.b.ai/v1' else 'deepseek' if self.endpoint.rstrip('/')=='https://api.deepseek.com' else 'user-configured',
+                # A connection does not prove which runtime was started.
+                'accepted_runtime_version':None,
+                'capability_evidence':{'provider_declaration':'https://developers.openai.com/api/docs/models/gpt-6.3-astra' if official_astra else None,'user_declaration':self.capability_source=='user_declared_unverified',
                     'offline_contract':'DSH serializer; not this endpoint','live_request':None,'live_modeling':None,
                     'image_formats':['PNG','JPEG','WEBP','GIF frame 0 converted to PNG'],
                     'max_image_bytes':25*1024*1024,'max_decoded_pixels':40000000,
@@ -74,16 +78,20 @@ def resolve_configuration(connection):
     if effort not in EFFORTS:
         raise ValueError('当前 DeepSeek Harness 接入支持供应商默认、Low、High；该连接档位尚未验证，未自动替换。')
     known = endpoint == 'https://api.b.ai/v1' and model == 'deepseek-v4.1-flash'
+    astra = (endpoint == ASTRA_ENDPOINT and connection['model'] in (ASTRA_MODEL, 'openai/'+ASTRA_MODEL)
+             and connection.get('mode') == 'codex-responses' and connection.get('compatibility_acknowledged') is True)
+    # K Studio's local working limits, independent of the vendor's maximum.
+    documented = known or astra
     caps = json.loads(connection.get('capabilities_json') or '{}')
     if not isinstance(caps, dict) or set(caps) - {'context_window', 'max_output_tokens', 'vision', 'tools', 'streaming'}:
         raise ValueError('模型能力参数格式不正确。')
-    window = caps.get('context_window', 131072 if known else 16384)
-    output = caps.get('max_output_tokens', 32768 if known else 4096)
+    window = caps.get('context_window', 131072 if documented else 16384)
+    output = caps.get('max_output_tokens', 32768 if documented else 4096)
     if type(window) is not int or not 8192 <= window <= 2_000_000:
         raise ValueError('上下文容量需为8192至2000000的整数。')
     if type(output) is not int or not 256 <= output <= min(32768, window // 2):
         raise ValueError('输出上限需为256至32768的整数，且不超过上下文容量的一半。')
-    values = [caps.get(k, known) for k in ('vision', 'tools', 'streaming')]
+    values = [caps.get(k, documented) for k in ('vision', 'tools', 'streaming')]
     if any(type(v) is not bool for v in values):
         raise ValueError('图像、工具和流式能力必须明确为true或false。')
     retries=connection.get('request_retries', 2)
@@ -92,5 +100,5 @@ def resolve_configuration(connection):
     return EffectiveConfiguration(endpoint, model,
         'openai-responses' if connection.get('mode') == 'codex-responses' else 'openai-completions',
         effort, window, output, *values,
-        'user_declared_unverified' if caps else 'historical_local_configuration' if known else 'conservative_unverified_default',
+        'user_declared_unverified' if caps else 'official_documentation_unverified' if astra else 'historical_local_configuration' if known else 'conservative_unverified_default',
         'NOT_RUN' if caps or not known else 'HISTORICAL_LOCAL_MODELING_ONLY', retries)

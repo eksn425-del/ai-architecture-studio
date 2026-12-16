@@ -114,8 +114,34 @@ const KStudioConnections = (() => {
   });
   for (const field of ["context", "output", "vision", "tools", "streaming"]) node(field).addEventListener("input", () => { capabilitiesChanged = true; });
   node("saved").addEventListener("change", () => edit(node("saved").value));
-  node("mode").addEventListener("change", protocol);
-  for (const field of ["base", "model"]) node(field).addEventListener("input", keyHint);
+  function destinationChanged() {
+    const direct = node("mode").value === "codex-responses" &&
+      node("base").value.trim().replace(/\/+$/, "") === "https://api.openai.com/v1" &&
+      node("model").value.trim().replace(/^openai\//, "") === "gpt-6.3-astra";
+    const bai = node("mode").value === "bai" &&
+      node("model").value.trim().replace(/^openai\//, "") === "deepseek-v4.1-flash";
+    // Never send a key or a custom capability declaration to a different destination.
+    node("key").value = "";
+    node("ack").checked = false;
+    node("context").value = node("output").value = "";
+    for (const field of ["vision", "tools", "streaming"]) node(field).checked = direct || bai;
+    capabilitiesChanged = false;
+    node("effective").textContent = direct
+      ? "使用独立 OpenAI API Key。图片和工具能力依据官方文档，尚未实测。保存不会发送请求。"
+      : "连接已变更，请重新核对模型能力并填写对应的 Key。";
+    keyHint();
+  }
+  node("astra").addEventListener("click", () => {
+    edit(null);
+    node("name").value = "GPT-6.3 Astra";
+    node("mode").value = "codex-responses";
+    protocol();
+    node("base").value = "https://api.openai.com/v1";
+    node("model").value = "gpt-6.3-astra";
+    destinationChanged();
+  });
+  node("mode").addEventListener("change", () => { protocol(); destinationChanged(); });
+  for (const field of ["base", "model"]) node(field).addEventListener("input", destinationChanged);
   node("use").addEventListener("click", () => run(() => api("/api/model-connections/active", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({id:editingId})})));
   node("disconnect").addEventListener("click", () => run(() => api("/api/model-connections/active", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({id:null})})));
   node("remove").addEventListener("click", () => {

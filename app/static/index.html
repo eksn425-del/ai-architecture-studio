@@ -9,6 +9,7 @@
   <p class="connection-intro">选择自己的模型服务。Key 由当前 Windows 用户加密保存在本机，关闭重开后仍然保留。</p>
   <p id="connection-summary" role="status"></p>
   <label for="connection-saved">已保存的连接</label><select id="connection-saved"><option value="">＋ 添加 API 连接</option></select>
+  <button id="connection-astra" type="button" class="button-quiet">新增 OpenAI · GPT-6.3 Astra（实验）</button>
   <div class="connection-toolbar"><button id="connection-use" type="button" class="button-quiet">使用此连接</button><button id="connection-remove" type="button" class="button-quiet">移除此连接</button><button id="connection-disconnect" type="button" class="button-quiet">暂不使用 API</button></div>
   <div class="connection-divider"><label for="connection-name">连接名称</label><input id="connection-name" maxlength="80" required placeholder="例如：我的设计模型">
   <label for="connection-mode">服务商与协议</label><select id="connection-mode"><option value="compatible">自定义 · Chat Completions 兼容 API</option><option value="deepseek">DeepSeek 官方</option><option value="bai">B.AI · Chat Completions</option><option value="codex-responses">高级 · Responses API</option></select>

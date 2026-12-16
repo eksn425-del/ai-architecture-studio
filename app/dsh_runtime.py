@@ -16,6 +16,23 @@ from .codex_provider import redact
 from .harness_task_anchor import task_anchor, runtime_failure_detail
 
 
+def node_package_version(launcher):
+    """Report only local npm metadata, never invent a runtime or a provider version."""
+    import re
+    try:
+        launcher = Path(launcher)
+        if launcher.name.lower() != 'dsh.cmd':
+            return None
+        manifest = launcher.parent / 'node_modules/@deepseek-ai/dsh/package.json'
+        data = json.loads(manifest.read_text(encoding='utf-8'))
+        if (data.get('name') == '@deepseek-ai/dsh' and
+                re.fullmatch(r'\d+\.\d+\.\d+(?:-[\w.-]+)?', data.get('version',''))):
+            return data['version']
+    except (OSError, ValueError, AttributeError, TypeError):
+        pass
+    return None
+
+
 def host_refusal(error, path):
     """Allowlisted diagnostics only: never serialize arbitrary request/error text."""
     reason = str(error)
@@ -94,7 +111,8 @@ def write_profile(path, *, api_base, model, protocol="openai-responses", max_tok
         path.parent.mkdir(parents=True,exist_ok=True)
         path.write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding='utf-8')
         return
-    rows=[{"id":name,"disabled":True} for name in DISABLED]
+    from .dsh_security import MODELING_EXCLUSIONS
+    rows=[{"id":name,"disabled":True} for name in (*DISABLED, *MODELING_EXCLUSIONS)]
     rows += [
         {"id":"llm-pi-ai","config":{"providers":{"kstudio-bai":{"apiKeyEnv":"KSTUDIO_DSH_API_KEY","api":protocol,"baseURL":api_base,
             "models":[effective_configuration.model_descriptor()],"retryPolicy":provider_retry_policy(effective_configuration.request_retries)}}}},
@@ -123,6 +141,7 @@ class DSHHostSession:
         self.test_budget=TestBatchBudget.configured(effective_configuration,workspace)
         self.source_manifest=source_manifest or []
         self.effective_configuration=effective_configuration
+        self.node_package_version=node_package_version(dsh_bin)
         max_tokens=effective_configuration.max_output_tokens
         self.reasoning_effort=reasoning_effort
         self.home,self.workspace=Path(home),Path(workspace)
@@ -284,7 +303,8 @@ class DSHHostSession:
             self.close()
             raise
         from .dsh_security import evidence
-        self.record({'event':'runtime_initialized','engine':'deepseek-harness-sdk','profile':'sdk','tools':self.inventory,'execution_security':evidence()})
+        self.record({'event':'runtime_initialized','engine':'deepseek-harness-sdk','profile':'sdk',
+                     'node_package_version':self.node_package_version,'tools':self.inventory,'execution_security':evidence()})
 
     def run(self, *, prompt, images, session_id=None):
         self.task_anchor = task_anchor(prompt)

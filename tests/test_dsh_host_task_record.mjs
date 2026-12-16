@@ -29,9 +29,9 @@ test('official plugin keeps host provenance in system section without adding too
  }
 });
 
-test('full SDK keeps native tools and observes later MCP generations',async()=>{
+test('only trusted development starts with native file tools and observes later MCP generations',async()=>{
  const originalFetch=globalThis.fetch;
- const keys=['KSTUDIO_TOOLS_URL','KSTUDIO_TOOLS_TOKEN','KSTUDIO_DSH_CAPABILITIES'];
+ const keys=['KSTUDIO_TOOLS_URL','KSTUDIO_TOOLS_TOKEN','KSTUDIO_DSH_CAPABILITIES','KSTUDIO_DSH_EXECUTION_POLICY'];
  const old=Object.fromEntries(keys.map(k=>[k,process.env[k]]));
  const registered=[{name:'read'},{name:'subagent'}], snapshots=[], sections=[];
  let changed;
@@ -43,8 +43,14 @@ test('full SDK keeps native tools and observes later MCP generations',async()=>{
   return {ok:true,json:async()=>url.endsWith('/tools')?[]:url.endsWith('/task')?{instructions:'Architectural extension'}:{ok:true}};
  };
  try{
-  await apply({tools:{register:x=>registered.push(x),schemas:()=>registered},attachments:{},
-    systemPrompt:{section:x=>sections.push(x)},on:(event,handler)=>{if(event==='tools/change')changed=handler;}});
+  const context={tools:{register:x=>registered.push(x),schemas:()=>registered},attachments:{},
+    systemPrompt:{section:x=>sections.push(x)},on:(event,handler)=>{if(event==='tools/change')changed=handler;}};
+  process.env.KSTUDIO_DSH_EXECUTION_POLICY='production-file-proxy';
+  await assert.rejects(apply(context), /Unreviewed tools/);
+  assert.equal(snapshots.length,0);
+  sections.length=0;
+  process.env.KSTUDIO_DSH_EXECUTION_POLICY='trusted-development';
+  await apply(context);
   registered.push({name:'mcp__adai__sketchup_project_begin'});changed();
   await new Promise(resolve=>setImmediate(resolve));
   assert.deepEqual(snapshots.at(-1),registered.map(x=>x.name));

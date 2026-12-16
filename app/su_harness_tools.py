@@ -16,7 +16,7 @@ import uuid
 from pathlib import Path
 
 from .agent_tools import AgentToolContext
-from . import entry_door, stair_edges
+from . import entry_door, stair_edges, window_joint
 from .level_joint import SPEC as LEVEL_JOINT_SPEC, TOOL as LEVEL_JOINT_TOOL
 from .project_ruby import ProjectRubyExecutor
 from .window_edit import check_resize, plan_window_edit, measure_bay
@@ -209,7 +209,7 @@ def piece_schema():
                   axis={"type":"string", "enum":["x","y","z"]},
                   count={"type":"integer", "minimum":2, "maximum":100},
                   opening={**point, "minItems": 4, "maxItems": 4},
-                  mullions=ratios, transoms=ratios,
+                  mullions=ratios, transoms=ratios, return_start_mm={"type":"number","minimum":1},
                   leaves={"type":"integer", "enum":[1, 2]}, transom_mm={"type":"number", "minimum":0},
                   vertices={"type": "array", "items": point, "minItems": 3, "maxItems": 48},
                   segments={"type": "array", "minItems": 2, "maxItems": 32,
@@ -314,7 +314,7 @@ def validate_parts(arguments):
             if kind=='profile':optional.add('samples')
             if kind == "window_bay":
                 optional = (optional - {"alpha", "smooth"}) | {
-                    "frame_color", "glass_color", "glass_alpha", "glass_thickness_mm", "mullions", "transoms"}
+                    "frame_color", "glass_color", "glass_alpha", "glass_thickness_mm", "mullions", "transoms", "return_start_mm"}
             if kind == "stair_flight":
                 optional -= {"repeat", "step", "smooth"}
             missing, extra = required - piece.keys(), piece.keys() - (required | optional)
@@ -365,6 +365,20 @@ def validate_parts(arguments):
                 piece["door_members"] = groups
                 count += len(groups) + sum(len(v) for v in groups.values())
             if kind == "window_bay":
+                if min(vector(piece["size"], "size")) < 1:
+                    raise ValueError("Window wall dimensions must each be at least 1 mm.")
+                if "return_start_mm" in piece:
+                    vector(piece["origin"], "origin")
+                    if not isinstance(piece["opening"],list) or len(piece["opening"])!=4:
+                        raise ValueError("Expected four opening coordinates.")
+                    number(piece["opening"][0], "offset")
+                    strip = window_joint.plan_return(piece,repeat,step,rotation)
+                    # Appended solids undergo the normal validation, material,
+                    # operation limits and native checkpoint, like user boxes.
+                    if strip:
+                        if len(pieces)>=300:
+                            raise ValueError("No room in this part for interior jambs.")
+                        pieces.append(strip)
                 validate_window_bay(piece, repeat, step, rotation)
                 count += (len(piece.get("pane_rectangles", [None])) - 1) * repeat
                 bay_count += 1
@@ -392,6 +406,7 @@ def compile_parts(arguments, *, inspection=None, state=None):
 
 
 def _compile_validated(parts, inspection, state):
+    window_joint.preflight(parts, new_root=state is not None and not state.get("root_pid"))
     piece = parts[0]["pieces"][0]
     if piece["kind"] == "resize_window":
         spec = plan_window_edit(parts[0]["name"], piece, inspection, state or {})
@@ -579,6 +594,7 @@ def tool_specs(writing=True, planning=False):
             "profile(segments: 2..32 closed coplanar cubic Bezier segments of four XYZ points, extrude, samples default 8, max 256 sampled vertices). "
             "window_bay (SketchUp 2022+ API): origin at the outer lower left, size[width,thickness,height] along +X,+Y,+Z, "
             "opening[offset_from_left,sill,width,height], frame_width_mm, frame_depth_mm, recess_mm. "
+            "For a new perpendicular return at local X start, specify return_start_mm=measured setback with UNTRIMMED size, offset and origin. Full-width step along +local X retains shared windows and fills intermediate jambs. Never combine with a manual trim. "
             "Use for a straight opaque wall with one fully enclosed rectangular window; it creates separate solid Wall, Frame and Glass. "
             "Optional frame_color, glass_color (RGB), glass_alpha and glass_thickness_mm (default 6). "
             "For visible divisions use mullions (X from left) and transoms (Z from bottom), each up to five ascending "
@@ -616,6 +632,11 @@ def tool_specs(writing=True, planning=False):
                 "additionalProperties": False}}, "construction_stage": {"type": "string", "enum": list(STAGES),
                     "description": "Optional label for the current bounded construction stage."}},
                 "required": ["parts"], "additionalProperties": False}})
+    inspect = next(s for s in specs if s["name"] == "sketchup_inspect_part")
+    inspect["inputSchema"]["properties"]["joint_with"] = {
+        "type":"array", "minItems":1, "maxItems":8, "items":{"type":"string"},
+        "description":"Exact path of the perpendicular return bay. Use path for the through bay. No other options."}
+    inspect["description"] += " At a window wall corner, use path and joint_with together to measure solid overlap, gaps and opening blockage."
     return specs if planning else [s for s in specs if s['name']!='sketchup_save_plan']
 
 
@@ -660,6 +681,24 @@ class SUHarnessTools:
                 if arguments: raise ValueError("No arguments accepted.")
                 return {"success":True, "identity":identity, "script_id":SCRIPT_ID, "revision":state.get("revision",0), "root_pid":state.get("root_pid")}
             if name == "sketchup_inspect_part":
+                if "joint_with" in arguments:
+                    if set(arguments) != {"path","joint_with"}:
+                        raise ValueError("Use only path and joint_with for one window corner.")
+                    paths = window_joint.paths(arguments["path"],arguments["joint_with"])
+                    check = {"kind":"window_joint", "paths":paths, "status":"RECHECK",
+                             "root_pid":state.get("root_pid"), "revision":state.get("revision")}
+                    quality.setdefault("window_checks", []).append(check)
+                    for path in paths:
+                        measured_bays.pop(tuple(path),None)
+                    result = executor.inspect_owned({**arguments, "script_id": SCRIPT_ID, "limit": 1})
+                    if result.get("success") is not False and result.get("contentItems"):
+                        snapshot = json.loads(result["contentItems"][0]["text"])
+                        if (snapshot.get("read_only") is not True or snapshot.get("path") != paths[0]
+                                or snapshot.get("revision") != check["revision"]):
+                            raise ValueError("Corner identity changed. Inspect both window walls again.")
+                        check.update(window_joint.measure(snapshot.get("joint_samples"),paths))
+                        result["contentItems"][0]["text"] = json.dumps({"read_only": True, "native_quality":check}, ensure_ascii=False)
+                    return result
                 if "path" not in arguments or set(arguments) - {"path", "window_bay", "door_set", "offset", "stair_rails"}:
                     raise ValueError("Provide a path and optional window_bay, door_set, stair_rails or offset.")
                 if "stair_rails" in arguments:

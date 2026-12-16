@@ -33,7 +33,7 @@ from .workflow_context import WorkflowMode, ToolProfile, workflow_reference_cate
 
 def requires_responses_tools(model: str) -> bool:
     # Official GPT-6 docs: Chat Completions supports conversation, not tools.
-    return model.removeprefix("openai/") in {"gpt-6.1-sol", "gpt-6-astra"}
+    return model.removeprefix("openai/") in {"gpt-6.1-sol", "gpt-6-astra", "gpt-6.3-astra"}
 
 
 class ProviderContractRejected(NativeAgentUnavailable):

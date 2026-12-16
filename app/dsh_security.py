@@ -6,7 +6,12 @@ uses the reviewed workspace proxy; native writes use ProjectRuby only.
 """
 import os
 
-RESTRICTED_PLUGINS = tuple('tool-plugin-manager plugin-manager config-editor settings remote-access typert-gateway tool-workflow tool-working-directory tool-bash tool-pwsh tool-jobs tool-fs tool-fs-search workspace-dependencies skill-office agent-instructions'.split())
+# SDK 0.3 registers these even without a workspace or a remote session.
+# Use the host approval flow. No background schedules, second task writer,
+# office processing or runtime inspection in a modeling session.
+MODELING_EXCLUSIONS = tuple('tool-cordis tool-ask-user present tool-schedule tool-document tool-agent-team action-cards creation-recommendations plugin-recommendations'.split())
+
+RESTRICTED_PLUGINS = tuple('tool-plugin-manager plugin-manager config-editor settings remote-access typert-gateway tool-workflow tool-working-directory tool-bash tool-pwsh tool-jobs tool-fs tool-fs-search workspace-dependencies skill-office agent-instructions'.split()) + MODELING_EXCLUSIONS
 
 
 def execution_policy():

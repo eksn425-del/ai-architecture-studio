@@ -1,5 +1,5 @@
 import {installTestBudget} from './dsh_test_budget.mjs';
-import {toolDenial} from './dsh_tool_policy.mjs';
+import {toolDenial, assertModelingInventory} from './dsh_tool_policy.mjs';
 // Thin official DSH plugin: forward the host's fixed tool catalog, never run code.
 export const name = 'kstudio-host-tools';
 export const inject = ['tools', 'attachments', 'systemPrompt'];
@@ -21,6 +21,18 @@ export function hostRefusalError(status, payload) {
   error.name='KStudioHostRefusal';error.code=code;error.retryable=false;
   return error;
 }
+// DSH 0.2 exposes projected schemas, 0.3 exposes definitions from the root
+// registry. Never reconstruct this list from the tools we *tried* to install.
+export function registeredToolNames(tools) {
+  const entries = typeof tools.schemas === 'function' ? tools.schemas() : tools.getAll?.();
+  if (!Array.isArray(entries) || entries.some(t => typeof t?.name !== 'string' || !t.name.trim())) {
+    throw new Error('DSH did not expose a readable tool registry');
+  }
+  const names = entries.map(t => t.name);
+  if (new Set(names).size !== names.length) throw new Error('Ambiguous DSH tool registration');
+  return names;
+}
+
 export async function apply(ctx) {
   const url = process.env.KSTUDIO_TOOLS_URL;
   const token = process.env.KSTUDIO_TOOLS_TOKEN;
@@ -63,9 +75,13 @@ export async function apply(ctx) {
       }
     });
   }
-  const actual=ctx.tools.schemas().map(tool=>tool.name);
-  if(process.env.KSTUDIO_DSH_CAPABILITIES !== 'full' && actual.some(n=>!specs.some(s=>s.name===n))) throw new Error('Unexpected model-visible tools: '+actual.join(', '));
-  await call('/inventory',{names:actual});
+  const hostNames=new Set(specs.map(s=>s.name));
+  function inspectRegistry() {
+    const names=registeredToolNames(ctx.tools);
+    assertModelingInventory(names,hostNames,process.env.KSTUDIO_DSH_CAPABILITIES === 'full',process.env.KSTUDIO_DSH_EXECUTION_POLICY);
+    return names;
+  }
+  await call('/inventory',{names:inspectRegistry()});
   if(process.env.KSTUDIO_DSH_CAPABILITIES === 'full') {
     let rootAgentId;
     async function interaction(kind, request) {
@@ -90,7 +106,7 @@ export async function apply(ctx) {
     ctx.on('tools/pre-execute',async(exec,next)=>{
       const control=await call('/control');
       if(control.cancelled) return {kind:'cancel'};
-      const denial=toolDenial(exec,{rootAgentId,hostNames:new Set(specs.map(s=>s.name)),policy:process.env.KSTUDIO_DSH_EXECUTION_POLICY});
+      const denial=toolDenial(exec,{rootAgentId,hostNames,policy:process.env.KSTUDIO_DSH_EXECUTION_POLICY});
       if(denial) return {kind:'deny',reason:denial};
       return next();
     });
@@ -126,7 +142,7 @@ export async function apply(ctx) {
     // completed runtime inventory. Keep later generations observable as well.
     let inventoryQueue=Promise.resolve();
     ctx.on('tools/change', () => {
-      inventoryQueue=inventoryQueue.then(()=>call('/inventory', {names:ctx.tools.schemas().map(tool=>tool.name)}))
+      inventoryQueue=inventoryQueue.then(()=>call('/inventory', {names:inspectRegistry()}))
         .catch(()=>{ console.error('K Studio inventory observer disconnected; tools remain owned by DSH.'); });
     });
   }

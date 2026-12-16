@@ -18,6 +18,21 @@ def connection(**changes):
             'api_key':'fake-only','reasoning_effort':'provider-default',**changes}
 
 
+def test_astra_scopes_official_capabilities_to_acknowledged_responses():
+    from app.litellm_runtime import requires_responses_tools
+    exact=connection(mode='codex-responses',api_base='https://api.openai.com/v1/',
+                     model='gpt-6.3-astra',compatibility_acknowledged=True,reasoning_effort='high')
+    cfg=resolve_configuration(exact)
+    assert requires_responses_tools(cfg.model) and cfg.vision and cfg.tools and cfg.streaming
+    assert cfg.verification_status=='NOT_RUN' and cfg.evidence()['reported']['model'] is None
+    assert cfg.capability_source=='official_documentation_unverified'
+    assert not resolve_configuration(dict(exact,capabilities_json='{"vision":false}')).vision
+    for changed in [dict(mode='compatible'), dict(compatibility_acknowledged=False),
+                    dict(api_base='https://api.b.ai/v1'), dict(model='gpt-6.3-astra-other')]:
+        other=resolve_configuration(dict(exact,**changed))
+        assert not other.vision and not other.tools and not other.streaming
+
+
 @pytest.mark.parametrize('protocol,mode',[('openai-completions','compatible'),('openai-responses','codex-responses')])
 @pytest.mark.parametrize('effort,wire',[('provider-default',None),('low','low'),('high','high')])
 def test_effective_config_profile_and_no_claimed_reporting(tmp_path,protocol,mode,effort,wire):

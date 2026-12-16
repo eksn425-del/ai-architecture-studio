@@ -30,6 +30,33 @@ def connection(**kw):
         "reasoning_effort": "provider-default"}, **kw)
 
 
+@pytest.mark.skipif(os.name != "nt", reason="actual Windows DPAPI persistence")
+def test_explicit_astra_profile_and_bai_survive_restart_as_separate_routes(personal,monkeypatch):
+    monkeypatch.setenv('KSTUDIO_AGENT_ENGINE','deepseek-harness')
+    app,client,*_=personal()
+    first=client.post('/api/model-connections',json=connection(
+        mode='bai',model='deepseek-v4.1-flash',api_base='https://api.b.ai/v1'))
+    assert first.status_code==200
+    bai_id=first.json()['active_id']
+    config=connection(name='Astra',model='gpt-6.3-astra',api_base='https://api.openai.com/v1',
+                      reasoning_effort='high',api_key='synthetic-secret-B')
+    assert client.post('/api/model-connections',json=config).status_code>=400
+    config.update(mode='codex-responses')
+    assert client.post('/api/model-connections',json=config).status_code>=400
+    config.update(compatibility_acknowledged=True)
+    created=client.post('/api/model-connections',json=config)
+    assert created.status_code==200 and len(created.json()['connections'])==2
+    assert 'synthetic-secret' not in created.text
+    assert b'synthetic-secret' not in app.state.connection_vault.storage.path.read_bytes()
+    restarted,restored,*_=personal()
+    def profile():
+        return restarted.state.model_router.providers['deepseek-harness'].effective_configuration
+    assert profile().model=='gpt-6.3-astra' and profile().sdk_effort=='high' and profile().vision
+    assert profile().verification_status=='NOT_RUN' and profile().protocol=='openai-responses'
+    assert restored.post('/api/model-connections/active',json={'id':bai_id}).status_code==200
+    assert profile().model=='deepseek-v4.1-flash' and profile().endpoint=='https://api.b.ai/v1'
+
+
 def test_fresh_desktop_ignores_legacy_and_inherited_keys(personal, tmp_path):
     old = LocalCredentialStore(tmp_path / "runtime")
     if old.supported:

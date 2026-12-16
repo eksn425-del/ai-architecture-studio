@@ -122,6 +122,8 @@ def measured_review(quality, state, previous):
     root, rev = state.get("root_pid"), state.get("revision")
     checks, outstanding = [], {}
     def key(item):
+        if item.get("kind") == "window_joint":
+            return json.dumps(["window_joint", item["paths"]], ensure_ascii=False)
         def normalized(v):
             if isinstance(v,list):
                 return [normalized(x) for x in v]
@@ -164,6 +166,7 @@ def measured_review(quality, state, previous):
     return {"geometry_status": status, "unresolved_measurements": list(outstanding.values()),
             "superseded_joint_stations": moved,
             "level_joints": [x for x in checks if "negative_path" in x or "span_mm" in x][-12:],
-            "window_checks": [x for x in checks if "path" in x and x.get("kind") not in ("glazed_door", "stair_edges")][-12:],
+            "window_checks": [x for x in checks if x.get("kind") == "window_joint" or
+                              ("path" in x and x.get("kind") not in ("glazed_door", "stair_edges"))][-12:],
             "stair_checks": [x for x in checks if x.get("kind") == "stair_edges"][-12:],
             "door_checks": [x for x in checks if x.get("kind") == "glazed_door"][-12:]}

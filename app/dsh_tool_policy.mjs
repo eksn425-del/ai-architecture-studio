@@ -6,7 +6,17 @@ const readonly = new Set(['workspace_read','workspace_read_many','workspace_sear
   'web_search','web_fetch','get_goal','list_agents','skill']);
 const orchestration = new Set(['web_search','web_fetch','todo_write','exit_plan_mode',
   'get_goal','create_goal','update_goal','skill','send_message','interrupt_agent',
-  'list_agents','subagent','subagent_fork']);
+  'list_agents','subagent','subagent_fork','wait_agent']);
+
+// The SDK also announces tools before their per-agent filters run. Refuse
+// unreviewed startup entries even if a later model projection would hide them.
+export function assertModelingInventory(names, hostNames, full, policy) {
+  const extra = names.filter(n => !hostNames.has(n));
+  if (!full ? extra.length : policy !== 'trusted-development' && extra.some(n => !orchestration.has(n))) {
+    throw new Error('Unreviewed tools in modeling registry');
+  }
+  if ([...hostNames].some(n => !names.includes(n))) throw new Error('Missing host tools');
+}
 export function toolDenial(exec,{rootAgentId,hostNames,policy='production-file-proxy'}) {
   if (!exec.agent || !rootAgentId || exec.agent.id!==rootAgentId) {
     if (!readonly.has(exec.name)) return 'Auxiliary agents are read-only; return proposed changes to the root agent.';

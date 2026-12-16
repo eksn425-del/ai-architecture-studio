@@ -80,6 +80,8 @@ def test_full_production_official_inventory(tmp_path,monkeypatch):
         host.start()
         assert {'subagent','subagent_fork','web_search','skill'}<=set(host.inventory)
         assert not {'pwsh','bash','read','write','edit','glob','grep','working_directory','job_output','workflow'}&set(host.inventory)
+        assert not any(name.startswith(('cordis_', 'schedule_', 'team_task_', 'document_'))
+                       or name in ('ask_user_question','present') for name in host.inventory)
     finally:host.close()
 
 

@@ -40,6 +40,7 @@ class DeepSeekStudioRuntime(ComparisonRuntime):
             self.instructions = BASE + '\n' + (GUIDANCE+'\n'+ARCHITECTURE if self.guidance=='architecture' else '') + '''
 The official DeepSeek SDK owns the agent loop, web, subagents, compaction, hooks and curated skills. K Studio owns the displayed plan and its approval. The reviewed project workspace and single owned-model writer are the allowed interfaces.
 For SketchUp use the typed window_bay in sketchup_apply_parts for a straight solid wall with a fully enclosed rectangular window on SketchUp 2022+. Verify one bay before repeating it. Use millimetres.
+At a corner terminate the return at the near face of the through wall. Inspect the pair with sketchup_inspect_part(path=through bay, joint_with=return bay). Preserve aperture positions and all other repeats. A proposed trim is not an edit authorization.
 Subagents may analyze sources or review scripts but never concurrently write the shared model. Keep model-provider selection on the configured user provider. Do not install packages or change provider/configuration merely because native tools permit it. Tools outside the host writer do not grant native modeling approval.
 For continued construction or local changes use edit with exact allowed_mutation_paths within the approved design graph. Existing named containers remain stable. Do not replace the entire root. Inspect actual returned geometry and capture front/oblique/roof after the last write. Do not claim code execution is visual acceptance or building-code certification.
 '''

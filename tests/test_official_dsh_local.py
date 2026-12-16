@@ -14,9 +14,9 @@ from app.dsh_configuration import resolve_configuration
 from app.dsh_runtime import DSHHostSession
 
 
-@pytest.mark.parametrize('protocol',['openai-completions','openai-responses'])
+@pytest.mark.parametrize('protocol,astra',[('openai-completions',False),('openai-responses',False),('openai-responses',True)])
 @pytest.mark.parametrize('budgeted',[False,True])
-def test_official_loop_retries_request_not_tool_and_resumes(tmp_path,protocol,budgeted,monkeypatch):
+def test_official_loop_retries_request_not_tool_and_resumes(tmp_path,protocol,budgeted,monkeypatch,astra):
     sdk=os.environ.get('KSTUDIO_TEST_DSH_SDK_SITE');binary=os.environ.get('KSTUDIO_TEST_DSH_BIN')
     if not sdk or not binary:pytest.skip('Requires explicit installed official DSH SDK and binary paths; no provider credentials required')
     requests=[];tools=[]
@@ -58,6 +58,15 @@ def test_official_loop_retries_request_not_tool_and_resumes(tmp_path,protocol,bu
     cfg=resolve_configuration({'api_base':f'http://127.0.0.1:{server.server_port}/v1','model':'fixture-model',
         'mode':'codex-responses' if protocol=='openai-responses' else 'compatible','reasoning_effort':'provider-default',
         'capabilities_json':json.dumps({'context_window':65536,'max_output_tokens':4096,'tools':True,'streaming':True})})
+    images=[]
+    if astra:
+        from dataclasses import replace
+        from PIL import Image
+        official=resolve_configuration(dict(api_base='https://api.openai.com/v1',model='gpt-6.3-astra',
+            mode='codex-responses',compatibility_acknowledged=True,reasoning_effort='high'))
+        cfg=replace(official,endpoint=cfg.endpoint)  # only the in-process fixture can receive the request
+        images=[tmp_path/'synthetic.png']
+        Image.new('RGB',(32,32),'teal').save(images[0])
     if budgeted:enable_budget(monkeypatch,tmp_path,cfg,3)
     def transport(index):
         return DSHHostSession(home=tmp_path/'home',workspace=tmp_path,api_base=cfg.endpoint,api_key='local-only-no-real-key',model=cfg.model,
@@ -67,12 +76,17 @@ def test_official_loop_retries_request_not_tool_and_resumes(tmp_path,protocol,bu
             reasoning_effort=cfg.requested_effort,effective_configuration=cfg,full_capabilities=False)
     try:
         first=transport(1)
-        try:result=first.run(prompt='检查一次然后回复。',images=[])
+        try:result=first.run(prompt='检查一次然后回复。',images=images)
         finally:first.close()
         assert result.status=='completed' and tools==['readonly_probe']
         assert len(requests)==(2 if budgeted else 3)  # bounded batch clean path or original retry path
         text=json.dumps(requests[-1],ensure_ascii=False)
         assert 'durable-readback' in text and 'readonly_probe' in text
+        assert all([t.get('name') or t['function']['name'] for t in r['tools']]==['readonly_probe'] for r in requests)
+        if astra:
+            assert all(r['model']=='gpt-6.3-astra' and r['reasoning']['effort']=='high' for r in requests)
+            assert any(c.get('type')=='input_image' and c['image_url'].startswith('data:image/png;base64,')
+                       for i in requests[0]['input'] if isinstance(i.get('content'),list) for c in i['content'])
         second=transport(2)
         try:resumed=second.run(prompt='保留刚才结果，继续对话。',images=[],session_id=result.thread_id)
         finally:second.close()

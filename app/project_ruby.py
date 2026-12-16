@@ -329,6 +329,12 @@ class ProjectRubyExecutor:
         offset, limit = arguments.get("offset", 0), arguments.get("limit", 50)
         batch_paths = arguments.get("_batch_paths")
         window_bay = arguments.get("window_bay", False)
+        joint = "joint_with" in arguments
+        if joint:
+            from .window_joint import paths
+            if set(arguments) != {"script_id", "path", "joint_with", "limit"}:
+                raise ValueError("Inspect one window joint at a time.")
+            joint_paths = paths(path, arguments["joint_with"])
         door = arguments.get("door_set", False)
         stair = "stair_rails" in arguments
         if stair:
@@ -374,7 +380,7 @@ class ProjectRubyExecutor:
             "# ARCHFLOW_GENERATED_SCRIPT",
             f"load {self._ruby_string(str(lifecycle))}",
             f"load {self._ruby_string(str(helper))}",
-            *([f"load {self._ruby_string(str(helper.with_name('window_bay_geometry.rb')))}"] if window_bay else []),
+            *([f"load {self._ruby_string(str(helper.with_name('window_bay_geometry.rb')))}"] if window_bay or joint else []),
             "model = CodexSketchupArchitect.runtime_model",
             f"raise 'Active model path changed' unless File.expand_path(model.path) == File.expand_path({self._ruby_string(str(self.expected_model_path))})",
             f"raise 'Active model GUID changed' unless model.guid == {self._ruby_string(self.expected_model_guid)}",
@@ -392,6 +398,10 @@ class ProjectRubyExecutor:
                 "bay = KStudioProfessionalHelpers.named_owned_group(root, bay_path)",
                 "snapshot[:window_bay] = KStudioWindowBay.inspect_bay(bay, world)",
             ] if window_bay else []),
+            *([
+                f"joint_paths = JSON.parse({self._ruby_string(json.dumps(joint_paths, ensure_ascii=False))})",
+                "snapshot[:joint_samples] = joint_paths.map { |p| KStudioWindowBay.joint_sample(root, p) }",
+            ] if joint else []),
             *([
                 f"stair_paths = JSON.parse({self._ruby_string(json.dumps([path, *arguments['stair_rails']]))})",
                 stair_edges.INSPECT,

@@ -246,6 +246,27 @@ module KStudioWindowBay
     true
   end
 
+  # Resolve both paths under the same native document/owned revision guard.
+  # Use the existing stock vertex test without moving or unlocking anything.
+  def joint_sample(root, path)
+    world = Geom::Transformation.new
+    (0..path.length).each do |i|
+      world *= KStudioProfessionalHelpers.named_owned_group(root, path.take(i)).transformation
+    end
+    bay = KStudioProfessionalHelpers.named_owned_group(root, path)
+    sample = inspect_bay(bay, world)
+    wall = bay.definition.entities.grep(Sketchup::Group).find { |g| g.name == 'Wall' }
+    stock = begin
+      stock_vertices(wall, JSON.parse(JSON.generate(sample[:parts]['Wall'])))
+      wall.entities.grep(Sketchup::Face).all? do |f|
+        f.normal.to_a.any? { |v| (v.abs - 1.0).abs < 1e-10 }
+      end
+    rescue RuntimeError
+      false
+    end
+    {path: path, persistent_id: bay.persistent_id, stock_wall: stock, window_bay: sample}
+  end
+
   # Inspect current native faces rather than trusting the construction inputs.
   # Dimensions are in the bay's definition axes. The caller reports the current
   # revision and accumulated pose separately for rotated or transformed bays.
