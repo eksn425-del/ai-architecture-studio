@@ -1,0 +1,84 @@
+{
+  "start": {
+    "preexisting": 0,
+    "ready": false,
+    "signed_bridge": false,
+    "copy_sha256": "0543d3f47a50c89f2e9868f2f6010c8de94aba064752d4e317cf7bfef2db6d70",
+    "only_file_is_unchanged_copy": true,
+    "requests_for_geometry": 0,
+    "gui_reopen": "BLOCKED",
+    "write_authorization_granted": false,
+    "termination": "No forced close. Conditional exit only if original private QA pid and clean closed-context copy with expected path and SHA are proved by startup guard."
+  },
+  "suites": {
+    "red": {
+      "tests": 35,
+      "failures": 7,
+      "errors": 0,
+      "skipped": 0,
+      "junit_xml_sha256": "c3002307cd30b32cf450aeb9d1eeee95ca0bf935c7089a0ee81493f346c93d28"
+    },
+    "green": {
+      "tests": 131,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_xml_sha256": "3c695cb3c5392899d9251e939d81d02154c30d173fab09d0f7e271782d00475c"
+    },
+    "integrated": {
+      "tests": 240,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_xml_sha256": "eecd89d8de3f21de7e60daa57fa0c5c4ed08411c1db2b6e89987d6e9c412d710"
+    },
+    "main": {
+      "tests": 246,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_xml_sha256": "26491498ba9e20f33a3fdfd99f4f97424b8dc4bcad5621dcf0c8c3760b878057"
+    }
+  },
+  "fixtures": [
+    {
+      "source": "Loopback fixture with two declared features per door, official SDK, file measurements via isolated read fixture. No live renderer, chat or provider.",
+      "node_manifest": "0.2.1-rc.5",
+      "loopback_messages": 3,
+      "unchanged": true,
+      "writer_exposed": false,
+      "provider_inference": false,
+      "geometry_status": "FAIL",
+      "revision_change_fixture": "RECHECK",
+      "inspector_calls": 2,
+      "same_reference_failures": true
+    },
+    {
+      "source": "Loopback fixture with two declared features per door, official SDK, file measurements via isolated read fixture. No live renderer, chat or provider.",
+      "node_manifest": "0.3.0-rc.2",
+      "loopback_messages": 3,
+      "unchanged": true,
+      "writer_exposed": false,
+      "provider_inference": false,
+      "geometry_status": "FAIL",
+      "revision_change_fixture": "RECHECK",
+      "inspector_calls": 2,
+      "same_reference_failures": true
+    }
+  ],
+  "page_check": [
+    {
+      "width": 1360,
+      "links": 7,
+      "images": 4,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "links": 7,
+      "images": 4,
+      "errors": []
+    }
+  ],
+  "page_scope": "local offline evidence index only, not the K Studio client"
+}

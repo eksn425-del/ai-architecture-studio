@@ -1,0 +1,291 @@
+{
+  "file": {
+    "sha256": "0543d3f47a50c89f2e9868f2f6010c8de94aba064752d4e317cf7bfef2db6d70",
+    "read_only": true,
+    "load": "SUModelCreateFromBufferWithStatus, independent static QA bytes",
+    "library": "SketchUpAPI 24.0.484",
+    "model_guid_matches_archived": true,
+    "root_persistent_id": 19,
+    "revision_from_unchanged_download": 20,
+    "two_file_reads_equal": true,
+    "member_counts": {
+      "EastDoor": 19,
+      "EntrancePorch": 21
+    },
+    "measurements": "Positions of face vertices, axis-aligned box corners, door axes and origins agree with prior native readback. No style or hinge simulation."
+  },
+  "source": "An operator specified the two reference features for two doors. SDK fixtures do not interpret the photo.",
+  "before": {
+    "commit": "fc4628b5295d5a2c57239c393b9019736f471c2a",
+    "assembly_checks": [
+      {
+        "kind": "glazed_door",
+        "status": "ALIGNED",
+        "scope": "closed assembly only; compare frame location to wall, landing and floor separately",
+        "outer_size_mm": [
+          1200.0,
+          100.0,
+          2100.0
+        ],
+        "leaves": 2,
+        "jamb_span_mm": 1116.0,
+        "header_height_mm": 2058.0,
+        "transom_mm": 0,
+        "fixed_sill": false,
+        "leaf_floor_gap_mm": 8.0,
+        "outer_sill_endpoints_mm": [
+          [
+            15700.0,
+            350.0,
+            3500.0
+          ],
+          [
+            15700.0,
+            1550.0,
+            3500.0
+          ]
+        ],
+        "root_pid": 19,
+        "revision": 20,
+        "path": [
+          "EastDoor",
+          "piece_0"
+        ]
+      },
+      {
+        "kind": "glazed_door",
+        "status": "ALIGNED",
+        "scope": "closed assembly only; compare frame location to wall, landing and floor separately",
+        "outer_size_mm": [
+          2500.0,
+          100.0,
+          3100.0
+        ],
+        "leaves": 2,
+        "jamb_span_mm": 2400.0,
+        "header_height_mm": 2420.0,
+        "transom_mm": 580.0,
+        "fixed_sill": false,
+        "leaf_floor_gap_mm": 8.0,
+        "outer_sill_endpoints_mm": [
+          [
+            900.0,
+            2045.0,
+            0.0
+          ],
+          [
+            3400.0,
+            2045.0,
+            0.0
+          ]
+        ],
+        "root_pid": 19,
+        "revision": 20,
+        "path": [
+          "EntrancePorch",
+          "piece_0"
+        ]
+      }
+    ],
+    "stage": "MEASURED_SUBSET",
+    "unresolved": [],
+    "reference_checks": "NOT_AVAILABLE"
+  },
+  "after": {
+    "commit": "2aebcf08c4d20bcd3d3e7f2b08fb0376aae18e87",
+    "model_mutated": false,
+    "stage": "FAIL",
+    "checks": [
+      {
+        "native": {
+          "kind": "glazed_door",
+          "status": "ALIGNED",
+          "path": [
+            "EastDoor",
+            "piece_0"
+          ],
+          "root_pid": 19,
+          "revision": 20,
+          "scope": "closed assembly only; compare frame location to wall, landing and floor separately",
+          "outer_size_mm": [
+            1200.0,
+            100.0,
+            2100.0
+          ],
+          "leaves": 2,
+          "leaf_width_mm": 553.5,
+          "jamb_span_mm": 1116.0,
+          "header_height_mm": 2058.0,
+          "transom_mm": 0,
+          "fixed_sill": false,
+          "leaf_floor_gap_mm": 8.0,
+          "outer_sill_endpoints_mm": [
+            [
+              15700.0,
+              350.0,
+              3500.0
+            ],
+            [
+              15700.0,
+              1550.0,
+              3500.0
+            ]
+          ]
+        },
+        "reference": [
+          {
+            "kind": "door_reference",
+            "feature": "leaves",
+            "expected": 2,
+            "actual": 2,
+            "status": "ALIGNED",
+            "path": [
+              "EastDoor",
+              "piece_0"
+            ],
+            "root_pid": 19,
+            "revision": 20,
+            "scope": "Caller-stated reference feature only. No independent image interpretation."
+          },
+          {
+            "kind": "door_reference",
+            "feature": "transom",
+            "expected": true,
+            "actual": false,
+            "status": "MISALIGNED",
+            "path": [
+              "EastDoor",
+              "piece_0"
+            ],
+            "root_pid": 19,
+            "revision": 20,
+            "scope": "Caller-stated reference feature only. No independent image interpretation.",
+            "fit": {
+              "minimum_outer_height_mm": 2222.0,
+              "minimum_transom_mm": 80,
+              "rail_mm": 42.0,
+              "existing_outer_height_mm": 2100.0,
+              "scope": "Template minimum with unchanged leaves. Verify the lintel. No wall edit authorized."
+            }
+          }
+        ]
+      },
+      {
+        "native": {
+          "kind": "glazed_door",
+          "status": "ALIGNED",
+          "path": [
+            "EntrancePorch",
+            "piece_0"
+          ],
+          "root_pid": 19,
+          "revision": 20,
+          "scope": "closed assembly only; compare frame location to wall, landing and floor separately",
+          "outer_size_mm": [
+            2500.0,
+            100.0,
+            3100.0
+          ],
+          "leaves": 2,
+          "leaf_width_mm": 1195.5,
+          "jamb_span_mm": 2400.0,
+          "header_height_mm": 2420.0,
+          "transom_mm": 580.0,
+          "fixed_sill": false,
+          "leaf_floor_gap_mm": 8.0,
+          "outer_sill_endpoints_mm": [
+            [
+              900.0,
+              2045.0,
+              0.0
+            ],
+            [
+              3400.0,
+              2045.0,
+              0.0
+            ]
+          ]
+        },
+        "reference": [
+          {
+            "kind": "door_reference",
+            "feature": "leaves",
+            "expected": 2,
+            "actual": 2,
+            "status": "ALIGNED",
+            "path": [
+              "EntrancePorch",
+              "piece_0"
+            ],
+            "root_pid": 19,
+            "revision": 20,
+            "scope": "Caller-stated reference feature only. No independent image interpretation."
+          },
+          {
+            "kind": "door_reference",
+            "feature": "transom",
+            "expected": true,
+            "actual": true,
+            "status": "ALIGNED",
+            "path": [
+              "EntrancePorch",
+              "piece_0"
+            ],
+            "root_pid": 19,
+            "revision": 20,
+            "scope": "Caller-stated reference feature only. No independent image interpretation."
+          }
+        ]
+      }
+    ],
+    "unresolved": [
+      {
+        "kind": "door_reference",
+        "feature": "transom",
+        "expected": true,
+        "actual": false,
+        "status": "MISALIGNED",
+        "path": [
+          "EastDoor",
+          "piece_0"
+        ],
+        "root_pid": 19,
+        "revision": 20,
+        "scope": "Caller-stated reference feature only. No independent image interpretation.",
+        "fit": {
+          "minimum_outer_height_mm": 2222.0,
+          "minimum_transom_mm": 80,
+          "rail_mm": 42.0,
+          "existing_outer_height_mm": 2100.0,
+          "scope": "Template minimum with unchanged leaves. Verify the lintel. No wall edit authorized."
+        }
+      }
+    ],
+    "notice": "按本轮记录的要求，门上方缺少固定玻璃亮子。目前外框高 2100 毫米。保留原门扇时，这套构件至少需要 2222 毫米，需先核对门楣。仍有 1 项待核对，本轮未通过几何验收。"
+  },
+  "lintel_mm": {
+    "min": [
+      15450.0,
+      350.0,
+      5600.0
+    ],
+    "max": [
+      15800.0,
+      1550.0,
+      6900.0
+    ],
+    "size": [
+      350.0,
+      1200.0,
+      1300.0
+    ]
+  },
+  "minimum_unchanged_leaf_template": {
+    "outer_mm": 2222.0,
+    "extra_mm": 122.0,
+    "unchanged_leaf_solids": 16,
+    "results": "Mathematical lower bound only. New door head would intersect the unmodified wall. No wall or frame edit.",
+    "negative_control": "A 580 mm clear overlight inside the unmodified opening leaves 1436 mm below the header.",
+    "rejection": "This template needs at least 1750 mm below the header and 450 mm per leaf."
+  }
+}
