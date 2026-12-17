@@ -21,6 +21,19 @@ ARCHITECTURE = '''Architectural guidance: distinguish source observations from e
 Check whether a curve is in elevation or plan; do not substitute one for the other. Keep voids open, railings separate from glazing, and structural members connected at their intended ends. Validate one representative bay before repeating it.
 Compare front, oblique and roof images with the source after the final geometry revision; old screenshots are not final evidence. Prioritize silhouette, spatial relationships and targeted edits over decorative detail. Describe occluded geometry as inferred. Preserve unrelated parts during local edits.'''
 
+def delivery_reply(reply, review):
+    """Lead with verified omissions; never let the builder overrule a failed check."""
+    from .architecture_acceptance import notice
+    warnings = [notice(review.get('design_review')), measurement_notice(review).strip()]
+    if not review['evidence_current']:
+        labels = {'front':'正面','oblique':'斜视','roof':'屋顶'}
+        warnings.append('当前模型的最终视图尚不齐全，需重新核对' +
+                        '、'.join(labels[v] for v in review['missing_current_views']) + '。已完成的模型工作保留。')
+    if not any(warnings):
+        return reply
+    return '\n\n'.join(w for w in warnings if w) + '\n\n以下是建模助手的过程说明，完成情况以上方核对结果为准。\n' + reply
+
+
 def measurement_notice(review):
     unresolved = review.get("unresolved_measurements", [])
     if not unresolved:
@@ -157,7 +170,10 @@ This directory belongs to this single architectural project. Preserve the user's
                         if args:raise ValueError('No review arguments accepted.')
                         return architecture.review(surface.quality_state)
                     if name=='sketchup_save_plan':
-                        validate_graph(load_json(architecture.graph_path,None),{s['id'] for s in architecture.images})
+                        from .architecture_acceptance import plan_text
+                        graph = validate_graph(load_json(architecture.graph_path,None),{s['id'] for s in architecture.images})
+                        if isinstance(args.get('text'), str) and len(args['text']) >= 40:
+                            args = {**args, 'text': plan_text(graph, args['text'])}
                 result=surface.dispatch(name,args)
                 if architecture and name=='sketchup_save_plan' and result.get('success'):
                     architecture.bind_plan()
@@ -203,12 +219,7 @@ This directory belongs to this single architectural project. Preserve the user's
                 raise
             if architecture and mcp_enabled:
                 architecture.record_application(start_revision, approved_plan_id, prior_graph_sha)
-                review=architecture.review(surface.quality_state)
-                if not review['evidence_current']:
-                    # No additional inference or silent geometry retry. Candor is
-                    # enforced even when the model omits its final review tool.
-                    labels = {'front':'正面','oblique':'斜视','roof':'屋顶'}
-                    result.reply+='\n\n当前模型的最终视图尚不齐全，需重新核对' + '、'.join(labels[v] for v in review['missing_current_views']) + '。已完成的模型工作保留。'
-                result.reply += measurement_notice(review)
+                review = architecture.review(surface.quality_state, dispatch=surface.dispatch)
+                result.reply = delivery_reply(result.reply, review)
             architecture.memory()
             return result

@@ -840,6 +840,12 @@ class ProjectRubyExecutor:
                 {"name": obj.get("name"), "bounds_mm": obj.get("bounds_mm")}
                 for obj in owned_readback.get("objects", [])
             ]
+            total = owned_readback.get("objects_total")
+            write_verification["direct_part_count"] = total
+            write_verification["direct_parts_complete"] = (
+                type(total) is int and total == len(write_verification["direct_part_readback"])
+                and owned_readback.get("offset") == 0 and owned_readback.get("next_offset") is None
+                and not owned_readback.get("truncated"))
         except (KeyError, IndexError, TypeError, json.JSONDecodeError, ValueError) as error:
             raise MCPCallError(f"Post-write read-back verification failed: {error}") from error
 

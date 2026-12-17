@@ -16,7 +16,7 @@ import uuid
 from pathlib import Path
 
 from .agent_tools import AgentToolContext
-from . import entry_door, stair_edges, window_joint
+from . import door_edit, entry_door, stair_edges, window_joint
 from .level_joint import SPEC as LEVEL_JOINT_SPEC, TOOL as LEVEL_JOINT_TOOL
 from .project_ruby import ProjectRubyExecutor
 from .window_edit import check_resize, plan_window_edit, measure_bay
@@ -195,6 +195,8 @@ PIECE_FIELDS = {
     "stair_flight": {"origin", "top_z_mm", "width_mm", "risers", "going_mm", "flight_thickness_mm",
                      "landing_depth_mm", "landing_thickness_mm"},
     "resize_window": {"target", "width_mm", "anchor"},
+    "add_overlight": {"target", "transom_mm"},
+    "raise_lintel": {"target"},
 }
 
 
@@ -273,6 +275,8 @@ def validate_parts(arguments):
     parts = copy.deepcopy(arguments["parts"])
     if not isinstance(parts, list) or not 1 <= len(parts) <= 32:
         raise ValueError("Supply 1..32 named parts per call.")
+    if any(door_edit.is_edit(p) for p in parts):
+        return door_edit.validate(parts)
     seen, count, bay_count = set(), 0, 0
     for part in parts:
         if not isinstance(part, dict) or set(part) != {"name", "pieces"}:
@@ -406,6 +410,8 @@ def compile_parts(arguments, *, inspection=None, state=None):
 
 
 def _compile_validated(parts, inspection, state):
+    if door_edit.is_edit(parts[0]):
+        return door_edit.compile_edit(parts, inspection, state or {})
     window_joint.preflight(parts, new_root=state is not None and not state.get("root_pid"))
     piece = parts[0]["pieces"][0]
     if piece["kind"] == "resize_window":
@@ -625,7 +631,10 @@ def tool_specs(writing=True, planning=False):
             "then add linked_targets=[all other exact child names]. Never guess or detach the series one by one. "
             "No other keys or pieces. If unsafe stop, do not widen the scope. "
             "Keep terraces, roof, slabs and entrance separate. Max three successful writes per part per task. "
-            "Returns actual commit, KEEP and checkpoint evidence. No code accepted."
+            "To add a missing fixed pane above a glazed door, approve both parents. First inspect the door piece (door_set=true) "
+            "and its plain, exact-width wall header piece. Pass only those two parents, in order. First piece "
+            "{kind:add_overlight,target:piece_N,transom_mm:clear_height}, second {kind:raise_lintel,target:piece_M}. "
+            "Preserves leaves, wall top and hardware. Stop if incompatible. Returns actual commit, KEEP and checkpoint evidence. No code accepted."
         ), "inputSchema": {"type": "object", "properties": {"parts": {"type": "array", "minItems": 1,
             "maxItems": 32, "items": {"type": "object", "properties": {"name": {"type": "string"},
                 "pieces": {"type": "array", "minItems": 1, "maxItems": 300, "items": piece_schema()}}, "required": ["name", "pieces"],
@@ -656,6 +665,7 @@ class SUHarnessTools:
         writes={}
         views={}
         measured_bays = {}
+        inspected_pieces = {}
         # Once a local edit is requested, a failed tool call must not lead to
         # wholesale replacement of that parent by a fallback in the same turn.
         local_only = set()
@@ -679,8 +689,21 @@ class SUHarnessTools:
                 quality.setdefault("level_joints", []).append(result)
                 return result
             state = executor.ruby_state.get(SCRIPT_ID, {})
+            path = arguments.get("path")
+            exact = (name == "sketchup_inspect_part" and isinstance(path, list)
+                     and len(path) == 2 and all(isinstance(k, str) for k in path))
+            if exact:
+                inspected_pieces.pop(tuple(path), None)
+
+            def remember(result):
+                if exact and result.get("success") is not False and result.get("contentItems"):
+                    row = json.loads(result["contentItems"][0]["text"])
+                    if row.get("read_only") is True and row.get("path") == path:
+                        inspected_pieces[tuple(path)] = (state.get("root_pid"), row)
+                return result
+
             if name == "sketchup_inspect_part" and arguments.get("door_set") is True:
-                return entry_door.inspect(executor, SCRIPT_ID, arguments, state, quality)
+                return remember(entry_door.inspect(executor, SCRIPT_ID, arguments, state, quality))
             identity = executor.verify_active_model()
             if name == "sketchup_model_state":
                 if arguments: raise ValueError("No arguments accepted.")
@@ -745,7 +768,7 @@ class SUHarnessTools:
                         quality.setdefault("window_checks", []).append(check)
                         result["contentItems"][0]["text"] = json.dumps(
                             {**snapshot, "native_quality":check}, ensure_ascii=False)
-                return result
+                return remember(result) if set(arguments) == {"path"} else result
             if name == "sketchup_apply_parts":
                 stage = arguments.get('construction_stage')
                 if 'construction_stage' in arguments and stage not in STAGES:
@@ -760,7 +783,7 @@ class SUHarnessTools:
                 if isinstance(parts, list):
                     for p in parts:
                         if (isinstance(p, dict) and isinstance(p.get("name"), str) and isinstance(p.get("pieces"), list)
-                                and any(isinstance(x, dict) and x.get("kind") == "resize_window" for x in p["pieces"])):
+                                and (door_edit.is_edit(p) or any(isinstance(x, dict) and x.get("kind") == "resize_window" for x in p["pieces"]))):
                             local_only.add(p["name"])
                 checked = validate_parts(data)
                 first = checked[0]["pieces"][0]
@@ -778,8 +801,19 @@ class SUHarnessTools:
                             raise ValueError("Inspect this exact unlocked bay at the current revision with window_bay=true first.")
                         snapshots.append(row)
                     inspection = snapshots if len(targets) > 1 else snapshots[0]
+                elif first["kind"] == "add_overlight":
+                    if not allowed_parts or any(p["name"] not in allowed_parts for p in checked):
+                        raise ValueError("Explicit approval for both the door and wall is required.")
+                    door, lintel = door_edit.paths(checked)
+                    targets = [door + ["Frame"], lintel]
+                    inspection = []
+                    for path in (door, lintel):
+                        owner, row = inspected_pieces.get(tuple(path), (None, None))
+                        if not owner or owner != state.get("root_pid"):
+                            raise ValueError("Inspect the exact door and header pieces first.")
+                        inspection.append(row)
                 elif any(p["name"] in local_only for p in checked):
-                    raise ValueError("Window edit in progress. Preserve the parent and its other windows.")
+                    raise ValueError("Local edit in progress. Preserve the parent and its other windows or doors.")
                 source = _compile_validated(checked, inspection, state)
                 if any(writes.get(p['name'],0)>=3 for p in arguments['parts']):
                     raise ValueError('Correction limit reached for this part. Preserve the current model, inspect once and report remaining mismatches; no further cosmetic rewriting this task.')
@@ -787,7 +821,9 @@ class SUHarnessTools:
                 if state.get("root_pid"):
                     params["allowed_mutation_paths"] = targets or [[p["name"]] for p in arguments["parts"]]
                 measured_bays.clear()
-                result = executor.run(params, linked_windows=True) if len(targets) > 1 else executor.run(params)
+                inspected_pieces.clear()
+                linked = first["kind"] == "resize_window" and len(targets) > 1
+                result = executor.run(params, linked_windows=True) if linked else executor.run(params)
                 if result.get('success') is not False:
                     for part in arguments['parts']:writes[part['name']]=writes.get(part['name'],0)+1
                     quality['writes'].append({'parts':[p['name'] for p in arguments['parts']],

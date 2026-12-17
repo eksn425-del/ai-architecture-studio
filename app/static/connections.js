@@ -131,6 +131,16 @@ const KStudioConnections = (() => {
       : "连接已变更，请重新核对模型能力并填写对应的 Key。";
     keyHint();
   }
+  node("bai").addEventListener("click", () => {
+    edit(null);
+    node("name").value = "B.AI · DeepSeek Flash";
+    node("mode").value = "bai";
+    protocol();
+    node("model").value = "deepseek-v4.1-flash";
+    destinationChanged();
+    node("effective").textContent = "请填写 B.AI 的 Key。默认由服务商决定推理强度，可自行切换。保存不会发送请求。";
+    node("key").focus();
+  });
   node("astra").addEventListener("click", () => {
     edit(null);
     node("name").value = "GPT-6.3 Astra";

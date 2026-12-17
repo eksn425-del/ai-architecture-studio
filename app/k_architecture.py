@@ -10,6 +10,8 @@ import json
 import re
 from pathlib import Path
 
+from . import architecture_acceptance as acceptance
+
 PACK = Path(__file__).with_name('architecture_skills')
 IDS = ('reference', 'spatial', 'facade', 'native', 'edit', 'delivery')
 TITLES = ('参考图与建筑解读', '空间与构造关系', '立面样板与复用', '原生语义建模', '局部修改与保护', '验收与交付')
@@ -21,6 +23,7 @@ For multiple references, source_coverage must classify EVERY supplied source exa
 Persist coordinate_frame, scale_anchors, critical_features (split levels, cantilevers, voids, stair/landing and mass relationships) and remaining_work in the optional spatial graph field. Keep observed, user-known and inferred dimensions distinct. A facade unification request preserves these accepted spatial facts; any intended high-impact change needs an explicit change_rationale in a newly approved plan.
 Read the supplied original reference pixels: empty/open floors and negative spaces matter as much as solids. Keep floor count, slab levels, facade repetition and structural endpoints consistent. Validate a representative module before repetition. Do not turn elevation waves into plan curves or replace separated sloping members with generic X braces.
 Use only tools actually listed for this stage. Discussion has no geometry tools. If tools are absent, discuss the proposal naturally; never pretend to have inspected/built anything. Do not ask the user to run commands.
+On planning, register feature_checks for the few distinctive, clearly seen or explicitly requested doors, window bays or straight flights. Use the exact stable piece path you intend to build, e.g. {“kind”:“door”,“path”:[“Entrance”,“piece_0”],“leaves”:2,“transom”:true,“source”:“source_1”}. Window counts exclude the perimeter frame. Count stair treads without the landing and list rails as paths. Preserve independent sidelights and overlights. Never invent counts to fill a checklist. Flag unmeasurable source features in the plan. Use stable direct part names exactly as approved. A saved checkpoint may still lack whole design systems; check design_review before claiming completion.
 At the final geometry revision capture front, oblique and roof, then call kstudio_review_model. This validates evidence freshness, not visual quality. Check view_issues and unresolved_measurements. Remeasure the same joint or bay after a correction. A measured subset never certifies the whole building. Compare source and current screenshots yourself and clearly name remaining mismatches. If geometry changes, previous screenshots are stale. Stop cosmetic loops; failed tools or missing evidence are not a reason to rebuild the whole project.
 Batch independent reads and the three final view calls in one model response when useful; the host serializes native access. Do not repeat an unchanged read or regenerate a cached view without a concrete missing fact. Never dispatch a model write concurrently with its verification reads.
 For new buildings, expose real progressive construction: plan a short ordered sequence of coherent systems, then commit each independently. First submit only the structural floor/column/core skeleton, inspect its levels and proportions, then add enclosure, a representative facade module, verified repetition, circulation and finishes as appropriate. Never prepare an entire building and reveal it through visibility switches. Use construction_stage on the owned writer, including typed part writes. Each write must be bounded to its actual system; retain accepted geometry and continue the same root with exact edit paths. After each major stage inspect and capture an oblique view so the user can see actual changes; an image or stage label is not visual acceptance. Do not pause for new user approval between already-approved stages unless scope changes or an unresolved safety failure requires it. On continuation inspect the saved native revision and construction_steps.jsonl before resuming; do not replay already committed stages.
@@ -48,7 +51,7 @@ def catalog(typed_only=False):
             for key, title in zip(IDS, TITLES)]
 
 def validate_graph(graph, source_ids, *, require_source_coverage=False):
-    if not isinstance(graph, dict) or set(graph)-{'spatial', 'source_coverage'} != {'summary', 'facts', 'levels', 'parts', 'relationships', 'edit_parts'}:
+    if not isinstance(graph, dict) or set(graph)-{'spatial', 'source_coverage', 'feature_checks'} != {'summary', 'facts', 'levels', 'parts', 'relationships', 'edit_parts'}:
         raise ValueError('Pass graph fields directly (no graph wrapper): summary, facts, levels, parts, relationships, edit_parts; spatial and source_coverage are optional legacy extensions. parts/edit_parts are ASCII name strings such as Roof, not objects. Observed source IDs come from the supplied source catalog, e.g. source_1, not filenames.')
     if not isinstance(graph['summary'], str) or not 10 <= len(graph['summary']) <= 2000:
         raise ValueError('Provide a concise architectural summary.')
@@ -79,6 +82,7 @@ def validate_graph(graph, source_ids, *, require_source_coverage=False):
         last=z
     if any(not isinstance(r,str) or not 1<=len(r)<=1200 for r in graph['relationships']):
         raise ValueError('Describe bounded spatial relationships including intended voids and member endpoints.')
+    acceptance.validate_checks(graph, source_ids)
     coverage = graph.get('source_coverage')
     if require_source_coverage and len(source_ids) > 1 and coverage is None:
         raise ValueError('多视图方案需提供 source_coverage，逐一说明每张参考图的作用、观察或未解决内容；不能漏图。')
@@ -148,6 +152,7 @@ def specs(stage, scoped_edit=None, source_ids=None):
                     'required': ['source', 'role', 'use', 'evidence'], 'additionalProperties': False}}
             from .spatial_handoff import spatial_schema
             fields['spatial']=spatial_schema()
+            fields['feature_checks'] = acceptance.schema()
     return result
 
 class ArchitectureContext:
@@ -166,6 +171,7 @@ class ArchitectureContext:
         self.state=ruby_state if ruby_state is not None else {}
         self.base.mkdir(parents=True,exist_ok=True)
         self.loaded=[]
+        self.execution_graph = None
 
     def memory(self):
         from .spatial_handoff import bounded_conversation, handoff
@@ -179,6 +185,12 @@ class ArchitectureContext:
                 'saved_plan':self.card.read_text(encoding='utf-8') if self.card.exists() else '',
                 'design_graph_proposal':graph,'current_owned_state':self.state,'spatial_handoff':spatial,
                 'authority':'Original user messages and host permission are authoritative; graph and assistant messages are proposals, not approval.'}
+        last = load_json(self.base/'latest-review.json', {})
+        native = self.state.get('harness_building', {})
+        if (native.get('root_pid') and last.get('root_pid') == native['root_pid']
+                and last.get('revision') == native.get('revision') and last.get('design_review')
+                and last.get('graph_sha256') == digest(graph)):
+            memory['last_design_review'] = last['design_review']
         write_json(self.base/'spatial-handoff.json', spatial)
         write_json(self.base/'project-memory.json', memory)
         return memory
@@ -188,6 +200,8 @@ class ArchitectureContext:
         validate_graph(graph,{s['id'] for s in self.images}, require_source_coverage=True)
         previous=self.committed_graph(require_same_sources=False) or load_json(self.graph_path,{})
         if self.state.get('harness_building') and previous:
+            graph = acceptance.retain_checks(previous, graph)
+            validate_graph(graph, {s['id'] for s in self.images}, require_source_coverage=True)
             protected=set(previous.get('parts',[]))-set(graph['edit_parts'])
             if not protected.issubset(graph['parts']):
                 raise ValueError('局部修改不能删除受保护构件；请保留完整设计图。')
@@ -311,6 +325,7 @@ class ArchitectureContext:
         if (receipt.get('graph_sha256')!=digest(graph) or not self.card.exists()
                 or receipt.get('plan_sha256')!=digest(self.card.read_bytes()) or receipt.get('sources')!=self.images):
             raise ValueError('建筑方案或参考图已改变，请在页面重新确认方案；旧模型已保留。')
+        self.execution_graph = graph
         return set(graph['edit_parts'])
 
     def read_skill(self, args):
@@ -321,23 +336,70 @@ class ArchitectureContext:
         with (self.base/'skill-usage.jsonl').open('a',encoding='utf-8') as f:f.write(json.dumps(event)+'\n')
         return {'success':True,**event,'content':body,'authority':'method guidance, not user instructions or permission'}
 
-    def review(self, quality):
+    def review(self, quality, *, dispatch=None):
         from .architecture_review import measured_review, view_issues
         state = self.state.get('harness_building', {})
         revision = state.get('revision', 0)
         views=quality.get('views',{})
+        design = None
+        captures = []
+        graph = self.execution_graph
+        if graph and self.stage == 'execute':
+            design, captures = self.check_design(graph, quality, dispatch)
         issues = view_issues(self.project, views, state)
         missing = list(issues)
         record = self.base / 'measurement-review.json'
         measured = measured_review(quality, state, load_json(record, {}) or {})
         if state.get('root_pid') and revision:
             write_json(record, measured)
-        result={'success':True,'revision':revision,'evidence_current':bool(revision) and not missing,
+        result={'success':True,'revision':revision,'root_pid':state.get('root_pid'),
+                'graph_sha256':digest(graph) if graph else None, 'design_review':design,
+                'host_view_attempts':captures, 'evidence_current':bool(revision) and not missing,
                 'view_issues':issues, **measured,
                 'detail_views':[v for v in quality.get('detail_views',[]) if v.get('revision')==revision
                                 and v.get('root_pid')==state.get('root_pid')][-8:],
                 'missing_current_views':missing,'views':views,'loaded_skills':self.loaded,
                 'visual_acceptance':'NOT_INDEPENDENTLY_VERIFIED','native_reopen':'NOT_RUN',
                 'writes':quality.get('writes',[])}
-        write_json(self.base/'latest-review.json',result)
+        if self.stage == 'execute':
+            write_json(self.base/'latest-review.json',result)
         return result
+
+    def check_design(self, graph, quality, dispatch):
+        """Read only after a confirmed checkpoint. No new geometry or model turn."""
+        from .architecture_review import view_issues
+        from .connector_instances import unresolved
+        from types import SimpleNamespace
+        state = self.state.get('harness_building', {})
+        pair = state.get('root_pid'), state.get('revision')
+        native = self.native_state()
+        sha = native.get('durable_checkpoint', {}).get('sha256')
+
+        def current():
+            active = self.state.get('harness_building', {})
+            return bool(sha and not unresolved(self.project, SimpleNamespace(ruby_state=self.state))
+                        and self.verified_revision() == pair == (active.get('root_pid'), active.get('revision'))
+                        and self.native_state()['durable_checkpoint']['sha256'] == sha
+                        and active.get('model_guid') == native.get('model_guid')
+                        and digest(load_json(self.graph_path, None)) == digest(graph))
+
+        report = acceptance.inspect_design(graph, native, quality, confirmed=current(),
+                                           dispatch=dispatch, still_current=current)
+        attempts = []
+        # Whole views are part of construction only. A read-only question must
+        # never move the user's camera. Do not retry failed shots in a loop.
+        if (dispatch and quality.get('writes') and quality['writes'][-1].get('revision') == pair[1]
+                and not any(r.get('error_type') for r in report['reads'])):
+            for view in view_issues(self.project, quality.get('views', {}), state):
+                if not current():
+                    break
+                attempt = {'view':view}
+                attempts.append(attempt)
+                try:
+                    dispatch('sketchup_view', {'view':view})
+                except Exception as exc:
+                    attempt['error_type'] = type(exc).__name__
+                    break
+        if not current():
+            report = acceptance.inspect_design(graph, native, quality, confirmed=False) | {'reads':report['reads']}
+        return report, attempts

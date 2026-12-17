@@ -384,7 +384,7 @@ class SketchUpAdapter:
             "# ARCHFLOW_GENERATED_SCRIPT\n"
             "model = Sketchup.active_model\n"
             + ("c=model.active_view.camera\n" if include_camera else "") +
-            "{ model_path: model.path, model_name: model.title, model_guid: model.guid, "
+            "{ pid: Process.pid, model_path: model.path, model_name: model.title, model_guid: model.guid, "
             "modified: model.modified?, active_context: !model.active_path.nil?, main_thread: Thread.current == Thread.main"
             + (", camera: {eye_m:c.eye.to_a.map{|v|v.to_m}, target_m:c.target.to_a.map{|v|v.to_m}, up:c.up.to_a, perspective:c.perspective?, fov_deg:(c.perspective? ? c.fov : nil), aspect_ratio:c.aspect_ratio, height_m:(c.perspective? ? nil : c.height.to_m)}" if include_camera else "")
             + " }\n"
@@ -418,6 +418,7 @@ class SketchUpAdapter:
                     return {
                         "model_path": path,
                         "model_name": str(candidate.get("model_name") or Path(path).name),
+                        **({"pid": candidate["pid"]} if type(candidate.get("pid")) is int and candidate["pid"] > 0 else {}),
                         "model_guid": guid,
                         "active_context": bool(candidate.get("active_context", False)),
                         "main_thread": bool(candidate.get("main_thread", True)),

@@ -152,7 +152,10 @@ def main() -> None:
             if time.monotonic() > deadline:
                 raise RuntimeError("K Studio local service could not start.")
             time.sleep(0.1)
-    window = webview.create_window("K Studio · AI 建模", f"http://127.0.0.1:{port}/", width=1100, height=720, min_size=(760, 600), maximized=True, text_select=True)
+    title = "K Studio · AI 建模"
+    if os.environ.get("KSTUDIO_INSTALLED_COMMIT", "").startswith("local-"):
+        title += " · 本机试用 " + os.environ["KSTUDIO_INSTALLED_COMMIT"][6:14]
+    window = webview.create_window(title, f"http://127.0.0.1:{port}/", width=1100, height=720, min_size=(760, 600), maximized=True, text_select=True)
     def on_closing():
         nonlocal closing_lock
         if application is None:
