@@ -21,6 +21,27 @@ ARCHITECTURE = '''Architectural guidance: distinguish source observations from e
 Check whether a curve is in elevation or plan; do not substitute one for the other. Keep voids open, railings separate from glazing, and structural members connected at their intended ends. Validate one representative bay before repeating it.
 Compare front, oblique and roof images with the source after the final geometry revision; old screenshots are not final evidence. Prioritize silhouette, spatial relationships and targeted edits over decorative detail. Describe occluded geometry as inferred. Preserve unrelated parts during local edits.'''
 
+def measurement_notice(review):
+    unresolved = review.get("unresolved_measurements", [])
+    if not unresolved:
+        return ""
+    reason = "局部构件实测不吻合" if review.get("geometry_status") == "FAIL" else "局部构件需要复测"
+    for issue in unresolved:
+        if (issue.get("kind") != "door_reference" or issue.get("status") != "MISALIGNED"
+                or issue.get("revision") != review.get("revision")):
+            continue
+        if issue["feature"] == "transom":
+            reason = "按本轮记录的要求，门上方缺少固定玻璃亮子" if issue["expected"] else "按本轮记录的要求，门上方多了一块玻璃亮子"
+            fit = issue.get("fit")
+            if fit:
+                reason += (f"。目前外框高 {fit['existing_outer_height_mm']:g} 毫米。保留原门扇时，"
+                           f"这套构件至少需要 {fit['minimum_outer_height_mm']:g} 毫米，需先核对门楣")
+        else:
+            reason = f"本轮记录为 {issue['expected']} 扇门，模型实测为 {issue['actual']} 扇"
+        break
+    return f"\n\n{reason}。仍有 {len(unresolved)} 项待核对，本轮未通过几何验收。"
+
+
 class DeepSeekStudioRuntime(ComparisonRuntime):
     comparison_mode = True  # use the product's native host-tool approval path
     host_plan_mode = True
@@ -59,6 +80,8 @@ For continued construction or local changes use edit with exact allowed_mutation
                         'RECHECK, a wall or a solid panel never imply missing posts. '
                         'Use glazed_door only inside a measured open rectangle, with its origin on the finished floor. '
                         'Read door_set=true on that piece and compare both world jamb feet to the opening and landing. '
+                        'When visible, pass expected_leaves and expected_transom from the reference. Check reference_checks '
+                        'separately and remeasure the same features after editing. Omit uncertain features. '
                         'Do not infer wall clearance or door swing from a frame check. '
                         'For only one window width, read the edit skill. Resolve the exact bay in world space using '
                         'sketchup_inspect_part with window_bay=true, then use resize_window alone on that child. '
@@ -186,9 +209,6 @@ This directory belongs to this single architectural project. Preserve the user's
                     # enforced even when the model omits its final review tool.
                     labels = {'front':'正面','oblique':'斜视','roof':'屋顶'}
                     result.reply+='\n\n当前模型的最终视图尚不齐全，需重新核对' + '、'.join(labels[v] for v in review['missing_current_views']) + '。已完成的模型工作保留。'
-                if review.get('unresolved_measurements'):
-                    count = len(review['unresolved_measurements'])
-                    reason = '实测发现接边或窗洞不吻合' if review['geometry_status'] == 'FAIL' else '局部构件需要复测'
-                    result.reply += f'\n\n{reason}，仍有 {count} 处待核对。本轮未通过几何验收。'
+                result.reply += measurement_notice(review)
             architecture.memory()
             return result

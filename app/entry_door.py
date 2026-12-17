@@ -1,7 +1,90 @@
 """Editable closed door assemblies. No cutting, swing simulation or code checks."""
 from __future__ import annotations
 
+import json
 from math import isfinite
+
+MIN_TRANSOM_MM = 80
+
+
+REFERENCE_FIELDS = {
+    "expected_leaves": {"type": "integer", "enum": [1, 2],
+                        "description": "Only with door_set=true. Leaf count clearly visible in the reference."},
+    "expected_transom": {"type": "boolean",
+                          "description": "Only with door_set=true. Fixed glass above the door. Omit when uncertain."},
+}
+
+
+def inspect(executor, script_id, arguments, state, quality):
+    path = arguments.get("path")
+    if (arguments.get("door_set") is not True or not isinstance(path, list) or not 1 <= len(path) <= 8
+            or any(not isinstance(k, str) or not k.strip() or len(k) > 200 for k in path)
+            or set(arguments) - {"door_set", "path", "window_bay", *REFERENCE_FIELDS}
+            or arguments.get("window_bay", False) is not False):
+        raise ValueError("Inspect one exact door piece without a window, stair or offset.")
+    reference = reference_checks(arguments, state)
+    # A failed identity check or lost transport must not erase the need to verify.
+    door = dict(kind="glazed_door", status="RECHECK", path=list(path),
+                root_pid=state.get("root_pid"), revision=state.get("revision"))
+    quality.setdefault("door_checks", []).append(door)
+    quality.setdefault("door_reference_checks", []).extend(reference)
+    executor.verify_active_model()
+
+    def current():
+        live = executor.ruby_state.get(script_id, {})
+        return (door["root_pid"] and door["revision"] and live.get("revision") == door["revision"]
+                and live.get("root_pid") == door["root_pid"] and not live.get("write_in_flight")
+                and live.get("durability_status") != "unconfirmed")
+
+    if not current():
+        raise ValueError("Confirm the owned model and current revision before checking the door.")
+    result = executor.inspect_owned(dict(path=path, door_set=True, script_id=script_id, limit=100))
+    if result.get("success") is False or not result.get("contentItems"):
+        return result
+    snapshot = json.loads(result["contentItems"][0]["text"])
+    if (not current() or snapshot.get("read_only") is not True or snapshot.get("path") != door["path"]
+            or snapshot.get("revision") != door["revision"]):
+        raise ValueError("Door readback path or revision changed. Refresh model identity.")
+    door.update(measure(snapshot))
+    compare_reference(reference, door)
+    snapshot.update(native_quality=door, reference_checks=reference)
+    result["contentItems"][0]["text"] = json.dumps(snapshot, ensure_ascii=False)
+    return result
+
+
+def reference_checks(arguments, state):
+    """Record each stated visual requirement independently of internal fit."""
+    rows = []
+    for key in REFERENCE_FIELDS:
+        if key not in arguments:
+            continue
+        value = arguments[key]
+        if ((key == "expected_transom" and type(value) is not bool) or
+                (key == "expected_leaves" and (type(value) is not int or value not in (1, 2)))):
+            raise ValueError("Use door_set=true and only known expected_leaves (1 or 2) or expected_transom (boolean).")
+        rows.append(dict(kind="door_reference", feature=key.removeprefix("expected_"),
+                         expected=value, actual=None, status="RECHECK", path=list(arguments["path"]),
+                         root_pid=state.get("root_pid"), revision=state.get("revision"),
+                         scope="Caller-stated reference feature only. No independent image interpretation."))
+    return rows
+
+
+def compare_reference(rows, assembly):
+    if assembly.get("status") != "ALIGNED":
+        return
+    native = {"leaves": assembly["leaves"], "transom": assembly["transom_mm"] > 0}
+    for row in rows:
+        row["actual"] = native[row["feature"]]
+        row["status"] = "ALIGNED" if row["actual"] == row["expected"] else "MISALIGNED"
+        if row["feature"] == "transom" and row["expected"] and not row["actual"]:
+            # Retain the leaf head and sill. A horizontal rail and the new
+            # overlight must fit above them; the old door opening may not.
+            height = assembly["outer_size_mm"][2]
+            bar = height - assembly["header_height_mm"]
+            row["fit"] = dict(minimum_outer_height_mm=round(height + bar + MIN_TRANSOM_MM, 3),
+                              minimum_transom_mm=MIN_TRANSOM_MM, rail_mm=round(bar, 3),
+                              existing_outer_height_mm=height,
+                              scope="Template minimum with unchanged leaves. Verify the lintel. No wall edit authorized.")
 
 
 def members(size, leaves, frame, transom):
@@ -11,7 +94,7 @@ def members(size, leaves, frame, transom):
         raise ValueError("Use 1 or 2 door leaves.")
     if not 30 <= frame <= 120 or not 40 <= d <= 300 or not 0 < w <= 8000 or h > 7000:
         raise ValueError("Glazed door needs frame 30..120, depth 40..300, width <=8000 and height <=7000 mm.")
-    if transom != 0 and transom < 80:
+    if transom != 0 and transom < MIN_TRANSOM_MM:
         raise ValueError("Optional clear transom height must be zero or at least 80 mm.")
     head = h - frame
     clear = head - (transom + frame if transom else 0)
@@ -115,6 +198,7 @@ def measure(snapshot):
         origin, axis = vec(data["origin_mm"]), vec(data["width_axis"])
         clear_top = frame["Rail" if transom else "Head"]["min"][2]
         return dict(check, status="ALIGNED", outer_size_mm=[width, depth, height], leaves=leaf_count,
+                    leaf_width_mm=round(actual["Leaf1"]["Right"]["max"][0] - actual["Leaf1"]["Left"]["min"][0], 3),
                     jamb_span_mm=width - 2*bar, header_height_mm=clear_top, transom_mm=transom,
                     fixed_sill=False, leaf_floor_gap_mm=actual["Leaf1"]["Bottom"]["min"][2],
                     outer_sill_endpoints_mm=[origin, [round(a+b*width,3) for a,b in zip(origin,axis)]])

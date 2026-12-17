@@ -579,7 +579,7 @@ def tool_specs(writing=True, planning=False):
     specs = [
         {"name":"sketchup_save_plan","description":"Save the plain-language modeling plan in this project's fixed plan card, for the user's visible approval. Describe observations, estimates, coordinates, semantic parts and KEEP constraints. Does not approve or build anything. No filename or code accepted.","inputSchema":{"type":"object","properties":{"text":{"type":"string","minLength":40,"maxLength":16000}},"required":["text"],"additionalProperties":False}},
         {"name":"sketchup_model_state","description":"Read actual bound SU document identity and current owned root/revision. Always inspect before construction.","inputSchema":{"type":"object","properties":{},"additionalProperties":False}},
-        {"name":"sketchup_inspect_part","description":"Read actual dimensions and hierarchy. Empty path reads the owned root. For long assemblies pass next_offset as offset on the same path and revision until null. For one window use its exact nested path (e.g. ['FrontEast','piece_0']) and window_bay:true without offset for native hole loops, depth, measured grid centers and instance count. For one glazed_door piece use door_set:true alone to check frame, overlight, leaf, glass, pulls and world jamb positions. For one X/Y straight flight (without landing), pass stair_rails with 1..4 exact paths to rails, solid parapets or flanking walls. Checks each uphill edge and paired horizontal underside faces. RECHECK is diagnostic only. Verify actual edge exposure before proposing a guard.","inputSchema":{"type":"object","properties":{"path":{"type":"array","items":{"type":"string"},"maxItems":8},"window_bay":{"type":"boolean"},"door_set":{"type":"boolean"},"stair_rails":{"type":"array","minItems":1,"maxItems":4,"items":{"type":"array","minItems":1,"maxItems":8,"items":{"type":"string"}}},"offset":{"type":"integer","minimum":0,"maximum":1000000}},"required":["path"],"additionalProperties":False}},
+        {"name":"sketchup_inspect_part","description":"Read actual dimensions and hierarchy. Empty path reads the owned root. For long assemblies pass next_offset as offset on the same path and revision until null. For one window use its exact nested path (e.g. ['FrontEast','piece_0']) and window_bay:true without offset for native hole loops, depth, measured grid centers and instance count. For one glazed_door piece use door_set:true to check frame, overlight, leaf, glass, pulls and world jamb positions. For one X/Y straight flight (without landing), pass stair_rails with 1..4 exact paths to rails, solid parapets or flanking walls. Checks each uphill edge and paired horizontal underside faces. RECHECK is diagnostic only. Verify actual edge exposure before proposing a guard.","inputSchema":{"type":"object","properties":{"path":{"type":"array","items":{"type":"string"},"maxItems":8},"window_bay":{"type":"boolean"},"door_set":{"type":"boolean"},"stair_rails":{"type":"array","minItems":1,"maxItems":4,"items":{"type":"array","minItems":1,"maxItems":8,"items":{"type":"string"}}},"offset":{"type":"integer","minimum":0,"maximum":1000000}},"required":["path"],"additionalProperties":False}},
         {"name":"sketchup_view","description":"Capture real native view pixels. Omit focus_path for whole-building review. Optional exact owned focus_path frames one actual assembly, without hiding neighbors. A detail never counts as a whole view.","inputSchema":{"type":"object","properties":{"view":{"type":"string","enum":["front","oblique","roof"]},"focus_path":{"type":"array","items":{"type":"string"},"minItems":1,"maxItems":8}},"required":["view"],"additionalProperties":False}},
     ]
     if writing:
@@ -633,6 +633,9 @@ def tool_specs(writing=True, planning=False):
                     "description": "Optional label for the current bounded construction stage."}},
                 "required": ["parts"], "additionalProperties": False}})
     inspect = next(s for s in specs if s["name"] == "sketchup_inspect_part")
+    inspect["inputSchema"]["properties"].update(copy.deepcopy(entry_door.REFERENCE_FIELDS))
+    inspect["description"] += (" With door_set=true, pass expected_leaves and expected_transom if clear in the "
+                               "source. Check reference_checks separately from internal frame alignment.")
     inspect["inputSchema"]["properties"]["joint_with"] = {
         "type":"array", "minItems":1, "maxItems":8, "items":{"type":"string"},
         "description":"Exact path of the perpendicular return bay. Use path for the through bay. No other options."}
@@ -675,8 +678,10 @@ class SUHarnessTools:
                 result = executor.measure_level_joint(SCRIPT_ID, arguments)
                 quality.setdefault("level_joints", []).append(result)
                 return result
-            identity = executor.verify_active_model()
             state = executor.ruby_state.get(SCRIPT_ID, {})
+            if name == "sketchup_inspect_part" and arguments.get("door_set") is True:
+                return entry_door.inspect(executor, SCRIPT_ID, arguments, state, quality)
+            identity = executor.verify_active_model()
             if name == "sketchup_model_state":
                 if arguments: raise ValueError("No arguments accepted.")
                 return {"success":True, "identity":identity, "script_id":SCRIPT_ID, "revision":state.get("revision",0), "root_pid":state.get("root_pid")}
@@ -705,9 +710,8 @@ class SUHarnessTools:
                     if set(arguments) != {"path", "stair_rails"}:
                         raise ValueError("Inspect the open flight and rail paths separately from other options.")
                     stair_edges.validate_paths(arguments["path"], arguments["stair_rails"])
-                if type(arguments.get("door_set", False)) is not bool or (arguments.get("door_set") and
-                        (not arguments["path"] or "offset" in arguments or arguments.get("window_bay"))):
-                    raise ValueError("Inspect an exact door piece without a window or offset.")
+                if type(arguments.get("door_set", False)) is not bool:
+                    raise ValueError("door_set must be a boolean.")
                 if "offset" in arguments and (type(arguments["offset"]) is not int
                         or not 0 <= arguments["offset"] <= 1000000 or arguments.get("window_bay")):
                     raise ValueError("Use an integer page offset only for ordinary part inspection.")
@@ -731,14 +735,6 @@ class SUHarnessTools:
                     measured = stair_edges.measure(snapshot.pop("stair_samples", {}))
                     check.pop("reason")
                     check.update(measured)
-                    result["contentItems"][0]["text"] = json.dumps({**snapshot, "native_quality":check}, ensure_ascii=False)
-                if arguments.get("door_set") and result.get("success") is not False and result.get("contentItems"):
-                    snapshot = json.loads(result["contentItems"][0]["text"])
-                    if snapshot.get("path") != arguments["path"] or snapshot.get("revision") != state.get("revision"):
-                        raise ValueError("Door readback path or revision changed. Refresh model identity.")
-                    check = {**entry_door.measure(snapshot), "path":snapshot["path"],
-                             "root_pid":state.get("root_pid"), "revision":snapshot["revision"]}
-                    quality.setdefault("door_checks", []).append(check)
                     result["contentItems"][0]["text"] = json.dumps({**snapshot, "native_quality":check}, ensure_ascii=False)
                 if arguments.get("window_bay") and result.get("success") is not False and result.get("contentItems"):
                     snapshot = json.loads(result["contentItems"][0]["text"])

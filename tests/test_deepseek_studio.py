@@ -32,7 +32,7 @@ def test_typed_full_architecture_prompts_for_measured_features_only(tmp_path, mo
         monkeypatch.setenv("KSTUDIO_DSH_GUIDANCE", guidance)
         engine = DeepSeekStudioRuntime(tmp_path, connection={"model": "deepseek-v4.1-flash",
             "api_base": "https://example.invalid/v1", "api_key": "fake", "mode": "compatible"}, mcp=None)
-        for term in ("resize_window", "mullions", "transoms", "stair_flight"):
+        for term in ("resize_window", "mullions", "transoms", "stair_flight", "expected_transom", "expected_leaves"):
             assert (term in engine.instructions) == (guidance == "architecture")
 
 

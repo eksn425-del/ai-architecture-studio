@@ -88,3 +88,122 @@ def test_typed_inspection_rejects_stale_or_ambiguous_readback(tmp_path, monkeypa
     for extra in ({},dict(path=[]),dict(window_bay=True),dict(offset=1),dict(door_set="true")):
         with pytest.raises(ValueError):
             ctx.dispatch("sketchup_inspect_part",{**request,**extra})
+
+
+def door_context(tmp_path, monkeypatch, state, read):
+    ex = SimpleNamespace(verify_active_model=lambda: {}, ruby_state={su.SCRIPT_ID:state}, inspect_owned=read)
+    monkeypatch.setattr(su, "ProjectRubyExecutor", lambda *a, **kw: ex)
+    return su.SUHarnessTools(tmp_path, None).prepare(
+        project_dir=tmp_path, mcp_enabled=True, model_path="qa.skp", model_guid="disposable")
+
+
+def test_aligned_door_can_still_miss_source_glazing(tmp_path, monkeypatch):
+    state = dict(root_pid=19, revision=3)
+    row = snapshot(size=[1200,100,2100], frame_width_mm=42, transom_mm=0)
+
+    def read(args):
+        assert set(args) == {"path", "door_set", "limit", "script_id"}
+        return dict(success=True, contentItems=[dict(text=json.dumps(row))])
+
+    ctx = door_context(tmp_path, monkeypatch, state, read)
+    def inspect(**extra):
+        args = dict(path=row["path"], door_set=True, **extra)
+        return json.loads(ctx.dispatch("sketchup_inspect_part", args)["contentItems"][0]["text"])
+
+    report = inspect(expected_leaves=2, expected_transom=True)
+    assert report["native_quality"]["status"] == "ALIGNED"
+    assert report["native_quality"]["leaf_width_mm"] == 553.5
+    assert report["reference_checks"][0]["actual"] == 2
+    assert report["reference_checks"][1]["actual"] is False
+    fit = report["reference_checks"][1]["fit"]
+    assert fit["minimum_outer_height_mm"] == 2222
+    raised = snapshot(size=[1200,100,fit["minimum_outer_height_mm"]], frame_width_mm=42,
+                      transom_mm=fit["minimum_transom_mm"])
+    for name in ("Leaf1", "Leaf2"):
+        assert raised["door_set"]["members"][name] == row["door_set"]["members"][name]
+    # A weaker check, the opposite assumption and a different door cannot erase the failure.
+    inspect()
+    inspect(expected_transom=False)
+    old = measured_review(ctx.quality_state, state, {})
+    assert old["geometry_status"] == "FAIL" and len(old["unresolved_measurements"]) == 1
+    assert old["unresolved_measurements"][0]["feature"] == "transom"
+    assert not old["window_checks"]
+    from app.deepseek_studio import measurement_notice
+    notice = measurement_notice(dict(old, revision=3))
+    assert "门上方缺少" in notice and "2222" in notice and "2100" in notice
+    assert "2222" not in measurement_notice(dict(old, revision=4))
+    state["revision"] = 4
+    row = dict(snapshot(), revision=4, path=["Porch","piece_0"])
+    inspect(expected_transom=True)
+    assert measured_review(ctx.quality_state, state, old)["geometry_status"] == "RECHECK"
+    row["path"] = ["Lobby","piece_0"]
+    inspect(expected_transom=True)
+    assert measured_review(ctx.quality_state, state, old)["geometry_status"] == "MEASURED_SUBSET"
+
+
+@pytest.mark.parametrize("extra", [dict(expected_transom="false"), dict(expected_transom=1),
+    dict(expected_transom=None), dict(expected_leaves=False), dict(expected_leaves=0),
+    dict(expected_leaves=3), dict(expected_leaves=2, door_set=False), dict(expected_transom=True, offset=1)])
+def test_door_reference_contract_before_native_read(tmp_path, monkeypatch, extra):
+    ctx = door_context(tmp_path, monkeypatch, dict(root_pid=1, revision=3), lambda _:pytest.fail("native read"))
+    with pytest.raises(ValueError):
+        ctx.dispatch("sketchup_inspect_part", {**dict(path=["D"], door_set=True), **extra})
+
+
+@pytest.mark.parametrize("failure", ["stale", "failed", "empty", "unknown", "exception", "untrusted", "pending"])
+def test_unreadable_door_keeps_review_open(tmp_path, monkeypatch, failure):
+    state = dict(root_pid=1, revision=3)
+    def read(_):
+        if failure == "exception":
+            raise ValueError("connector failure")
+        row = snapshot()
+        if failure == "stale":
+            row["revision"] = 2
+        if failure == "unknown":
+            row["door_set"] = {}
+        if failure == "untrusted":
+            row["read_only"] = False
+        assert failure != "pending"
+        return dict(success=failure != "failed", contentItems=[] if failure == "empty" else [dict(text=json.dumps(row))])
+    if failure == "pending":
+        state["durability_status"] = "unconfirmed"
+    ctx = door_context(tmp_path, monkeypatch, state, read)
+    args = dict(path=["Lobby","piece_0"], door_set=True, expected_leaves=1)
+    if failure in ("stale","exception","untrusted","pending"):
+        with pytest.raises(ValueError):
+            ctx.dispatch("sketchup_inspect_part", args)
+    else:
+        ctx.dispatch("sketchup_inspect_part", args)
+    q = measured_review(ctx.quality_state, state, {})
+    assert q["geometry_status"] == "RECHECK"
+    assert q["door_reference_checks"][0]["status"] == "RECHECK"
+    assert q["door_reference_checks"][0]["actual"] is None
+
+
+def test_door_wrong_leaf_count_and_extra_overlight(tmp_path, monkeypatch):
+    state = dict(root_pid=7, revision=3)
+    row = snapshot(leaves=1, transom_mm=140)
+    ctx = door_context(tmp_path, monkeypatch, state, lambda _:dict(success=True,contentItems=[dict(text=json.dumps(row))]))
+    ctx.dispatch("sketchup_inspect_part",dict(path=row["path"],door_set=True,expected_leaves=2,expected_transom=False))
+    bad = measured_review(ctx.quality_state, state, {})
+    assert bad["geometry_status"] == "FAIL"
+    assert len(bad["unresolved_measurements"]) == 2
+    assert [q["actual"] for q in bad["door_reference_checks"]] == [1,True]
+    assert not measured_review({}, dict(state, root_pid=8), bad)["unresolved_measurements"]
+
+
+def test_door_failure_survives_identity_loss_in_next_turn(tmp_path, monkeypatch):
+    from app.k_architecture import ArchitectureContext
+    state = {su.SCRIPT_ID:dict(root_pid=19, revision=3)}
+    def reject():
+        raise ValueError("Changed document")
+    ex = SimpleNamespace(ruby_state=state, verify_active_model=reject)
+    monkeypatch.setattr(su,"ProjectRubyExecutor",lambda *a,**kw:ex)
+    ctx = su.SUHarnessTools(tmp_path,None).prepare(project_dir=tmp_path,mcp_enabled=True,model_path="a.skp",model_guid="m")
+    with pytest.raises(ValueError, match="Changed document"):
+        ctx.dispatch("sketchup_inspect_part", dict(path=["D"], door_set=True, expected_transom=True))
+    def review(quality):
+        return ArchitectureContext(tmp_path, "execute", [], [], state, typed_only=True).review(quality)
+    assert review(ctx.quality_state)["geometry_status"] == "RECHECK"
+    state[su.SCRIPT_ID]["revision"] += 1
+    assert len(review({})["unresolved_measurements"]) == 2

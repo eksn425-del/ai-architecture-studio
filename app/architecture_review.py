@@ -124,6 +124,8 @@ def measured_review(quality, state, previous):
     def key(item):
         if item.get("kind") == "window_joint":
             return json.dumps(["window_joint", item["paths"]], ensure_ascii=False)
+        if item.get("kind") == "door_reference":
+            return json.dumps(["door_reference", item["path"], item["feature"], item["expected"]], ensure_ascii=False)
         def normalized(v):
             if isinstance(v,list):
                 return [normalized(x) for x in v]
@@ -136,7 +138,7 @@ def measured_review(quality, state, previous):
             outstanding[key(item)] = item
     current = {}
     for item in (quality.get("level_joints", []) + quality.get("window_checks", []) +
-                 quality.get("door_checks", []) + quality.get("stair_checks", [])):
+                 quality.get("door_checks", []) + quality.get("door_reference_checks", []) + quality.get("stair_checks", [])):
         if not root or item.get("root_pid") != root:
             continue
         if item.get("revision") == rev:
@@ -167,6 +169,7 @@ def measured_review(quality, state, previous):
             "superseded_joint_stations": moved,
             "level_joints": [x for x in checks if "negative_path" in x or "span_mm" in x][-12:],
             "window_checks": [x for x in checks if x.get("kind") == "window_joint" or
-                              ("path" in x and x.get("kind") not in ("glazed_door", "stair_edges"))][-12:],
+                              ("path" in x and x.get("kind") not in ("glazed_door", "door_reference", "stair_edges"))][-12:],
+            "door_reference_checks": [x for x in checks if x.get("kind") == "door_reference"][-24:],
             "stair_checks": [x for x in checks if x.get("kind") == "stair_edges"][-12:],
             "door_checks": [x for x in checks if x.get("kind") == "glazed_door"][-12:]}
