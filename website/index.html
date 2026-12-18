@@ -1,1 +1,215 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="从参考图与自然语言开始，连接本机 SketchUp，批准后构建可编辑的建筑模型。"><meta name="color-scheme" content="light"><title>K Studio · 把想象，构筑成形。</title><link rel="icon" href="/assets/k-monogram.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"><script src="/assets/account-connections.js" defer></script><script src="/assets/site.js" defer></script></head><body><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="K Studio 首页"><span class="brand-symbol"><img src="/assets/k-monogram.svg" alt="" width="43" height="43"></span><span><span class="brand-name">K Studio</span><span class="brand-tag">AI ARCHITECTURE</span></span></a><button class="menu-toggle" id="menu-toggle" aria-label="展开导航" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button><nav class="header-nav" id="main-nav" aria-label="主导航"><a href="/">产品</a><a href="/docs/start">使用指南</a><a href="/pricing">费用</a><a href="/download">下载</a><a href="/auth/login" id="account-link">登录</a></nav><a class="btn small-btn header-download" href="/download">查看测试与下载 ↗</a></div></header><main id="main" tabindex="-1"><div class="wrap section" role="status">正在加载页面…</div></main><footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="brand" href="/"><img src="/assets/k-monogram.svg" width="40" height="40" alt=""><span class="brand-name">K Studio</span></a><p>把想象，构筑成形。</p><nav aria-label="页脚导航"><a href="/status">服务状态</a> · <a href="/feedback">反馈</a> · <a href="/privacy">隐私</a> · <a href="/terms">条款</a> · <a href="/licenses">开源许可</a></nav></div><p class="small muted">公共网站与本机建模工作台分离。下载、账户和计费开放状态以真实服务配置为准。</p></div></footer></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f7f2">
+  <meta name="description" content="K Studio 是面向 SketchUp 的 AI 建筑建模工作台。从参考图出发，用中文讨论建筑方案，查看真实的构件局改与原生模型记录。">
+  <title>K Studio · AI 建筑建模工作台</title>
+  <link rel="icon" href="assets/k-monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/landing.css">
+  <script src="assets/landing.js" defer></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="rise" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></symbol>
+    <symbol id="more" viewBox="0 0 24 24"><path d="M3 12h18m-9-9v18"/></symbol>
+  </svg>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="mast">
+    <div class="shell mast-inner">
+      <a class="brand" href="#top" aria-label="K Studio 首页">
+        <img src="assets/k-monogram.svg" alt="" width="68" height="68">K Studio
+      </a>
+      <nav id="navigation" aria-label="主导航">
+        <a href="#top" aria-current="location">产品概览</a>
+        <a href="#workflow">建模流程</a>
+        <a href="#cases">实测案例</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <a class="guide-trigger" href="#guide" data-guide>使用指南<svg class="icon" aria-hidden="true"><use href="#rise"/></svg></a>
+      <button class="menu" aria-controls="navigation" aria-label="主导航" aria-expanded="false" hidden><span></span><span></span></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero shell" aria-labelledby="home-title">
+      <div class="intro">
+        <p class="eyebrow">AI 建筑建模工作台</p>
+        <h1 id="home-title">把想象，<br>构筑成形<span>。</span></h1>
+        <p class="subhead">从一张参考图开始，用中文推敲建筑方案。<br>确认后，在 SketchUp 里继续编辑模型。</p>
+        <div class="actions">
+          <a class="primary" href="#cases">查看建模实测<svg class="icon" aria-hidden="true"><use href="#rise"/></svg></a>
+          <a class="text-link" href="#workflow">了解流程<svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <figure class="gallery" aria-label="庭院美术馆概念模型" aria-roledescription="视图切换">
+        <div class="model-stage">
+          <img class="model" fetchpriority="high" src="assets/atlas/overview.webp" width="1960" height="1607" alt="庭院美术馆整体概念模型，白色挑板、通透玻璃与木格栅围绕室外楼梯">
+          <img class="model" hidden src="assets/atlas/exploded.webp" width="1960" height="1607" alt="美术馆分层轴测，单独展示屋顶天窗、逐层退台和庭院">
+          <img class="model is-detail" hidden src="assets/atlas/detail.webp" width="1960" height="1607" alt="入口局部，格栅、玻璃、悬挑走廊与前庭台阶的空间关系">
+        </div>
+        <figcaption>
+          <span class="plate"><b aria-live="polite" aria-atomic="true">FIG. 01</b>庭院美术馆<span>概念模型</span></span>
+          <div class="views" role="group" aria-label="切换概念视图" hidden>
+            <button aria-pressed="true">整体</button>
+            <button aria-pressed="false">分层</button>
+            <button aria-pressed="false">细节</button>
+          </div>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="process shell" id="workflow" aria-labelledby="process-title">
+      <div class="section-heading">
+        <div>
+          <p class="overline">WORKFLOW</p>
+          <h2 id="process-title">从参考图到可编辑模型</h2>
+        </div>
+        <a href="#guide" class="text-link" data-guide>阅读使用指南<svg class="icon" aria-hidden="true"><use href="#rise"/></svg></a>
+      </div>
+      <ol class="steps" id="workspace">
+        <li>
+          <div class="step-art">
+            <svg viewBox="0 0 100 82" aria-hidden="true">
+              <path d="m12 16 58-8v46l-58 9Z M12 53l18-23 10 10 12-13 18 19"/>
+              <circle cx="51" cy="20" r="4"/>
+              <path class="accent" d="m27 64 55-8V17l-11 2m-36 51 54-7V27l-7 1"/>
+            </svg>
+            <span>01</span>
+          </div>
+          <h3>读图，确定体量</h3>
+          <p>上传立面、街景或总平面图。告诉它哪一面最重要，哪些尺寸已知，哪些还需要推敲。</p>
+        </li>
+        <li>
+          <div class="step-art">
+            <svg viewBox="0 0 100 82" aria-hidden="true">
+              <path d="M9 26 47 7l43 17-38 20Zm0 0v15l43 18 38-20V24M52 44v15M9 41v16l43 18 38-20V39M52 59v16"/>
+              <path class="accent" d="m28 34 39-19m-38 20v15m0 0v16m42-32v30M28 16l43 18"/>
+            </svg>
+            <span>02</span>
+          </div>
+          <h3>讨论，确认方案</h3>
+          <p>用中文调整层高、退台和开口。核对方案与要写入的 SketchUp 文件，批准后再开始搭建。</p>
+        </li>
+        <li>
+          <div class="step-art">
+            <svg viewBox="0 0 100 82" aria-hidden="true">
+              <path d="M10 51V23L48 6l39 16-39 19-38-18M48 41v29l39-18V22M10 51l12 6M10 36l38 19 39-18M28 31v14m41-14v15"/>
+              <path class="accent" d="m7 63 22-11 14 6-22 12Zm0 0v7l14 6 22-11v-7m-22 12v6"/>
+            </svg>
+            <span>03</span>
+          </div>
+          <h3>局改，回到 SketchUp</h3>
+          <p>指定要改的门窗或外梯。在同一视角对照变化，打开 SKP 接着设计。</p>
+        </li>
+      </ol>
+    </section>
+    <section class="cases" id="cases" aria-labelledby="case-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div>
+            <p class="overline">MODEL STUDIES</p>
+            <h2 id="case-title">把局部改动，放大看。</h2>
+          </div>
+          <div class="case-nav" role="group" aria-label="选择实测案例" hidden>
+            <button aria-pressed="true" aria-controls="stairs">文昌灯塔</button>
+            <button aria-pressed="false" aria-controls="door">工坊</button>
+          </div>
+        </div>
+        <div class="studies" aria-live="polite">
+          <article id="stairs" class="study">
+            <figure>
+              <div class="compare">
+                <img src="assets/atlas/stairs-r14.png" loading="lazy" width="1500" height="1070" alt="改后四跑外梯局部，阶梯形底面留出梯下空间">
+                <img class="before" src="assets/atlas/stairs-r13.png" loading="lazy" width="1500" height="1070" alt="改前的外梯底部整块封实">
+                <span class="old-label">改前 · r13</span><span class="new-label">改后 · r14</span>
+                <span class="grip" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="m15 15-5 5 5 5m10-10 5 5-5 5"/></svg></span>
+                <input type="range" aria-label="文昌灯塔改前画面占比" min="0" max="100" value="50">
+              </div>
+              <figcaption><span>SketchUp 2024 · 原生视图</span><span class="hint">左右拖动，比较同一机位</span></figcaption>
+            </figure>
+            <div class="notes">
+              <p class="index">01 / 文昌灯塔</p>
+              <h3>让梯下空间透出来</h3>
+              <p>原模型把外梯下方封成了整块。参照楼梯近景，沿原踏步重做四段折板，逐级露出梯底。</p>
+              <dl>
+                <div><dt>修改范围</dt><dd>4 跑外梯，分别成组</dd></div>
+                <div><dt>仍需复核</dt><dd>屋顶平台的高差与防护</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article id="door" class="study">
+            <figure>
+              <div class="compare">
+                <img src="assets/atlas/door-r21.png" loading="lazy" width="1500" height="1070" alt="改后的工坊侧门，门扇上方增加独立的玻璃上亮">
+                <img class="before" src="assets/atlas/door-r20.png" loading="lazy" width="1500" height="1070" alt="改前侧门上方缺少上亮">
+                <span class="old-label">改前 · r20</span><span class="new-label">改后 · r21</span>
+                <span class="grip" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="m15 15-5 5 5 5m10-10 5 5-5 5"/></svg></span>
+                <input type="range" aria-label="工坊改前画面占比" min="0" max="100" value="50">
+              </div>
+              <figcaption><span>SketchUp 2024 · 原生视图</span><span class="hint">左右拖动，比较同一机位</span></figcaption>
+            </figure>
+            <div class="notes">
+              <p class="index">02 / 工坊</p>
+              <h3>补一扇门顶的窗</h3>
+              <p>在两组门上补出上亮，让门扇和上方玻璃可以分开调整。回到相同机位，检查横框的位置。</p>
+              <dl>
+                <div><dt>修改范围</dt><dd>2 组门，其余 15 组未变</dd></div>
+                <div><dt>仍需复核</dt><dd>侧窗与门扇的比例</dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+        <p class="scope">两组记录均来自开发人员指定构件和尺寸的局部修改。整体还原度与独立使用体验仍在验证中。</p>
+      </div>
+    </section>
+    <section class="help shell" id="faq" aria-labelledby="faq-title">
+      <div><p class="overline">FAQ</p><h2 id="faq-title">常见问题</h2></div>
+      <div class="questions">
+        <details>
+          <summary>现在可以下载使用吗？<svg class="icon" aria-hidden="true"><use href="#more"/></svg></summary>
+          <p>K Studio 还在内部测试，暂未提供公开下载或付费入口。当前验证环境是 Windows 和 SketchUp 2024，其他版本的兼容性尚未确认。</p>
+        </details>
+        <details>
+          <summary>首页的美术馆是实际建模结果吗？<svg class="icon" aria-hidden="true"><use href="#more"/></svg></summary>
+          <p>美术馆是为本站单独制作的概念模型，用于展示整体、分层和细节。<a href="#cases">实测案例</a>里的改前、改后画面取自 SketchUp 2024 的原生模型。</p>
+        </details>
+        <details>
+          <summary>只有一张参考图，可以做到哪一步？<svg class="icon" aria-hidden="true"><use href="#more"/></svg></summary>
+          <p>可以从可见轮廓、楼层和立面分格开始讨论。进深、背面和遮挡处通常需要推定。多给一个视角、平面图或一个明确尺寸，有助于校准比例。方案模型仍需要建筑师复核。</p>
+        </details>
+        <details>
+          <summary>可以在 SketchUp 里继续改吗？<svg class="icon" aria-hidden="true"><use href="#more"/></svg></summary>
+          <p>可以。已验证的案例使用原生 SKP 文件，能够在 SketchUp 2024 重新打开。建议在副本中检查分组、构件接边和材料，确认后再合入自己的设计。</p>
+        </details>
+        <details>
+          <summary>参考图和模型会被发送到哪里？<svg class="icon" aria-hidden="true"><use href="#more"/></svg></summary>
+          <p>建模文件在本机 SketchUp 中编辑。使用在线模型时，提示词、参考图和任务所需的上下文可能发给所选服务商。涉及保密项目，请先确认授权范围和服务商的数据政策。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="shell">
+      <div class="closing">
+        <div><p class="wordmark">K Studio<span>.</span></p><p>AI 建筑建模工作台</p></div>
+        <nav aria-label="页脚产品导航"><h3>产品</h3><a href="#top">产品概览</a><a href="#workflow">建模流程</a><a href="#cases">实测案例</a></nav>
+        <nav aria-label="页脚帮助导航"><h3>帮助</h3><a href="#guide" data-guide>使用指南</a><a href="#faq">常见问题</a></nav>
+      </div>
+      <div class="end"><span>© K Studio</span><a href="#top">回到顶部<svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    </div>
+  </footer>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <form method="dialog"><button class="close" aria-label="关闭使用指南"><svg class="icon" aria-hidden="true"><use href="#more"/></svg></button></form>
+    <p class="overline">QUICK START</p>
+    <h2 id="guide-title">第一次搭建</h2>
+    <p>供已有内测客户端的用户使用</p>
+    <ol>
+      <li><h3>先确认两个连接</h3><p>在模型设置里选好服务商和模型。打开 SketchUp 2024 的空白副本，确认连接器已启用。在「建模工具」里选中这个窗口，核对文件名。</p></li>
+      <li><h3>把参考图和意图一起发给它</h3><p>比如「先看临街这一面，入口两层通高。背面没有照片，先告诉我你准备怎么处理。」核对方案和目标文件，再批准执行。</p></li>
+      <li><h3>另存一份，再做局改</h3><p>先看整体和转角，再看门窗、楼梯。一次只改一处。保存后用 SketchUp 重开 SKP，检查分组和未修改的部分。</p></li>
+    </ol>
+    <a class="primary" href="#cases">查看局改实例<svg class="icon" aria-hidden="true"><use href="#rise"/></svg></a>
+  </dialog>
+</body>
+</html>

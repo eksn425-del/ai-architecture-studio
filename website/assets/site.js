@@ -97,8 +97,7 @@
   }
   async function render() {
     const path=location.pathname.replace(/\/$/,'')||'/';
-    if(path==='/') { const res=await fetch('/assets/home.html'); if(!res.ok)throw new Error('首页资源加载失败'); main.innerHTML=await res.text(); }
-    else if(path==='/download') main.innerHTML=downloadPage();
+    if(path==='/download') main.innerHTML=downloadPage();
     else if(path.startsWith('/docs/'))main.innerHTML=docsPage();
     else if(path==='/pricing')main.innerHTML=pricingPage();
     else if(path.startsWith('/auth/'))main.innerHTML=authPage(path.split('/').pop());
@@ -107,8 +106,6 @@
     else if(path==='/feedback')main.innerHTML=page('把遇到的问题，告诉我们。','只提交必要的脱敏信息。请勿提交 API Key、验证码或私人模型。',`<form id="feedback-form" class="public-form"><label for="feedback-email">联系邮箱（可选）</label><input id="feedback-email" type="email" maxlength="254" autocomplete="email"><label for="feedback-message">问题说明</label><textarea id="feedback-message" required minlength="10" maxlength="4000" rows="7" placeholder="出现在哪个入口？期望和实际结果是什么？"></textarea><button class="btn" type="submit">提交反馈</button><p id="form-status" role="status" aria-live="polite"></p></form>`);
     else if(legal[path]) { const [title,...paras]=legal[path];main.innerHTML=page(title,'公开说明 · 以实际开放服务为准',`<div class="reading">${paras.filter((_,i)=>i<2||path==='/licenses').map(t=>`<p>${esc(t)}</p>`).join('')}${operatorDetails(path)}</div>`);}
     else main.innerHTML=page('这一页暂不存在。','请确认地址或返回首页。','<a class="btn" href="/">返回首页</a>');
-    const compatibilityNote=document.getElementById('home-compatibility-status');
-    if(compatibilityNote && Array.isArray(config.release?.compatibility) && config.release.compatibility.length) compatibilityNote.textContent=config.release.compatibility.map(x=>`${x.name}：${x.status}`).join(' · ');
     document.title=`${main.querySelector('h1')?.textContent||'K Studio'} · K Studio`;
     document.querySelectorAll('#main-nav a').forEach(a=>{if(a.pathname===path)a.setAttribute('aria-current','page');});
     await packages();

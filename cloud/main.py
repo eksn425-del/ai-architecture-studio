@@ -365,6 +365,10 @@ def create_app(settings=None):
         target=(website/path).resolve()
         if not target.is_relative_to(website):raise HTTPException(404)
         if target.is_file():return FileResponse(target)
-        if (website/'index.html').is_file():return FileResponse(website/'index.html')
+        if path.startswith('assets/'):raise HTTPException(404)
+        # The public product page works offline. Account and service routes
+        # keep the original API-backed shell and absolute asset paths.
+        page = website / ('services.html' if path else 'index.html')
+        if page.is_file():return FileResponse(page)
         raise HTTPException(503,'官网工件未安装。')
     return app
