@@ -1,0 +1,269 @@
+{
+  "build": "28a077101d4cbc40638ac8c3dd4411bf9b6e9e32f9ab0a7874add544dddd233d",
+  "snapshot_files": 200,
+  "tests": {
+    "expanded": {
+      "passed": 371,
+      "seconds": 176.184,
+      "source_xml_sha256": "7195cbb553f98834bab78bf0102bc3a2e63e95746b0f663e692d457ef2d688aa"
+    },
+    "wider": {
+      "passed": 90,
+      "seconds": 12.963,
+      "source_xml_sha256": "9ea3ebcd248b64c6a69af4b9c8540f85e834e43fd2a0f2fe787f80f44a10ae87"
+    },
+    "localedit": {
+      "passed": 19,
+      "seconds": 0.36,
+      "source_xml_sha256": "6fb6fe5c5fe758a23368192bd4eb6969e351a9c508932a15689ce793cdc9b478"
+    }
+  },
+  "distinct_testcases": 480,
+  "sdk": "0.2.1-rc.5",
+  "transport": "Official SDK with local scripted replies. Real Edge browser. No external inference or paid account access.",
+  "sdk_checks": {
+    "schema_checked": true,
+    "joint_prompt_and_contract": true,
+    "full_official_sdk_loopback": true,
+    "tool_names": [
+      "sketchup_apply_parts",
+      "sketchup_inspect_part",
+      "sketchup_measure_level_joint",
+      "sketchup_model_state",
+      "sketchup_view"
+    ]
+  },
+  "webview": {
+    "webview_loaded": true,
+    "verified_resources": true,
+    "paths": {
+      "/": 200,
+      "/static/studio.js": 200,
+      "/api/status": 200,
+      "/api/projects": 200
+    },
+    "seconds": 3.02
+  },
+  "encrypted_reload_checks": 2,
+  "ui": {
+    "BAI Chat": {
+      "start": {
+        "steps": [
+          "Loaded client",
+          "Saved astra in disposable vault, key not returned",
+          "Saved bai in disposable vault, key not returned",
+          "Preset switch cleared typed secret"
+        ],
+        "errors": [],
+        "external": 0,
+        "model": "local scripted responses"
+      },
+      "restart": {
+        "steps": [
+          "Loaded client",
+          "Restored selection and high effort after restart",
+          "Image and discussion reply shown",
+          "Saved plan via chat"
+        ],
+        "errors": [],
+        "external": 0,
+        "model": "local scripted responses"
+      },
+      "local_only_requests": [
+        {
+          "intent": false,
+          "plan": false,
+          "writer": false,
+          "plan_fields": false,
+          "image": true,
+          "model": "deepseek-v4.1-flash",
+          "effort": "high"
+        },
+        {
+          "intent": true,
+          "plan": false,
+          "writer": false,
+          "plan_fields": false,
+          "image": false,
+          "model": "deepseek-v4.1-flash",
+          "effort": "high"
+        },
+        {
+          "intent": false,
+          "plan": true,
+          "writer": false,
+          "plan_fields": true,
+          "image": true,
+          "model": "deepseek-v4.1-flash",
+          "effort": "high"
+        },
+        {
+          "intent": false,
+          "plan": true,
+          "writer": false,
+          "plan_fields": true,
+          "image": true,
+          "model": "deepseek-v4.1-flash",
+          "effort": "high"
+        },
+        {
+          "intent": false,
+          "plan": true,
+          "writer": false,
+          "plan_fields": true,
+          "image": true,
+          "model": "deepseek-v4.1-flash",
+          "effort": "high"
+        }
+      ],
+      "card_sha256": "279f171badcb4928b79c913998a6013cff17daaaf466f6fb64ab38b1ceca1901",
+      "expected": "门扇数2、有上亮"
+    },
+    "Astra Responses": {
+      "start": {
+        "steps": [
+          "Loaded client",
+          "Saved bai in disposable vault, key not returned",
+          "Saved astra in disposable vault, key not returned",
+          "Preset switch cleared typed secret"
+        ],
+        "errors": [],
+        "external": 0,
+        "model": "local scripted responses"
+      },
+      "restart": {
+        "steps": [
+          "Loaded client",
+          "Restored selection and high effort after restart",
+          "Image and discussion reply shown",
+          "Saved plan via chat"
+        ],
+        "errors": [],
+        "external": 0,
+        "model": "local scripted responses"
+      },
+      "local_only_requests": [
+        {
+          "intent": false,
+          "plan": false,
+          "writer": false,
+          "plan_fields": false,
+          "image": true,
+          "model": "gpt-6.3-astra",
+          "effort": "high"
+        },
+        {
+          "intent": true,
+          "plan": false,
+          "writer": false,
+          "plan_fields": false,
+          "image": false,
+          "model": "gpt-6.3-astra",
+          "effort": "high"
+        },
+        {
+          "intent": false,
+          "plan": true,
+          "writer": false,
+          "plan_fields": true,
+          "image": true,
+          "model": "gpt-6.3-astra",
+          "effort": "high"
+        },
+        {
+          "intent": false,
+          "plan": true,
+          "writer": false,
+          "plan_fields": true,
+          "image": true,
+          "model": "gpt-6.3-astra",
+          "effort": "high"
+        },
+        {
+          "intent": false,
+          "plan": true,
+          "writer": false,
+          "plan_fields": true,
+          "image": true,
+          "model": "gpt-6.3-astra",
+          "effort": "high"
+        }
+      ],
+      "card_sha256": "279f171badcb4928b79c913998a6013cff17daaaf466f6fb64ab38b1ceca1901",
+      "expected": "门扇数2、有上亮"
+    },
+    "BAI Responses": {
+      "start": {
+        "steps": [
+          "Loaded client",
+          "Saved astra in disposable vault, key not returned",
+          "Saved bai in disposable vault, key not returned",
+          "Preset switch cleared typed secret"
+        ],
+        "errors": [],
+        "external": 0,
+        "model": "local scripted responses"
+      },
+      "restart": {
+        "steps": [
+          "Loaded client",
+          "Restored selection and high effort after restart",
+          "Image and discussion reply shown",
+          "Saved plan via chat"
+        ],
+        "errors": [],
+        "external": 0,
+        "model": "local scripted responses"
+      },
+      "local_only_requests": [
+        {
+          "intent": false,
+          "plan": false,
+          "writer": false,
+          "plan_fields": false,
+          "image": true,
+          "model": "deepseek-v4.1-flash",
+          "effort": "high"
+        },
+        {
+          "intent": true,
+          "plan": false,
+          "writer": false,
+          "plan_fields": false,
+          "image": false,
+          "model": "deepseek-v4.1-flash",
+          "effort": "high"
+        },
+        {
+          "intent": false,
+          "plan": true,
+          "writer": false,
+          "plan_fields": true,
+          "image": true,
+          "model": "deepseek-v4.1-flash",
+          "effort": "high"
+        },
+        {
+          "intent": false,
+          "plan": true,
+          "writer": false,
+          "plan_fields": true,
+          "image": true,
+          "model": "deepseek-v4.1-flash",
+          "effort": "high"
+        },
+        {
+          "intent": false,
+          "plan": true,
+          "writer": false,
+          "plan_fields": true,
+          "image": true,
+          "model": "deepseek-v4.1-flash",
+          "effort": "high"
+        }
+      ],
+      "card_sha256": "279f171badcb4928b79c913998a6013cff17daaaf466f6fb64ab38b1ceca1901",
+      "expected": "门扇数2、有上亮"
+    }
+  }
+}

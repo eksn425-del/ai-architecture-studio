@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "test_id": "2026-12-17-harness-rc",
+  "status": "PARTIAL",
+  "base_commit": "4b5bd3c596ba96a1673db4ec80e369e9a6801fa5",
+  "candidate_commit": "eb742ca119f6bbb5c15b2ad97af9f1578734f147",
+  "local_snapshot": "28a077101d4cbc40638ac8c3dd4411bf9b6e9e32f9ab0a7874add544dddd233d",
+  "geometry_committed": true,
+  "source_case": "Historic synthetic arts workshop SHA256 79bd4b0b79c14e76c1047ba7802b9733895f57eddf09be5fef8a1a4b1774cbc8; private local calibration reference, no new LLM",
+  "model": {
+    "actual": "NOT_RUN (tester-driven parameterized tool surface)",
+    "runtime": "SUHarnessTools / ProjectRuby / paired public connector",
+    "reasoning_effort": null
+  },
+  "environment": {
+    "sketchup": "24.0.484",
+    "os": "Windows",
+    "profile": "isolated desktop preview"
+  },
+  "qa": {
+    "native_reopen": "PASS after save",
+    "visual": "PARTIAL",
+    "scope": "PASS",
+    "overlight": "PASS for measured fixture with estimated height",
+    "seam": "PASS for two measured spans",
+    "web_download": "PASS from prepared r21 project via Edge",
+    "sdk": "PASS loopback only",
+    "live_llm": "NOT_RUN",
+    "independent_critic": "NOT_RUN",
+    "strangers": "NOT_RUN",
+    "production": "HOLD"
+  }
+}

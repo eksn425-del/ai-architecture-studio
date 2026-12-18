@@ -1,0 +1,245 @@
+{
+  "independent": false,
+  "verdict": "PARTIAL",
+  "review": {
+    "massing": {
+      "grade": 3,
+      "note": "两层砖体和顶层退台明确，顶层玻璃起点与侧墙宽度仍有偏差。",
+      "proof": [
+        "ref",
+        "image",
+        "views"
+      ]
+    },
+    "openings": {
+      "grade": 3,
+      "note": "中层四跨和首层三跨可辨，窗分格比例近似，横向板带偏重。",
+      "proof": [
+        "ref",
+        "image",
+        "views"
+      ]
+    },
+    "entry_circulation": {
+      "grade": 2,
+      "note": "侧门补上横档和固定上亮，玻璃与门扇分区可辨。侧边采光窗仍缺，开口偏窄，梯脚相对立面未标定。入口与外梯仍属近似。",
+      "proof": [
+        "ref",
+        "image",
+        "side",
+        "front",
+        "stair",
+        "old_stair",
+        "rise",
+        "toe",
+        "geometry",
+        "views",
+        "old_door"
+      ]
+    },
+    "terrace_roof": {
+      "grade": 3,
+      "note": "薄檐和屋面收边已分层，栏杆侧视仍连成黑带。",
+      "proof": [
+        "ref",
+        "image",
+        "views"
+      ]
+    },
+    "material_detail": {
+      "grade": 2,
+      "note": "可辨木墙竖向分缝，砖墙仍为纯色，缺砖缝、木纹和窗台细部。",
+      "proof": [
+        "ref",
+        "image",
+        "views"
+      ]
+    },
+    "opening_geometry": {
+      "grade": 1,
+      "note": "7 个开间共 28 块玻璃，洞口、框与玻璃双面边界一致。r15 和 r18 分别测量，中间版本用不变指纹核对。 指定窗、屋面和木板组延用 r20 的既有测量，按未改组深层指纹复核。",
+      "proof": [
+        "geometry",
+        "write",
+        "inherited",
+        "r19proof",
+        "r20proof"
+      ]
+    },
+    "assembly_contacts": {
+      "grade": 1,
+      "note": "屋面芯层、檐下板和金属盖板分别占据相接的高度区间。 指定窗、屋面和木板组延用 r20 的既有测量，按未改组深层指纹复核。",
+      "proof": [
+        "geometry",
+        "write",
+        "inherited",
+        "r19proof",
+        "r20proof"
+      ]
+    },
+    "circulation_seam": {
+      "grade": 1,
+      "note": "两段平台通行接边实测 1200 和 1400 mm，均全宽吻合。此前另见梯板与踏步局部 0.5 mm 间隔，未纳入接边得分。",
+      "proof": [
+        "geometry",
+        "write"
+      ]
+    },
+    "editable_hierarchy": {
+      "grade": 1,
+      "note": "98 个木板实例分属三组定义，每排分别有 29、29、40 个实例。 指定窗、屋面和木板组延用 r20 的既有测量，按未改组深层指纹复核。",
+      "proof": [
+        "geometry",
+        "write",
+        "inherited",
+        "r19proof",
+        "r20proof"
+      ]
+    },
+    "local_edit": {
+      "grade": 1,
+      "note": "测试员输入参数后，门框和门头墙段在同一笔提交中更新。下载后验证上亮净高 520 mm，门顶与墙段下沿同高，双扇宽和门底间隙不变。",
+      "proof": [
+        "write",
+        "geometry"
+      ]
+    },
+    "keep": {
+      "grade": 1,
+      "note": "两条许可路径之外排除其祖先，对比 675 条具名路径的 ID、变换、几何材质，均未变化。17 个直接分组中 15 个完整保留。",
+      "proof": [
+        "write"
+      ]
+    },
+    "native_reopen": {
+      "grade": 1,
+      "note": "保存后工作件、恢复件和浏览器下载件的等字节副本分别原生打开。深层几何材质、层级及显示设置一致。没有保存前的深层指纹。",
+      "proof": [
+        "save"
+      ]
+    },
+    "interruption_recovery": {
+      "grade": null,
+      "note": "没有对本次提交注入写入中断。",
+      "proof": []
+    },
+    "no_duplicate_commit": {
+      "grade": null,
+      "note": "本批次未模拟真实未知提交。",
+      "proof": []
+    },
+    "actual_download": {
+      "grade": 1,
+      "note": "Edge 页面从已准备的工坊项目选窗、更新预览和下载。下载件与检查点 SHA-256 一致，原生重开并复测。不含安装包内另存。",
+      "proof": [
+        "client",
+        "screen",
+        "save",
+        "geometry"
+      ]
+    },
+    "first_setup": {
+      "grade": null,
+      "note": "本机实验版启动通过，缺少陌生人安装和独立连接。",
+      "proof": []
+    },
+    "unaided_iteration": {
+      "grade": null,
+      "note": "没有陌生人完整建模、修改、保存的记录。",
+      "proof": []
+    }
+  },
+  "proof_role_map": {
+    "ref": {
+      "file": "reference.png",
+      "role": "reference",
+      "sha256": "79bd4b0b79c14e76c1047ba7802b9733895f57eddf09be5fef8a1a4b1774cbc8"
+    },
+    "image": {
+      "file": "r21-street.png",
+      "role": "model_view",
+      "sha256": "d035062368312a77e36b2704d32f0f2896126b45a718ae0a825a4ae2d29bbce3"
+    },
+    "geometry": {
+      "file": "proof/geometry-readback.json",
+      "role": "native",
+      "sha256": "bf7c97bf74fb54c877a0c83e9094c2133a9966bb91d9b78c0c4d0553bed3abe1"
+    },
+    "write": {
+      "file": "proof/write-verifications.json",
+      "role": "scope",
+      "sha256": "b2be71780f0319916e3570765e8176839715523c480a2e092eac5756c18b3d0d"
+    },
+    "save": {
+      "file": "proof/native-reopen.json",
+      "role": "delivery",
+      "sha256": "97f3e6b0b3676fc866d0b29f5ede60c733ce470dfdd6d7d53817a896beede461"
+    },
+    "views": {
+      "file": "proof/camera-comparison.json",
+      "role": "camera",
+      "sha256": "7f008ae9649529ccc90f097056659f95def383cdde1b469236a18ef045b8d6fa"
+    },
+    "client": {
+      "file": "proof/client-trace.json",
+      "role": "client_trace",
+      "sha256": "4e4dd8e7c531227e26f9a402f94d28049f6c1f1be2c5d49dfc4bfacd437e34bd"
+    },
+    "screen": {
+      "file": "client-download.png",
+      "role": "ui",
+      "sha256": "80300006e99a40c71cb7dffb1922b6cd221cd8dab2072663ac1621262aa6f81d"
+    },
+    "front": {
+      "file": "r21-front_entry.png",
+      "role": "model_view",
+      "sha256": "7c5667504c6baa42f48909e19a3d2cffd916fa0133ecca63d5e5f3fd5e06a65f"
+    },
+    "side": {
+      "file": "r21-side_entry.png",
+      "role": "model_view",
+      "sha256": "41437118e670baac90dc59618242b8a69cdde7dac89b50c9b7f47bbc54305250"
+    },
+    "inherited": {
+      "file": "baseline/baseline/baseline/proof/geometry-readback.json",
+      "role": "native",
+      "sha256": "c3108dd154ca1d061532bfa0f4809d6b7a060aaf04d55ea728f8b15150639e9b"
+    },
+    "stair": {
+      "file": "r21-stair.png",
+      "role": "model_view",
+      "sha256": "004cba23860165ac602f7082f8fcca32f5f7f50c8ebb166a5e4d61da543d0454"
+    },
+    "rise": {
+      "file": "r21-rise.png",
+      "role": "model_view",
+      "sha256": "c33ac210fb13f12f645463559bf7cf962802a2370ffd2f7b6c02b44b0ffe2f86"
+    },
+    "toe": {
+      "file": "r21-toe.png",
+      "role": "model_view",
+      "sha256": "97295ad87291b531ac33925d6ba1c604952981e1760e01dcc592e68fdd8dbfd9"
+    },
+    "old_stair": {
+      "file": "baseline/r19-stair.png",
+      "role": "model_view",
+      "sha256": "4e99553f02740e73daf6ee786729d8d67b82079b1d1d0c94c9b7d782b66ed634"
+    },
+    "r19proof": {
+      "file": "baseline/baseline/proof/geometry-readback.json",
+      "role": "native",
+      "sha256": "7521d4fdd3dc06d1a2602a29591d4eeff7bf1871522c56fe1c8d2564ca72f754"
+    },
+    "old_door": {
+      "file": "r20-side_entry.png",
+      "role": "model_view",
+      "sha256": "d0d6bcd136229315a40a75c5fb1b43f687e361e72511a0833d8b0d9b65f3da09"
+    },
+    "r20proof": {
+      "file": "baseline/proof/geometry-readback.json",
+      "role": "native",
+      "sha256": "e441f6c0907676e3565a1c216dbfc61374c525d1cea21abaae51d7ea58e5330d"
+    }
+  },
+  "paths": "Relative to private calibration folder. Source and models not included."
+}

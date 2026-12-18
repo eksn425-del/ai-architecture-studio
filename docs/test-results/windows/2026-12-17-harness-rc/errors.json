@@ -1,0 +1,42 @@
+[
+  {
+    "stage": "startup",
+    "status": "RECOVERED",
+    "detail": "Earlier dedicated background process had no confirmed handshake and wrote nothing. Retested separately after exit."
+  },
+  {
+    "stage": "identity",
+    "status": "FIXED",
+    "detail": "Missing process identity in camera state. Retained identity and verified before mutation."
+  },
+  {
+    "stage": "preflight",
+    "status": "FIXED",
+    "detail": "Corrected a Ruby string delimiter before the native edit."
+  },
+  {
+    "stage": "delivery",
+    "status": "RETESTED",
+    "detail": "Stale expected hash and project title in test scripts corrected. New Edge download checked against the saved checkpoint."
+  },
+  {
+    "stage": "config",
+    "status": "RETESTED",
+    "detail": "Tester initially assumed the preset used Chat. Verified the existing Responses selection and tested it separately."
+  },
+  {
+    "stage": "fixture-03",
+    "status": "RETESTED",
+    "detail": "Test saved the wrong connection last. Repeated in a fresh profile with BAI Responses selected and checked on restart."
+  },
+  {
+    "stage": "visual",
+    "status": "PARTIAL",
+    "detail": "Side light, facade proportions, stair location and material detail still diverge."
+  },
+  {
+    "stage": "release",
+    "status": "HOLD",
+    "detail": "No current live provider trial, blind first use, independent review or r21 interrupted-commit exercise."
+  }
+]

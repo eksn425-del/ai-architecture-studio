@@ -1,0 +1,31 @@
+{
+  "mode": "prepared real project files and host delivery receipt, isolated Edge browser, no inference",
+  "events": [
+    "01 Opened isolated workshop in K Studio",
+    [
+      "instances",
+      200,
+      0.53
+    ],
+    [
+      "connector",
+      200,
+      0.86
+    ],
+    "PID match count 1",
+    "Exact model selected",
+    [
+      "instance",
+      200,
+      1.86
+    ],
+    "02 Selected exact QA window, native verification HTTP 200",
+    "03 Updated preview and download HTTP 200 preview=True",
+    "04 Clicked download, browser file bytes match registered checkpoint"
+  ],
+  "js_errors": [],
+  "preview_saved": true,
+  "sha256": "032cc611e3c46d1273b960382c0160b21d5666f8547fc6bb10ec40a8ce974df5",
+  "bytes": 411365,
+  "boundary": "Isolated Edge K Studio test with a prepared real project and registered checkpoint. No model inference or independent user."
+}
