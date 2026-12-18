@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "elapsed_ms": null,
+  "tool_call_count": null,
+  "failed_tool_calls": null,
+  "committed_writes": 0,
+  "targeted_corrections": 0,
+  "full_root_rebuilds": 0,
+  "input_tokens": null,
+  "output_tokens": null,
+  "token_source": "No external inference",
+  "live_provider_requests": 0,
+  "live_provider_charge": 0,
+  "human_interventions": "Tester staged recovery fixture and interrupted its own host. No independent user.",
+  "tests": {
+    "before": {
+      "tests": 11,
+      "failures": 11,
+      "errors": 0,
+      "skipped": 0,
+      "source_xml_sha256": "543aa9921c4c9fccf47ab7c60045801cae58dec97572f2a287ec9eb4be353a8c"
+    },
+    "retest": {
+      "tests": 75,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "source_xml_sha256": "13670d71fdc7419f27602b4c43ed06d71fd12c11a2c9b897e2a478ccdab0d569"
+    }
+  }
+}

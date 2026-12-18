@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "test_id": "2026-12-18-wenchang-native-resume",
+  "status": "PARTIAL",
+  "geometry_committed": false,
+  "base_commit": "d1406381f3017a18c1e558f4ad4c224319c25faa",
+  "candidate_commit": "1ef5e56ac9af803f3f8b1d30ab4f382e77692d9e",
+  "source_case": "Archived Wenchang r14. Same six private references. Same committed checkpoint, no new geometry.",
+  "model": {
+    "actual": "NOT_RUN",
+    "runtime": "Local recovery host with real SketchUp connector and injected previous intent",
+    "reasoning_effort": null
+  },
+  "environment": {
+    "os": "Windows",
+    "sketchup": "24.0.484"
+  },
+  "qa": {
+    "legacy_resume": "FAIL",
+    "fixed_resume": "PASS",
+    "geometry": "UNCHANGED",
+    "visual": "PARTIAL",
+    "newcomer": "NOT_RUN",
+    "commercial": "HOLD",
+    "independent_review": "NOT_RUN"
+  }
+}

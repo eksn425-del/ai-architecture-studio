@@ -1,5 +1,7 @@
 # K Studio 本机质量迭代
 
+**本机自动迭代已按用户要求停止。** [12 月 18 日最终验收](test-results/windows/2026-12-18-wenchang-native-resume/README.md)优先于下方历史交接。实测文昌灯塔同一副本在恢复深层读回后退出宿主会卡住，现已修复。未测试实际断电或原生提交后回执遗失，质量评分未变。保留原项目，不自动开启下一轮。
+
 最新进展见[工坊 r21 局改与交付](test-results/windows/2026-12-17-harness-rc/README.md)。本机快照 28a07710 供有人指导试用，暂缓发布。接续时先看文末的 12 月 18 日交接。保留此前的[侧门漏项复核](test-results/windows/2026-12-17-workshop-door-reference/README.md)和[上游双版本与窗墙接合](test-results/windows/2026-12-16-harness-upstream/README.md)。
 
 本阶段目标是让初次使用者独立建模和局改。暂停云端、收费与发布。最新[转角窗联动及单扇例外](test-results/windows/2026-12-16-linked-window-edit/README.md)，另见[文昌灯塔 r14](test-results/windows/2026-12-15-wenchang-stair-edges/README.md)和[工坊 r20](test-results/windows/2026-12-14-workshop-open-stair/README.md)。工作入口为本候选分支，不覆盖已安装桌面版，不重启已结束的旧项目。

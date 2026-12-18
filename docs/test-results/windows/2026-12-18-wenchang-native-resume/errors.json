@@ -1,0 +1,14 @@
+[
+  {
+    "error": "Deep capture output must be a fresh file inside a prepared private directory.",
+    "unknown_preserved": true
+  },
+  {
+    "stage": "fault injection",
+    "detail": "Test host stopped immediately after native read, before activation. On the original code the second read refused the occupied destination. Fixed on same instance."
+  },
+  {
+    "stage": "uncertain write",
+    "detail": "Original user projects not involved. Real native commit or hardware loss not injected."
+  }
+]
