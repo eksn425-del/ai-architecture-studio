@@ -1,0 +1,70 @@
+{
+  "kind": "Windows host-only fault injection",
+  "native_write": false,
+  "external_inference": false,
+  "native_readback": "stub",
+  "runs": [
+    {
+      "case": "r21a",
+      "attempted_revision": 22,
+      "restored_model_count": 1,
+      "prior_checkpoint_sha256": "032cc611e3c46d1273b960382c0160b21d5666f8547fc6bb10ec40a8ce974df5",
+      "working_copy_before_after_sha256": "c6a42013db118a4e7062ae22aac1c544c29b0fc26cd36ff5291fd0ab0e2f3595",
+      "archived_state_sha256": "30afc9d5e5ee269b9f264832d089ddced98590858c2ca0cacf469b4eb3ce0ddb",
+      "blocked_attempt_digest_present": true,
+      "check_sha256": "95cceb794f8352af76618c68954c588a506de7dc8936e5adddc7786cac71fb4d",
+      "checks": {
+        "stage_exit_codes": [
+          71,
+          72,
+          0
+        ],
+        "restored_revision": 21,
+        "original_preserved": true,
+        "checkpoint_sha256": "032cc611e3c46d1273b960382c0160b21d5666f8547fc6bb10ec40a8ce974df5",
+        "unknown_state_archived_byte_exact": true,
+        "blocked": [
+          "unconfirmed",
+          "unfinished",
+          "quarantined"
+        ],
+        "session_paths_reconciled": true,
+        "scope": "Isolated host processes. Stub instance, readback and transport. No native writes, power loss or live model."
+      }
+    },
+    {
+      "case": "r21b",
+      "attempted_revision": 22,
+      "restored_model_count": 1,
+      "prior_checkpoint_sha256": "032cc611e3c46d1273b960382c0160b21d5666f8547fc6bb10ec40a8ce974df5",
+      "working_copy_before_after_sha256": "c6a42013db118a4e7062ae22aac1c544c29b0fc26cd36ff5291fd0ab0e2f3595",
+      "archived_state_sha256": "64e7ff4ec922ef22d2b142e6a7e7d0542a092b702ef88e0e9e1722272b5aa249",
+      "blocked_attempt_digest_present": true,
+      "check_sha256": "95cceb794f8352af76618c68954c588a506de7dc8936e5adddc7786cac71fb4d",
+      "checks": {
+        "stage_exit_codes": [
+          71,
+          72,
+          0
+        ],
+        "restored_revision": 21,
+        "original_preserved": true,
+        "checkpoint_sha256": "032cc611e3c46d1273b960382c0160b21d5666f8547fc6bb10ec40a8ce974df5",
+        "unknown_state_archived_byte_exact": true,
+        "blocked": [
+          "unconfirmed",
+          "unfinished",
+          "quarantined"
+        ],
+        "session_paths_reconciled": true,
+        "scope": "Isolated host processes. Stub instance, readback and transport. No native writes, power loss or live model."
+      }
+    }
+  ],
+  "tests": {
+    "passed": 22,
+    "seconds": 4.799,
+    "xml_sha256": "4cacd858f8c568bbf1b288bcabaaf890508667a661afcab03efdf6c347d20f45",
+    "scope": "host restart and existing recovery suite, overlaps previous suite"
+  }
+}

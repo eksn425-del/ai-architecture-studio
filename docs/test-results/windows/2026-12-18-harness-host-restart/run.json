@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "test_id": "2026-12-18-harness-host-restart",
+  "status": "PARTIAL",
+  "base_commit": "8af75c4467d04acab2885e536dddd973f55e4c83",
+  "candidate_commit": "733836907163bf6194e050b942369fbc8f7c7c5d",
+  "application_commit": "eb742ca119f6bbb5c15b2ad97af9f1578734f147",
+  "local_snapshot": "28a077101d4cbc40638ac8c3dd4411bf9b6e9e32f9ab0a7874add544dddd233d",
+  "geometry_committed": false,
+  "source_case": "Isolated copies of r21 workshop checkpoint. No geometry written, no new captures. See previous r21 native run.",
+  "model": {
+    "actual": "NOT_RUN",
+    "runtime": "ProjectRubyExecutor and host checkpoint recovery, offline transport",
+    "reasoning_effort": null
+  },
+  "environment": {
+    "os": "Windows",
+    "sketchup": "NOT_RUN, existing 24.0.484 checkpoint used as bytes"
+  },
+  "qa": {
+    "host_restart": "PASS x2",
+    "physical_loss": "NOT_RUN",
+    "native_restart": "NOT_RUN",
+    "live_inference": "NOT_RUN",
+    "production": "HOLD"
+  }
+}
