@@ -60,7 +60,9 @@ def recovery(tmp_path,monkeypatch):
         def get_active_model_identity(self):return identity()
         def capture_native_deep_fingerprint(self,**kwargs):
             kwargs['output_path'].write_text('{"fixture_only":true}')
-            return {'root_geometry_material_sha256':'fixture-only-deep-hash',
+            return {'root_pid': 19, 'model_modified': False,
+                    'owned_identity': {'project_id':'case','revision':actual['revision']},
+                    'root_geometry_material_sha256':'fixture-only-deep-hash',
                     'document_geometry_material_sha256':'fixture-only-document-hash'}
     session=SimpleNamespace(model_path=original.relative_to(project).as_posix())
     return SimpleNamespace(project=project,runtime=runtime,source=source,state=state,old=old,
@@ -69,6 +71,76 @@ def recovery(tmp_path,monkeypatch):
 
 
 def perform(f):return recover_saved_checkpoint(f.project,f.session,f.adapter,f.launch,root=f.root)
+
+
+def test_resume_after_deep_capture_before_activation_uses_fresh_evidence(recovery, monkeypatch):
+    """Match the real adapter, which never overwrites prior readback files."""
+    f = recovery
+    previous = f.state.read_bytes()
+    capture = f.adapter.capture_native_deep_fingerprint
+    observed = []
+
+    class StopHost(BaseException):
+        pass
+
+    def interrupt(**kwargs):
+        path = kwargs["output_path"]
+        if path.exists():
+            raise ValueError("Deep capture needs a fresh file")
+        result = capture(**kwargs)
+        observed.append(path)
+        if len(observed) == 1:
+            raise StopHost
+        return result
+
+    monkeypatch.setattr(f.adapter, "capture_native_deep_fingerprint", interrupt)
+    with pytest.raises(StopHost):
+        perform(f)
+    original = observed[0].read_bytes()
+    assert f.state.read_bytes() == previous
+    assert (f.runtime / "native-recovery/pending.json").is_file()
+    target, receipt = perform(f)
+    assert f.launched == [target]
+    assert len(set(observed)) == 3 and observed[0].read_bytes() == original
+    assert all(p.parent == observed[0].parent for p in observed)
+    assert receipt["uncertain_operation_replayed"] is False
+
+
+@pytest.mark.parametrize("phase", [1, 2])
+@pytest.mark.parametrize("mismatch", ["dirty", "no_save_state", "other_project", "other_revision", "other_root"])
+def test_refuse_stale_or_dirty_recovery_evidence(recovery, monkeypatch, phase, mismatch):
+    f = recovery
+    capture = f.adapter.capture_native_deep_fingerprint
+    old_state = f.state.read_bytes()
+    old_binding = f.selections[str(f.project.resolve())]
+    calls = []
+
+    def changed(**kwargs):
+        row = capture(**kwargs)
+        calls.append(kwargs["output_path"])
+        if len(calls) == phase:
+            if mismatch == "dirty":
+                row["model_modified"] = True
+            elif mismatch == "no_save_state":
+                row.pop("model_modified", None)
+            elif mismatch == "other_root":
+                row["root_pid"] = 999
+            elif mismatch == "other_project":
+                row["owned_identity"] = {"project_id": "elsewhere", "revision": 1}
+            else:
+                row["owned_identity"] = {"project_id": "case", "revision": 2}
+        return row
+
+    monkeypatch.setattr(f.adapter, "capture_native_deep_fingerprint", changed)
+    with pytest.raises(ValueError, match="clean|ownership"):
+        perform(f)
+    assert len(calls) == phase
+    assert f.state.read_bytes() == old_state
+    assert f.selections[str(f.project.resolve())] == old_binding
+    assert (f.runtime / "native-recovery/pending.json").is_file()
+    target, receipt = perform(f)
+    assert f.launched == [target]
+    assert not receipt["uncertain_operation_replayed"]
 
 
 def test_recovery_retains_original_unknown_and_uses_a_new_verified_copy(recovery):

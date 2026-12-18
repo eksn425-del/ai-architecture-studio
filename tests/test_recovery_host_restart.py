@@ -61,7 +61,9 @@ def child(stage):
         def capture_native_deep_fingerprint(self, **kwargs):
             assert digest(kwargs["expected_model_path"].read_bytes()) == fixture["checkpoint"]
             atomic_write(kwargs["output_path"], {"fixture": True})
-            return {"root_geometry_material_sha256": "fixture-root",
+            return {"root_pid": fixture["readback"]["persistent_id"], "model_modified": False,
+                    "owned_identity": {"project_id": project.name, "revision": revision},
+                    "root_geometry_material_sha256": "fixture-root",
                     "document_geometry_material_sha256": "fixture-document"}
 
         def call(self, name, args):

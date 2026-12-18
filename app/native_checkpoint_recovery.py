@@ -48,6 +48,26 @@ def _atomic_bytes(path, data):
     os.replace(temporary,path)
 
 
+def _verified_capture(adapter, project, target, guid, folder, phase, root_pid, revision):
+    """Every attempt re-reads the clean document into a fresh evidence file.
+
+    A host exit can leave a complete or partial capture before activation is
+    journaled. Preserve that evidence. Never use it to approve a later attempt.
+    """
+    output = folder / f'{phase}-{uuid.uuid4().hex}.private.json'
+    deep = adapter.capture_native_deep_fingerprint(
+        expected_model_path=target, expected_guid=guid, root_pid=root_pid, output_path=output)
+    if deep.get('model_modified') is not False:
+        raise ValueError('Recovery needs a clean, unmodified document')
+    owned = deep.get('owned_identity')
+    if (not isinstance(owned, dict) or owned.get('project_id') != project.name
+            or owned.get('revision') != revision or deep.get('root_pid') != root_pid):
+        raise ValueError('Recovery capture ownership or revision changed')
+    if not deep.get('root_geometry_material_sha256') or not deep.get('document_geometry_material_sha256'):
+        raise ValueError('Recovery capture missing native geometry evidence')
+    return deep
+
+
 def _finish_activation(project,session,adapter,root,pending_file,attempt,launcher):
     """Resume a journaled multi-file activation; never execute model source.
 
@@ -112,9 +132,9 @@ def _finish_activation(project,session,adapter,root,pending_file,attempt,launche
         if (path_key(identity.get('model_path'))!=path_key(target) or identity.get('model_guid')!=active_candidate['model_guid']
             or identity.get('instance_id')!=active_candidate['instance_id'] or identity.get('active_context')
             or identity.get('main_thread') is not True):raise ValueError('Recovery activation native identity changed')
-        deep=adapter.capture_native_deep_fingerprint(expected_model_path=target,expected_guid=identity['model_guid'],
-            root_pid=journal['receipt']['native_readback']['persistent_id'],
-            output_path=folder/('activation-deep-'+uuid.uuid4().hex+'.private.json'))
+        deep = _verified_capture(adapter, project, target, identity['model_guid'], folder, 'activation-deep',
+                                 journal['receipt']['native_readback']['persistent_id'],
+                                 journal['receipt']['restored_revision'])
         if deep['root_geometry_material_sha256']!=journal['receipt']['root_geometry_material_sha256']:
             raise ValueError('Recovery activation native geometry changed')
         expected_document=journal['receipt'].get('document_geometry_material_sha256')
@@ -265,8 +285,8 @@ def recover_saved_checkpoint(project,session,adapter,launcher,*,root=None):
             or actual.get('persistent_id')!=saved['root_pid'] or actual.get('objects_total')!=checks.get('objects_total')
             or actual.get('bounds_mm')!=checks.get('bounds_mm')):
             raise ValueError('Native checkpoint readback differs from accepted revision')
-        deep=adapter.capture_native_deep_fingerprint(expected_model_path=target,expected_guid=identity['model_guid'],
-            root_pid=saved['root_pid'],output_path=folder/'reopened-deep.private.json')
+        deep = _verified_capture(adapter, project, target, identity['model_guid'], folder, 'reopened-deep',
+                                 saved['root_pid'], saved['revision'])
         if adapter.get_active_model_identity()!=identity:raise ValueError('Recovery document changed during verification')
     if (sha(state_path)!=state_sha or sha(checkpoint)!=saved['sha256'] or sha(target)!=saved['sha256']
         or read_selection(root,project)!=old or not process_exited(old_pid)):
